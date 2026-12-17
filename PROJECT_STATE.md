@@ -22,7 +22,8 @@
   - M3 checkpoint/report: `d46dc23910230db3a23790511e9061585bf3c0d8`, `1d943b33b6759a080aceaad895f5f2f0aaf9eaf0`, final record `f44af7faf66f8228c545ed656eb9e44a5895ae83`
   - M4 Candidate B core source: `f5bbea8b63fac3cc7512b785fde489a1b649a205`
   - M4 tools/scripts/dataset/evidence checkpoint: `b1c2ac4c1384771666c1c75cba36280615592667`
-  - M4 report/state/final evidence commit: HEAD after this update on `project05/main`.
+  - M4 report/state/evidence commit: `e223cd703e111aaa79dcaa4540f6b3012f066d32`
+  - Final M4 SHA-record follow-up commit: HEAD after this update on `project05/main`.
 - `.idea/` remains untracked pre-existing metadata; build directories ignored by upstream `.gitignore`. No build artifacts/temp diagnostic code committed.
 - Build directories and source mapping:
   - U: `D:\_w05_m4_u` @ `4db28466` → `build/m4-u-release` (dnnl SHA `B2A39E81...`, benchdnn `4051040B...`)

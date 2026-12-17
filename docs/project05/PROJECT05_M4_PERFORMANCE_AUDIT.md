@@ -354,7 +354,7 @@ No 0.524x/0.821x-type severe regression remains in Candidate B's enabled domain;
 - Base (M3 final record): `f44af7faf66f8228c545ed656eb9e44a5895ae83`.
 - Candidate B core source: `f5bbea8b63fac3cc7512b785fde489a1b649a205` (`cpu: x64: gate AVX2 f32 matmul B-copy policy by cache and compute cost`).
 - M4 tools/scripts/datasets/evidence checkpoint: `b1c2ac4c1384771666c1c75cba36280615592667` (`project05: add M4 audit datasets, probes, and B-policy regression expectations`).
-- M4 report/state/performance/evidence final commit: the HEAD commit after this update on `project05/main` (local-only; no push, no Release tag).
+- M4 report/state/performance/evidence commit: `e223cd703e111aaa79dcaa4540f6b3012f066d32` (`docs: record PROJECT 05 M4 performance audit, policy evidence, and state`); the final SHA-record follow-up commit is the HEAD after this update on `project05/main` (local-only; no push, no Release tag).
 - Working tree checks: `git diff --check` clean; only M4 source/tools/docs/evidence tracked; `.idea/` remains untracked pre-existing; no build artifacts or temp files committed.
 
 ## U. M5 final review preparation
