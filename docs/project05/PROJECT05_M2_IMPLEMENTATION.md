@@ -256,8 +256,8 @@ Independent diagnostic build: `D:\_w05_m1_exp` refreshed with the exact formal p
 
 ## Q. Local commit SHA
 
-- Formal source commit (`cpu: x64: refine AVX2 f32 matmul B-buffer policy for small-M shapes`): `[source checkpoint commit SHA recorded after commit; see PROJECT_STATE.md / final delivery]`.
-- Project materials/evidence checkpoint commit(s) are local only on `project05/main`; no push/pull/upstream modification.
+- Formal source commit (`cpu: x64: refine AVX2 f32 matmul B-buffer policy for small-M shapes`): `b0a357a25dddba1986ab241477d6f8293cd1a7f3`.
+- Project materials/evidence checkpoint commit: `a176e2db99` (M0/M1/M2 docs, evidence, scripts, tools); a subsequent local docs commit records this SHA. Both are local-only on `project05/main`; no push/pull/upstream modification.
 
 ## R. M3 follow-up verification list
 
