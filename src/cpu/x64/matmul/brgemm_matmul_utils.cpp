@@ -18,6 +18,7 @@
 
 #include "common/dnnl_thread.hpp"
 #include "common/math_utils.hpp"
+#include "common/verbose.hpp"
 #include "cpu/binary_injector_utils.hpp"
 #include "cpu/matmul/gemm_based_common.hpp"
 #include "cpu/matmul/matmul_utils.hpp"
@@ -1680,6 +1681,44 @@ bool prefer_single_thread_avx2_f32(const brgemm_matmul_conf_t &bgmmc,
     return gemm_cycles < threading_overhead;
 }
 
+// Enable the existing copy-B path for plain f32 AVX2 GEMM when a large
+// non-power-of-two N makes direct plain-B access (LDB = N) significantly
+// slower than a compact LDB = wei_n_blk copy. Keep M small; the direct path
+// also traverses B per M chunk, and measured M_chunks > 1 cases still benefit
+// from the compact copy. Pow2 N and SIMD-tail N are already handled by
+// brgemm_matmul_conf_utils_t::use_buffer_b().
+// The thresholds are empirical; they are not claimed to be optimal for all
+// AVX2 CPUs.
+bool should_enable_avx2_f32_plain_b_copy(const brgemm_matmul_conf_t &bgmmc,
+        const brgemm_matmul_conf_utils_t &bm_conf_utils) {
+    if (!bm_conf_utils.is_f32() || bgmmc.isa != avx2) return false;
+    if (bgmmc.ndims != 2 || bgmmc.batch != 1) return false;
+    if (bgmmc.is_gemv || bgmmc.is_runtime_M || bgmmc.is_runtime_N
+            || bgmmc.is_runtime_K)
+        return false;
+    if (bgmmc.src_dt != f32 || bgmmc.wei_dt != f32 || bgmmc.dst_dt != f32
+            || bgmmc.acc_dt != f32)
+        return false;
+    if (!bm_conf_utils.check_is_plain(bgmmc.src_tag)
+            || !bm_conf_utils.check_is_plain(bgmmc.wei_tag)
+            || !bm_conf_utils.check_is_plain(bgmmc.dst_tag))
+        return false;
+    if (bgmmc.blocked_B || bgmmc.transposed_A || bgmmc.transposed_B
+            || bgmmc.treat_A_as_plain)
+        return false;
+    if (bgmmc.with_bias || bgmmc.with_reduce || bgmmc.with_sum
+            || bgmmc.with_eltwise || bgmmc.with_binary || bgmmc.with_src_scales
+            || bgmmc.with_wei_scales || bgmmc.with_dst_scales
+            || bgmmc.with_wei_decompression || bgmmc.packed_sparse_weights
+            || bgmmc.s8s8_compensation_required || bgmmc.has_zero_point_a
+            || bgmmc.has_zero_point_b || bgmmc.has_zero_point_c)
+        return false;
+    if (bgmmc.M <= 1 || bgmmc.M > 256) return false;
+    if (bgmmc.N < 2304 || bgmmc.K < 2048) return false;
+    if (bgmmc.N % 8 != 0 || math::is_pow2(bgmmc.N)) return false;
+    return true;
+}
+
 // Run one AMX blocking search (macro grid heuristic first, micro heuristic as
 // a fallback) and apply the per-K constraints to the resulting blocking.
 status_t compute_amx_blocking_candidate(brgemm_matmul_conf_t &bgmmc,
@@ -2580,6 +2619,15 @@ status_t init_brgemm_matmul_conf(cpu_isa_t isa, brgemm_matmul_conf_t &bgmmc,
     VCHECK_BG(compute_blocking_heuristic(bgmmc, bm_conf_utils, dst_d, attr),
             VERBOSE_BLOCKING_FAIL, "");
 
+    const bool zero_offset = src_d.offset0() == 0 && weights_d.offset0() == 0
+            && dst_d.offset0() == 0;
+    bool avx2_f32_plain_b_copy_enabled = false;
+    if (!bgmmc.use_buffer_b && zero_offset
+            && should_enable_avx2_f32_plain_b_copy(bgmmc, bm_conf_utils)) {
+        bgmmc.use_buffer_b = true;
+        avx2_f32_plain_b_copy_enabled = true;
+    }
+
     // Parallel reduction (nthr_k > 1) keeps one C buffer per K-thread without
     // a batch dimension, so it supports non-batched problems only.
     VCONDCHECK_BG(IMPLICATION(bgmmc.nthr_k > 1, bgmmc.batch == 1),
@@ -2749,6 +2797,20 @@ status_t init_brgemm_matmul_conf(cpu_isa_t isa, brgemm_matmul_conf_t &bgmmc,
     const bool force_seq_execution = bgmmc.ndims == 2 && bgmmc.isa == avx10_2
             && bgmmc.K < 96 && bgmmc.M * bgmmc.N <= 9216 && bgmmc.M < 2816;
     bgmmc.force_seq_execution = force_seq_execution;
+
+    if (avx2_f32_plain_b_copy_enabled
+            && get_verbose(verbose_t::create_dispatch)) {
+        verbose_printf("cpu,matmul,avx2_f32_plain_b_copy:enabled,"
+                "M=%lld,N=%lld,K=%lld,M_blk=%lld,N_blk=%lld,K_blk=%lld,"
+                "M_chunks=%lld,N_chunks=%lld,K_chunks=%lld,LDB=%lld,"
+                "wei_n_blk=%d,use_buffer_b=%d\n",
+                (long long)bgmmc.M, (long long)bgmmc.N, (long long)bgmmc.K,
+                (long long)bgmmc.M_blk, (long long)bgmmc.N_blk,
+                (long long)bgmmc.K_blk, (long long)bgmmc.M_chunks,
+                (long long)bgmmc.N_chunks, (long long)bgmmc.K_chunks,
+                (long long)bgmmc.LDB, bgmmc.wei_n_blk,
+                static_cast<int>(bgmmc.use_buffer_b));
+    }
 
     return status::success;
 }
