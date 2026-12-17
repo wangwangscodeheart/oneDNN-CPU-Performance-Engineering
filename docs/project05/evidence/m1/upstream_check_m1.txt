@@ -1,0 +1,16 @@
+PROJECT 05 M1 — upstream overlap check (recorded 2026-12-17)
+Fixed baseline: tag v3.14.2 = 4db284662a37cf46401655b5ee99391d9de52c00
+Upstream main fetched: 93ab4fc1481648e02e7f88f7aeea087e360ec539 (2026-12-14, "ci: aarch64: re-enable graph ci tests")
+
+Main commits touching src/cpu/x64/matmul/brgemm_matmul_utils.{cpp,hpp} since v3.14.2 (selected):
+- 9365ff24a734015ad8f0af2602e92254ad803185 (2026-11-27) "cpu: x64: matmul: copy large plain f32 weights to reduce B traffic"
+  PR: https://github.com/uxlfoundation/oneDNN/pull/6671 (merged 2026-12-04; backports #6717 rls-v3.14, #6718 rls-v3.15)
+  Scope in code: tune_b_traffic in compute_blocking_heuristic_avx512(); requires bgmmc.isa == avx512_core, plain ab, batch==1, static M/N/K, M in [64,1024], N>256, K>=16, !use_buffer_a, !use_k_partitioning, B_bytes > 4*L2; chooses m_chunks/N_blk and sets use_buffer_b=true.
+  Main line numbers: brgemm_matmul_utils.cpp:1418 (tune_b_traffic); hpp:443-444 (is_avx2_f32 big_LDB unchanged).
+- 6a2fe87fecfc01cc1c2f0015f84ff81165afe0b9 (2026-10-01) "cpu: x64: matmul: limit threads for small f32 shapes on avx2"
+  Already represented in v3.14.2 (prefer_single_thread_avx2_f32 exists at tag utils.cpp:1640; backport #6316 to rls-v3.14 referenced by M0).
+- 9fbec53146763f0166df2336cb5504de5c62fa91 (2026-10-23) "cpu: x64: brgemm: implement transposed A in brgemv ir" (PR #5894)
+  Not in v3.14.2; main brgemv_ir.cpp has transposed-A support.
+
+Open PRs noted in M0 check (2026-12-16): #6588/#6589/#6591/#6592 (IR GEMV gap closure), #6177/#6316 related small AVX2 thread limit. No main change found that extends the AVX-512 tune_b_traffic path or B-copy policy to AVX2 small-M/non-pow2 N.
+Main HEAD source check: use_buffer_b() AVX2 f32 branch still copies plain B only for N>=128 && is_pow2(N) or AVX2 SIMD tail N>64 && N%8!=0; compute_blocking_heuristic_avx2_f32 still has no B-traffic/use_buffer_b branch (main utils.cpp line 1941 is prefer_single_thread_avx2_f32).

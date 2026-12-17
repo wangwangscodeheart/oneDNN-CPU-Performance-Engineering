@@ -1,0 +1,30 @@
+﻿=== 32x4096:4096x4104 copyb=on
+0:PASSED (193 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x4104
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 32x4096:4096x4112 copyb=on
+0:PASSED (191 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x4112
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 32x4096:4096x4100 copyb=on
+0:PASSED (228 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x4100
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 8x4096:4096x4104 copyb=on
+0:PASSED (108 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 8x4096:4096x4104
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 128x4096:4096x4104 copyb=on
+0:PASSED (308 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 128x4096:4096x4104
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 127x129:129x63 copyb=on
+0:PASSED (2 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 127x129:129x63
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 128x128:128x128 copyb=on
+0:PASSED (2 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 128x128:128x128
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 1000x1000:1000x1000 copyb=on
+0:PASSED (122 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 1000x1000:1000x1000
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 1023x1025:1025x769 copyb=on
+0:PASSED (90 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 1023x1025:1025x769
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 512x512 mchunk=2
+0:PASSED (16 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 512x512:512x512
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0

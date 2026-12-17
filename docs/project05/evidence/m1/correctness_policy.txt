@@ -1,0 +1,27 @@
+﻿=== 32x4096:4096x4104 policy
+0:PASSED (208 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x4104
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 32x4096:4096x4112 policy
+0:PASSED (134 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x4112
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 32x4096:4096x4160 policy
+0:PASSED (119 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x4160
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 2x4096:4096x4104 policy
+0:PASSED (118 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 2x4096:4096x4104
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 128x4096:4096x4104 policy
+0:PASSED (388 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 128x4096:4096x4104
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 256x4096:4096x4104 policy
+0:PASSED (905 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 256x4096:4096x4104
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 32x4096:4096x3072 policy
+0:PASSED (247 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x3072
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 32x4096:4096x1000 policy
+0:PASSED (125 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x1000
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+=== 32x4096:4096x1024 policy
+0:PASSED (131 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x1024
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0

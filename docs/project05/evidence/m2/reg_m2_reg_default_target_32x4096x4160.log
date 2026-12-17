@@ -1,0 +1,24 @@
+﻿onednn_verbose,v1,info,oneDNN v3.14.1 (commit 4db284662a37cf46401655b5ee99391d9de52c00)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2011
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=4160,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,reorder,cpu,reorder,brgemm_matmul_copy_reorder_t,undef,src:f32::blocked:ba::f0 dst:f32::blocked:ab::f0,,,4096x4160,unsupported isa,src\cpu\x64\matmul\brgemm_matmul_reorders.cpp:324
+onednn_verbose,v1,primitive,create:dispatch,reorder,cpu,reorder,jit_direct_copy:uni,undef,src:f32::blocked:ba::f0 dst:f32::blocked:ab::f0,,,4096x4160,memory formats for src and dst tensors do not match,src\cpu\x64\jit_uni_reorder_direct_copy.cpp:301
+onednn_verbose,v1,primitive,create:dispatch,reorder,cpu,reorder,jit:blk,undef,src:f32::blocked:ba::f0 dst:f32::blocked:ab::f0,,,4096x4160,applicable() call failed,src\cpu\x64\jit_uni_reorder.cpp:2826
+onednn_verbose,v1,primitive,create:dispatch,reorder,cpu,reorder,brgemm_matmul_copy_reorder_t,undef,src:f32::blocked:ab::f0 dst:f32::blocked:ab::f0,,,32x4096,unsupported isa,src\cpu\x64\matmul\brgemm_matmul_reorders.cpp:324
+onednn_verbose,v1,primitive,create:dispatch,reorder,cpu,reorder,brgemm_matmul_copy_reorder_t,undef,src:f32::blocked:ab::f0 dst:f32::blocked:ab::f0,,,32x4160,unsupported isa,src\cpu\x64\matmul\brgemm_matmul_reorders.cpp:324
+0:PASSED (97 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --impl=brg_matmul:avx2 32x4096:4096x4160
+============================================================
+= Implementation statistics (--summary=no-impl to disable) =
+============================================================
+| brg_matmul:avx2 : 1 (100%)                               |
+============================================================
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+total: 0.10s; create_pd: 0.00s (0%); create_prim: 0.00s (0%); fill: 0.04s (38%); execute: 0.00s (3%); compute_ref: 0.04s (38%); compare: 0.00s (1%);

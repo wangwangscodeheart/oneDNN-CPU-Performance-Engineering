@@ -1,0 +1,56 @@
+﻿=== shape 32x4096:4096x4096
+M1CONF shape=32x4096:4096x4096 M_blk=32 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=64 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=64 LDB2=65536 M_tail=0 N_tail=0 K_tail=0 use_buffer_b=1 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=262144 buf_b_total=2097152 copy_B_stride=16384 blocked_B=0 transposed_B=0
+M1DIAG shape=32x4096:4096x4096 threads=8 copy_b_calls=256 copy_rows=262144 copy_bytes=67108864 copy_threads=8 brg_calls=256 brg_bs=256 brg_threads=8
+M1SINGLE shape=32x4096:4096x4096 wtag=ab done
+=== shape 32x4096:4096x4104
+M1CONF shape=32x4096:4096x4104 M_blk=32 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=65 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=4104 LDB2=16809984 M_tail=0 N_tail=8 K_tail=0 use_buffer_b=0 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=16809984 buf_b_total=134479872 copy_B_stride=16416 blocked_B=0 transposed_B=0
+M1DIAG shape=32x4096:4096x4104 threads=8 copy_b_calls=0 copy_rows=0 copy_bytes=0 copy_threads=0 brg_calls=260 brg_bs=260 brg_threads=8
+M1SINGLE shape=32x4096:4096x4104 wtag=ab done
+=== shape 32x4096:4096x4112
+M1CONF shape=32x4096:4096x4112 M_blk=32 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=65 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=4112 LDB2=16842752 M_tail=0 N_tail=16 K_tail=0 use_buffer_b=0 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=16842752 buf_b_total=134742016 copy_B_stride=16448 blocked_B=0 transposed_B=0
+M1DIAG shape=32x4096:4096x4112 threads=8 copy_b_calls=0 copy_rows=0 copy_bytes=0 copy_threads=0 brg_calls=260 brg_bs=260 brg_threads=8
+M1SINGLE shape=32x4096:4096x4112 wtag=ab done
+=== shape 32x4096:4096x4100
+M1CONF shape=32x4096:4096x4100 M_blk=32 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=65 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=64 LDB2=65536 M_tail=0 N_tail=4 K_tail=0 use_buffer_b=1 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=262144 buf_b_total=2097152 copy_B_stride=16400 blocked_B=0 transposed_B=0
+M1DIAG shape=32x4096:4096x4100 threads=8 copy_b_calls=260 copy_rows=266240 copy_bytes=68157440 copy_threads=8 brg_calls=260 brg_bs=260 brg_threads=8
+M1SINGLE shape=32x4096:4096x4100 wtag=ab done
+=== shape 32x4096:4096x2056
+M1CONF shape=32x4096:4096x2056 M_blk=32 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=33 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=2056 LDB2=8421376 M_tail=0 N_tail=8 K_tail=0 use_buffer_b=0 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=8421376 buf_b_total=67371008 copy_B_stride=8224 blocked_B=0 transposed_B=0
+M1DIAG shape=32x4096:4096x2056 threads=8 copy_b_calls=0 copy_rows=0 copy_bytes=0 copy_threads=0 brg_calls=132 brg_bs=132 brg_threads=8
+M1SINGLE shape=32x4096:4096x2056 wtag=ab done
+=== shape 8x4096:4096x4096
+M1CONF shape=8x4096:4096x4096 M_blk=8 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=64 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=64 LDB2=65536 M_tail=0 N_tail=0 K_tail=0 use_buffer_b=1 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=262144 buf_b_total=2097152 copy_B_stride=16384 blocked_B=0 transposed_B=0
+M1DIAG shape=8x4096:4096x4096 threads=8 copy_b_calls=256 copy_rows=262144 copy_bytes=67108864 copy_threads=8 brg_calls=256 brg_bs=256 brg_threads=8
+M1SINGLE shape=8x4096:4096x4096 wtag=ab done
+=== shape 8x4096:4096x4104
+M1CONF shape=8x4096:4096x4104 M_blk=8 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=65 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=4104 LDB2=16809984 M_tail=0 N_tail=8 K_tail=0 use_buffer_b=0 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=16809984 buf_b_total=134479872 copy_B_stride=16416 blocked_B=0 transposed_B=0
+M1DIAG shape=8x4096:4096x4104 threads=8 copy_b_calls=0 copy_rows=0 copy_bytes=0 copy_threads=0 brg_calls=260 brg_bs=260 brg_threads=8
+M1SINGLE shape=8x4096:4096x4104 wtag=ab done
+=== shape 16x4096:4096x4104
+M1CONF shape=16x4096:4096x4104 M_blk=16 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=65 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=4104 LDB2=16809984 M_tail=0 N_tail=8 K_tail=0 use_buffer_b=0 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=16809984 buf_b_total=134479872 copy_B_stride=16416 blocked_B=0 transposed_B=0
+M1DIAG shape=16x4096:4096x4104 threads=8 copy_b_calls=0 copy_rows=0 copy_bytes=0 copy_threads=0 brg_calls=260 brg_bs=260 brg_threads=8
+M1SINGLE shape=16x4096:4096x4104 wtag=ab done
+=== shape 64x4096:4096x4104
+M1CONF shape=64x4096:4096x4104 M_blk=64 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=65 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=4104 LDB2=16809984 M_tail=0 N_tail=8 K_tail=0 use_buffer_b=0 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=16809984 buf_b_total=134479872 copy_B_stride=16416 blocked_B=0 transposed_B=0
+M1DIAG shape=64x4096:4096x4104 threads=8 copy_b_calls=0 copy_rows=0 copy_bytes=0 copy_threads=0 brg_calls=260 brg_bs=260 brg_threads=8
+M1SINGLE shape=64x4096:4096x4104 wtag=ab done
+=== shape 128x4096:4096x4104
+M1CONF shape=128x4096:4096x4104 M_blk=128 N_blk=64 K_blk=1024 M_chunks=1 N_chunks=65 K_chunks=4 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=4104 LDB2=16809984 M_tail=0 N_tail=8 K_tail=0 use_buffer_b=0 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=16809984 buf_b_total=134479872 copy_B_stride=16416 blocked_B=0 transposed_B=0
+M1DIAG shape=128x4096:4096x4104 threads=8 copy_b_calls=0 copy_rows=0 copy_bytes=0 copy_threads=0 brg_calls=260 brg_bs=260 brg_threads=8
+M1SINGLE shape=128x4096:4096x4104 wtag=ab done
+=== shape 64x64:64x64
+M1CONF shape=64x64:64x64 M_blk=16 N_blk=64 K_blk=64 M_chunks=4 N_chunks=1 K_chunks=1 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=64 LDB2=4096 M_tail=0 N_tail=0 K_tail=0 use_buffer_b=0 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=16384 buf_b_total=131072 copy_B_stride=256 blocked_B=0 transposed_B=0
+M1DIAG shape=64x64:64x64 threads=8 copy_b_calls=0 copy_rows=0 copy_bytes=0 copy_threads=0 brg_calls=4 brg_bs=4 brg_threads=4
+M1SINGLE shape=64x64:64x64 wtag=ab done
+=== shape 128x128:128x128
+M1CONF shape=128x128:128x128 M_blk=32 N_blk=64 K_blk=128 M_chunks=4 N_chunks=2 K_chunks=1 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=64 LDB2=8192 M_tail=0 N_tail=0 K_tail=0 use_buffer_b=1 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=32768 buf_b_total=262144 copy_B_stride=512 blocked_B=0 transposed_B=0
+M1DIAG shape=128x128:128x128 threads=8 copy_b_calls=8 copy_rows=1024 copy_bytes=262144 copy_threads=8 brg_calls=8 brg_bs=8 brg_threads=8
+M1SINGLE shape=128x128:128x128 wtag=ab done
+=== shape 512x512:512x512
+M1CONF shape=512x512:512x512 M_blk=256 N_blk=64 K_blk=512 M_chunks=2 N_chunks=8 K_chunks=1 M_chunk_size=1 N_chunk_size=1 K_chunk_size=1 wei_n_blk=64 LDB=64 LDB2=32768 M_tail=0 N_tail=0 K_tail=0 use_buffer_b=1 use_buffer_a=0 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=131072 buf_b_total=1048576 copy_B_stride=2048 blocked_B=0 transposed_B=0
+M1DIAG shape=512x512:512x512 threads=8 copy_b_calls=16 copy_rows=8192 copy_bytes=2097152 copy_threads=8 brg_calls=16 brg_bs=16 brg_threads=8
+M1SINGLE shape=512x512:512x512 wtag=ab done
+=== shape 4096x4096:4096x4096
+M1CONF shape=4096x4096:4096x4096 M_blk=256 N_blk=64 K_blk=1024 M_chunks=16 N_chunks=4 K_chunks=4 M_chunk_size=1 N_chunk_size=16 K_chunk_size=1 wei_n_blk=64 LDB=64 LDB2=65536 M_tail=0 N_tail=0 K_tail=0 use_buffer_b=1 use_buffer_a=1 use_buffer_c=0 nthr=8 nthr_k=1 buf_b_per_thr=262144 buf_b_total=2097152 copy_B_stride=16384 blocked_B=0 transposed_B=0
+M1DIAG shape=4096x4096:4096x4096 threads=8 copy_b_calls=4096 copy_rows=4194304 copy_bytes=1073741824 copy_threads=8 brg_calls=4096 brg_bs=4096 brg_threads=8
+M1SINGLE shape=4096x4096:4096x4096 wtag=ab done

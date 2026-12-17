@@ -1,0 +1,9 @@
+[  SKIPPED ] CPU does not support non-zero offsets.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_gemm_common.hpp(606): Skipped
+
+[  SKIPPED ] CPU does not support non-zero offsets.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_gemm_common.hpp(606): Skipped
+
+[==========] 119 tests from 5 test suites ran. (2780 ms total)
+[  PASSED  ] 117 tests.
+[  SKIPPED ] 2 tests.

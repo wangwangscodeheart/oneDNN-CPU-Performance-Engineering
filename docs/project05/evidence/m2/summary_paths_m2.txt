@@ -1,0 +1,7 @@
+﻿case | shape | impl | base_med_ms | cand_med_ms | paired_speedup_med | range
+wtag_ba | 32x2048:2048x2304 | brg_matmul:avx2 | 0.4491 | 0.4316 | 1.035x | 0.894-1.144
+wtag_any_2304 | 32x2048:2048x2304 | brg_matmul:avx2 | 0.3104 | 0.3098 | 1.002x | 0.999-1.099
+wtag_any_4104 | 32x4096:4096x4104 | brg_matmul:avx2 | 1.8160 | 1.7865 | 1.016x | 0.929-1.056
+batch3d | 4x16x2048:4x2048x2304 | brg_matmul:avx2 | 2.7125 | 2.6376 | 1.017x | 0.917-1.605
+bf16_ab | 32x2048:2048x2304 | brg_matmul:avx2 | 0.4920 | 0.3948 | 1.255x | 1.161-1.326
+gemv_m1 | 1x4096:4096x4104 | brg_matmul:avx2 | 0.9529 | 0.9548 | 1.008x | 0.937-1.048

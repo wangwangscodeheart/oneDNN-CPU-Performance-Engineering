@@ -1,0 +1,24 @@
+﻿=== P8
+16x2056:2056x2312 :: enabled,M=16,N=2312,K=2056,M_blk=16,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+7x4096:4096x3072 :: enabled,M=7,N=3072,K=4096,M_blk=7,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=48,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+33x2048:2048x4160 :: enabled,M=33,N=4160,K=2048,M_blk=33,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=65,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+24x2056:2056x4104 :: enabled,M=24,N=4104,K=2056,M_blk=24,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=65,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+12x8192:8192x2304 :: enabled,M=12,N=2304,K=8192,M_blk=12,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=8,LDB=64,wei_n_blk=64,use_buffer_b=1
+48x2048:2048x6144 :: enabled,M=48,N=6144,K=2048,M_blk=48,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=96,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+255x2048:2048x4104 :: enabled,M=255,N=4104,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=65,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+256x2048:2048x2312 :: enabled,M=256,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+20x2056:2056x2304 :: enabled,M=20,N=2304,K=2056,M_blk=20,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+32x4096:4096x4096 :: NO_NEW_POLICY_HIT
+32x4096:4096x4104 :: enabled,M=32,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+=== ALL24
+16x2056:2056x2312 :: enabled,M=16,N=2312,K=2056,M_blk=16,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+7x4096:4096x3072 :: enabled,M=7,N=3072,K=4096,M_blk=7,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=48,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+33x2048:2048x4160 :: enabled,M=33,N=4160,K=2048,M_blk=33,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=65,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+24x2056:2056x4104 :: enabled,M=24,N=4104,K=2056,M_blk=24,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=65,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+12x8192:8192x2304 :: enabled,M=12,N=2304,K=8192,M_blk=12,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=8,LDB=64,wei_n_blk=64,use_buffer_b=1
+48x2048:2048x6144 :: enabled,M=48,N=6144,K=2048,M_blk=48,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=96,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+255x2048:2048x4104 :: enabled,M=255,N=4104,K=2048,M_blk=37,N_blk=64,K_blk=1024,M_chunks=7,N_chunks=65,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+256x2048:2048x2312 :: enabled,M=256,N=2312,K=2048,M_blk=128,N_blk=64,K_blk=1024,M_chunks=2,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+20x2056:2056x2304 :: enabled,M=20,N=2304,K=2056,M_blk=20,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+32x4096:4096x4096 :: NO_NEW_POLICY_HIT
+32x4096:4096x4104 :: enabled,M=32,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1

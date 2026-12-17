@@ -1,0 +1,54 @@
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(346): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(346): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[  SKIPPED ] Engine does not support this data type.
+D:\oneDNN-CPU-Performance-Engineering\tests\gtests\test_matmul.cpp(97): Skipped
+
+[==========] 64 tests from 8 test suites ran. (661 ms total)
+[  PASSED  ] 47 tests.
+[  SKIPPED ] 17 tests.

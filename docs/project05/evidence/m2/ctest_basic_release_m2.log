@@ -1,0 +1,9 @@
+Test project D:/oneDNN-CPU-Performance-Engineering/build/win-release
+    Start  1: api-c
+1/2 Test  #1: api-c ............................   Passed    0.03 sec
+    Start 33: test_matmul
+2/2 Test #33: test_matmul ......................   Passed    0.93 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.98 sec

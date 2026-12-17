@@ -1,0 +1,8 @@
+﻿128x2048:2048x2304 | base 1.6930 | proto 1.3399 | paired med 1.296x range 0.731-1.451
+64x2048:2048x2304 | base 1.0329 | proto 0.7336 | paired med 1.408x range 1.329-1.474
+128x4096:4096x2304 | base 4.3415 | proto 3.0091 | paired med 1.458x range 1.238-1.577
+256x2048:2048x2304 | base 3.7233 | proto 2.6955 | paired med 1.371x range 1.357-1.479
+256x4096:4096x4104 | base 14.7979 | proto 13.2556 | paired med 1.114x range 1.040-1.146
+255x2048:2048x4104 | base 6.9511 | proto 5.9963 | paired med 1.132x range 1.072-1.162
+128x2048:2048x2312 | base 1.7490 | proto 1.5238 | paired med 1.156x range 1.139-1.215
+256x4096:4096x3072 | base 25.4839 | proto 7.7896 | paired med 3.271x range 3.114-3.403
