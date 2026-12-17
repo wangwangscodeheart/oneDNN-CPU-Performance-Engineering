@@ -6,7 +6,7 @@
   "baseline_sha": "4db284662a37cf46401655b5ee99391d9de52c00 (oneDNN v3.14.2)",
   "final_business_source_sha": "fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b",
   "final_release_tag": "project05-v1.0.0",
-  "final_delivery_commit": "sealed commit recorded in PROJECT_STATE.md and FINAL_ACCEPTANCE_SUMMARY.json (tag project05-v1.0.0)",
+  "final_delivery_commit": "content commit b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341; final seal commit = annotated tag project05-v1.0.0 target",
   "status_legend": {
     "已实现": "Implemented in source and present in final build.",
     "已验证": "Implemented and verified by test/evidence.",
@@ -292,7 +292,7 @@
       "area": "GitHub delivery",
       "requirement": "Verify origin/upstream/branch/remote emptiness/auth; preserve upstream history; no force push/overwrite/init snapshot; push project05/main to personal origin; verify remote SHA/access/default branch; no credential modification/leak; report blockers honestly.",
       "status": "已验证",
-      "evidence": "git remote -v; origin empty initially; branch project05/main pushed without force; remote SHA verified equal local; personal repo URL in DELIVERY_REPORT Q and FINAL_ACCEPTANCE_SUMMARY; default branch verified via remote HEAD or noted for manual setting.",
+      "evidence": "git remote -v; origin empty initially; git push -u origin project05/main without force (content commit b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341); remote branch SHA verified equal local; default branch project05/main verified via git ls-remote --symref origin HEAD; personal repo URL in DELIVERY_REPORT Q and FINAL_ACCEPTANCE_SUMMARY; git_remote_verification.txt.",
       "notes": "Default branch verification result recorded in FINAL_ACCEPTANCE_SUMMARY.json after push."
     },
     {
@@ -301,7 +301,7 @@
       "area": "Release tag",
       "requirement": "Verify existing tags; preserve all upstream tags; create annotated Tag project05-v1.0.0 only after gates pass; push tag; verify target; do not fake GitHub Release; CI status honest (NOT RUN if not run).",
       "status": "已验证",
-      "evidence": "Tag project05-v1.0.0 annotated on final seal commit, pushed to origin; upstream tags preserved; GitHub Release not claimed; CI marked NOT RUN.",
+      "evidence": "Tag project05-v1.0.0 annotated on final seal commit (after b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341), pushed to origin; remote tag commit verified via git ls-remote; upstream tags preserved; GitHub Release not claimed; CI marked NOT RUN.",
       "notes": "Tag version denotes PROJECT 05 first formal delivery, not a new upstream oneDNN version."
     }
   ],

@@ -351,7 +351,8 @@ M6 Demo 实测摘要（单次演示，非正式基准；P8 8 线程/`0x5555`）�
 - 上游基线：`v3.14.2` / `4db284662a37cf46401655b5ee99391d9de52c00`（完整历史与 Tag 保留）。
 - 最终业务源码提交（核心源文件最后一次变更）：`fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b`（`brgemm_matmul_utils.cpp` +172/-0；blob `d65474fdb399c11b5ba15a4f545b301ddf11dc70`）。
 - M4 Candidate B 核心提交：`f5bbea8b63fac3cc7512b785fde489a1b649a205`；M2 核心提交：`b0a357a25dddba1986ab241477d6f8293cd1a7f3`。
-- M6 交付内容提交与封板提交：见 `PROJECT_STATE.md` 与 `FINAL_ACCEPTANCE_SUMMARY.json`；正式 Tag：`project05-v1.0.0`（annotated，指向最终封板提交；Tag 信息由本地/远端 `git rev-parse project05-v1.0.0^{commit}` / `git ls-remote` 核验）。
+- M6 交付内容提交：`b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341`（`docs: finalize Project 05 delivery and validation evidence`，已推送个人 origin 并核验远端分支 SHA 一致；默认分支 `project05/main` 经 `git ls-remote --symref origin HEAD` 验证）。
+- M6 最终封板提交：正式 annotated Tag `project05-v1.0.0` 指向的最终封板提交（在内容提交之后记录内容 SHA 与远端核验信息；Tag 信息由本地/远端 `git rev-parse project05-v1.0.0^{commit}` / `git ls-remote` 核验，远端分支与 Tag 与本地一致）。
 - Remotes：
   - `origin` = `git@github.com:wangwangscodeheart/oneDNN-CPU-Performance-Engineering.git`（M6 推送 `project05/main` 与 `project05-v1.0.0`；未 force push）
   - `upstream` = `https://github.com/uxlfoundation/oneDNN.git`（未修改、未推送）

@@ -13,7 +13,7 @@
     "final_business_source_sha": "fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b",
     "final_core_file_blob_sha": "d65474fdb399c11b5ba15a4f545b301ddf11dc70",
     "final_release_tag": "project05-v1.0.0",
-    "final_delivery_commit_sha": "sealed commit recorded in PROJECT_STATE.md and FINAL_ACCEPTANCE_SUMMARY.json (tag project05-v1.0.0)"
+    "final_delivery_commit_sha": "content commit b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341; final seal commit = annotated tag project05-v1.0.0 target (verified via git ls-remote)"
   },
   "comparison": "git diff 4db284662a37cf46401655b5ee99391d9de52c00..fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b",
   "diff_scope": {
@@ -169,8 +169,8 @@
     "performance_impact": "None on this host (cache info always available); only affects hypothetical platforms where cache query fails."
   },
   "repo_hygiene": {
-    "git_diff_check": "Run after M6 edits; intended to be clean on new changes (historical M5 markdown trailing-space and m1_probe EOF blank line cleaned if present).",
-    "json_utf8_no_bom": "All formal JSON validated by strict UTF-8 parse.",
+    "git_diff_check": "PASS: working tree and staged diff --check clean; historical M5 markdown trailing whitespace and m1_probe EOF blank line cleaned in M6 delivery commit; no build artifacts/secrets staged.",
+    "json_utf8_no_bom": "All formal JSON validated by strict UTF-8 parse (UTF-8 no BOM confirmed).",
     "no_tracked_build_artifacts": true,
     "no_secrets": "No GitHub tokens, SSH private keys, credentials, or personal sensitive data committed.",
     "upstream_license_preserved": true,

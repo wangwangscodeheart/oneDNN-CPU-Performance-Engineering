@@ -6,7 +6,8 @@
 - Release verdict: **FINAL RELEASE PASS — PROJECT 05 SEALED**.
 - Final business source commit: `fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b` (M5 final local commit; contains M5-01 cache-unknown fallback). Core file `src/cpu/x64/matmul/brgemm_matmul_utils.cpp` blob `d65474fdb399c11b5ba15a4f545b301ddf11dc70`, +172/-0 vs fixed upstream; no core source change in M6.
 - Final release tag: `project05-v1.0.0` (annotated, on final seal commit; see Q/final delivery output).
-- M6 delivery content commit: recorded in seal commit; remote verification performed after push.
+- M6 delivery content commit: `b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341` (`docs: finalize Project 05 delivery and validation evidence`); pushed to personal `origin`, remote branch SHA verified equal (`git ls-remote origin refs/heads/project05/main`); default branch `project05/main` verified via `git ls-remote --symref origin HEAD`.
+- Final seal commit: tag `project05-v1.0.0` target (records content commit SHA and remote verification; pushed together with tag to `origin`, remote verified after push).
 - Formal docs: `docs/project05/DELIVERY_REPORT.md` (unified A–Q report), `docs/project05/README.md` (Chinese project entry), `docs/project05/PERFORMANCE.md` section 15 (statistical reconciliation), `docs/project05/audit/SOURCE_AUDIT_LEDGER.json`, `REQUIREMENTS_TRACEABILITY.json`, `FINAL_ACCEPTANCE_SUMMARY.json`, `docs/project05/evidence/m6/` (logs, retest, demo, test matrix).
 - Historical M0–M5 reports preserved as process evidence; M6 reconciliation corrects M5's outdated +166/-0 statement (true final +172/-0), ALL24 ENABLE 49/49 miscount (true 47/47), and missing M5 smoke log reference (final-source smoke log in `evidence/m6/benchdnn_smoke_release.log`).
 
@@ -47,8 +48,8 @@
 
 - Workspace: repository root; branch `project05/main`.
 - Remotes: `upstream` = `https://github.com/uxlfoundation/oneDNN.git` (untouched); `origin` = `git@github.com:wangwangscodeheart/oneDNN-CPU-Performance-Engineering.git` (was empty at M6 start; M6 pushes `project05/main` and `project05-v1.0.0` without force).
-- M6 delivery content commit and final seal commit SHAs: recorded in final seal commit / `docs/project05/audit/FINAL_ACCEPTANCE_SUMMARY.json` and final delivery output. Tag `project05-v1.0.0` annotated on final seal commit; remote branch/tag SHA verified equal local after push.
-- Default branch: verify remote HEAD after push; set to `project05/main` if possible, otherwise recorded for manual setting in GitHub settings.
+- M6 delivery content commit `b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341` and final seal commit (tag `project05-v1.0.0` target) recorded in `docs/project05/audit/FINAL_ACCEPTANCE_SUMMARY.json`, `docs/project05/evidence/m6/git_remote_verification.txt`, and final delivery output. Tag `project05-v1.0.0` annotated on final seal commit; remote branch/tag SHA verified equal local after push.
+- Default branch: `project05/main` verified via `git ls-remote --symref origin HEAD` after branch push; no manual GitHub setting required.
 - CI: **NOT RUN** (no GitHub API/gh credential verification; no local CI execution; upstream CI results not reused).
 - `.idea/` remains untracked pre-existing metadata. No build artifacts/PDB/EXE/DLL/temp worktrees/diagnostic binaries/secrets committed; evidence retained. `LICENSE`, NOTICE, upstream README preserved with PROJECT 05 Chinese entry block at top.
 - Working tree target: clean except untracked `.idea/`; all M6 delivery files committed and pushed.

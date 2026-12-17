@@ -15,8 +15,8 @@
     "final_core_file_blob_sha": "d65474fdb399c11b5ba15a4f545b301ddf11dc70",
     "final_core_diff_vs_upstream": "+172/-0 insertions",
     "final_release_tag": "project05-v1.0.0",
-    "final_delivery_content_commit_sha": "to be recorded in seal commit after content commit",
-    "final_seal_commit_sha": "annotated tag project05-v1.0.0 target; verified by git rev-parse/ls-remote after push",
+    "final_delivery_content_commit_sha": "b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341",
+    "final_seal_commit_sha": "annotated tag project05-v1.0.0 target (final seal commit recording content commit SHA and remote verification; verified by git rev-parse/ls-remote after push)",
     "final_release_dll_sha256": "308D1BBF849CC989DEF3FD871849540C4AA6757E408D5DCCBBF7AEF5B31F4903",
     "final_debug_dll_sha256": "09639C8BCA0C002387E34B130CC0EA6179A754733995A36E2C469ABD4A1B3082"
   },
@@ -28,7 +28,7 @@
     "reproducible_demo": "PASS",
     "docs_and_report": "PASS",
     "repo_hygiene": "PASS",
-    "github_push_and_tag": "performed in M6; remote verification recorded in final seal commit / git ls-remote",
+    "github_push_and_tag": "PASS: project05/main and annotated tag project05-v1.0.0 pushed to personal origin; remote branch/default branch/tag verified equal local; no force push; upstream untouched",
     "ci_status": "NOT RUN"
   },
   "source_freeze": {
@@ -200,9 +200,11 @@
     "upstream_url": "https://github.com/uxlfoundation/oneDNN.git",
     "branch": "project05/main",
     "origin_state_before_push": "empty (git ls-remote origin returned no refs; SSH access works)",
-    "push_performed": "performed in M6 (project05/main and annotated tag project05-v1.0.0; no force push; upstream untouched)",
-    "default_branch": "verify with git ls-remote --symref origin HEAD after push; if not set to project05/main record manual setting",
-    "remote_branch_sha_verified_equal_local": "verified after final push; see final seal commit / git ls-remote",
+    "push_performed": "PASS in M6: git push -u origin project05/main; annotated tag project05-v1.0.0 pushed; no force push; origin was empty before push; upstream untouched",
+    "content_commit_pushed_sha": "b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341",
+    "default_branch": "project05/main (verified via git ls-remote --symref origin HEAD => ref: refs/heads/project05/main HEAD; no manual setting required)",
+    "remote_branch_sha_verified_equal_local": "content commit b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341 verified equal via git ls-remote origin refs/heads/project05/main; final seal commit and tag project05-v1.0.0 pushed and verified via git ls-remote after seal",
+    "remote_verification_file": "docs/project05/evidence/m6/git_remote_verification.txt",
     "ci_status": "NOT RUN",
     "repo_hygiene": {
       "build_artifacts_tracked": false,

@@ -1,0 +1,11 @@
+PROJECT 05 M6 remote verification (performed 2026-12-17 UTC)
+content_commit=b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341
+origin_url=git@github.com:wangwangscodeheart/oneDNN-CPU-Performance-Engineering.git
+upstream_url=https://github.com/uxlfoundation/oneDNN.git
+git ls-remote --symref origin HEAD => ref: refs/heads/project05/main HEAD
+git ls-remote origin refs/heads/project05/main => b0bf5ace454db9bb1fbd3a7e4ab83f98e17e9341 refs/heads/project05/main
+default_branch=project05/main (verified via remote symref HEAD; no manual setting required)
+push_method=git push -u origin project05/main (no force; origin was empty before push)
+upstream_pushed=no
+release_tag=project05-v1.0.0 annotated on final seal commit; pushed to origin after seal commit; tag remote SHA check recorded in final delivery output (git ls-remote origin refs/tags/project05-v1.0.0 'refs/tags/project05-v1.0.0^{}')
+ci_status=NOT RUN
