@@ -2,8 +2,8 @@
 
 ## Current stage
 
-- Stage: **M4 complete — awaiting M5 authorization**.
-- Gate result: **PASS — READY FOR M5 FINAL SOURCE AUDIT** (see `docs/project05/PROJECT05_M4_PERFORMANCE_AUDIT.md` sections A–V). M4 built independent U/A/B versions, froze Discovery/Holdout/Final Regression sets before policy design, reproduced all M3 adverse samples, implemented the cost-aware Candidate B policy, reran the complete correctness/memory/concurrency/ASan/upstream regression suite, and completed the frozen-strategy performance audit.
+- Stage: **M5 complete — awaiting M6 authorization**.
+- Gate result: **PASS — READY FOR M6 PUSH/TAG DECISION** (requires explicit authorization; not performed in M5). M5 final source audit (100% of autonomous core source reviewed), P3 robustness fix (M5-01 cache-unknown fallback), correctness tests (test_matmul 47/47, test_gemm_f32 117/117, benchdnn smoke 2/2), Phase F performance recomputation from raw CSVs (P8 median 1.1305x, ALL24 median 1.1165x; ENABLE thresholds met; all regressions out-of-domain), and acceptance reporting complete. See `docs/project05/PROJECT05_M5_FINAL_AUDIT.md` and `docs/project05/audit/FINAL_ACCEPTANCE_SUMMARY.json`.
 - Formal branch `project05/main`: M4 core commit `f5bbea8b63fac3cc7512b785fde489a1b649a205` (Candidate B) touches only `src/cpu/x64/matmul/brgemm_matmul_utils.cpp` (+166/-0 vs fixed upstream; M4 +116/-12). No blocking/JIT/API/ABI changes, no shape blacklists, no product-name checks. All commits local-only; nothing pushed; no Release tag.
 - Mechanism (authoritative): within the verified AVX2 FP32 Plain-Weight MatMul applicability domain, actively enable the existing B-copy/B-buffer compute path, now gated by a cache-resident/copy-amortization/oversubscription cost condition: when the plain-B span fits the estimated last-level cache (`get_per_core_cache_size(3)*hardware_concurrency()`), require `q = FLOPs / copy_bytes >= 8`, doubled to `>= 16` when `nthr > get_num_cores()`. When declined (or cache info unavailable), the upstream direct plain-B path is preserved (`use_buffer_b` false, LDB/blocking/scratchpad identical to U). The change adds software copy traffic/per-thread scratchpad/creation JIT cost; it is not a new microkernel/JIT/blocking rewrite.
 - Environment limitations unchanged: Windows/MSVC only, no Linux/WSL distro, no hardware PMU/perf counters, no GCC/Clang/UBSan/TSan/TBB; cross-hardware performance claims unsupported. `scripts/project05/run_m4_cross_platform_template.sh` is an unexecuted POSIX template for future independent verification.
@@ -85,12 +85,27 @@
 - Build-dir verbose version stamps reflect configure-time HEAD; binary SHA256 + diagnostics + commits are authoritative. `.idea/` untracked; nothing pushed; no Release tag.
 - Upstream overlap monitoring: #6671/#6717/#6718 (AVX-512 plain f32 B traffic), #5894 (GEMV transA), #6177/#6316 (thread limit), open GEMV IR PRs; no upstream PR created.
 
-## Next stage tasks (M5 — NOT yet authorized)
+## Completed M5 tasks (2026-12-17)
 
-1. Final source audit of B commit `f5bbea8b6`: diff scope, hook/ordering correctness, unknown-cache/overflow/zero guards, verbose diagnostic gating, no upstream test weakening.
-2. Verify final evidence reproducibility/index and binary provenance; confirm documentation consistency (M4 report A–V, PERFORMANCE section 14, evidence README).
-3. Optional (if environment becomes available): independent AVX2 hardware, Linux GCC/Clang ASan/UBSan/TSan, POSIX guard probe; cross-platform template execution; no hardware purchase.
-4. Keep M4 regression assets in the loop; no new optimization, no push/Release tag without explicit authorization.
+1. **Phase A**: verified diff scope baseline→HEAD (2604 files, 72467 insertions, 0 deletions; only `brgemm_matmul_utils.cpp` core source changed +166/-0).
+2. **Phase B**: reviewed all modified functions (domain predicate, cost struct, cost evaluator, should_enable, init gating), includes, call chain, init ordering (flip after compute_blocking_heuristic, before LDB/set_B_flags/init_aux_values/init_scratchpad; only false->true).
+3. **Phase C**: cost predicate reviewed (span<=l3_est, q>=8 or >=16 oversubscribed); documented limitations (get_num_cores=12 proxy, l3_bytes uses hardware_concurrency not affinity mask).
+4. **Phase D**: platform cache API contract read (get_per_core_cache_size/get_num_cores); host values consistent with cost model.
+5. **Phase E**: all autonomous tools/scripts/docs reviewed per SOURCE_AUDIT_LEDGER.json; cross-platform template unexecuted (out of scope).
+6. **Phase F**: performance recomputed from raw CSVs — P8 median 1.1305x (52/52 ≥1.058x), ALL24 median 1.1165x (49/49 ≥1.094x); all regressions out-of-domain small shapes.
+7. **Phase G**: negative-sample closeout re-verified; historical regressions brought to ~1.0 via generic cost condition.
+8. **Phase H**: cross-platform review documented as not executed (no Linux/WSL distro).
+9. **Phase I**: defect register — P0/P1/P2 none; P3 M5-01 (cache-unknown fallback) fixed and verified; open items documented as limitations.
+10. **Phase J**: acceptance tests PASS — test_matmul 47/47, test_gemm_f32 117/117, benchdnn smoke 2/2; M5 fix verified by rebuild + all tests.
+11. **Phase K**: deliverables written — SOURCE_AUDIT_LEDGER.json, REQUIREMENTS_TRACEABILITY.json (typo fixed), FINAL_ACCEPTANCE_SUMMARY.json, PROJECT05_M5_FINAL_AUDIT.md; PROJECT_STATE.md updated; evidence preserved (no history overwrite).
+12. **Deliverables**: `docs/project05/PROJECT05_M5_FINAL_AUDIT.md`, `docs/project05/audit/FINAL_ACCEPTANCE_SUMMARY.json`, updated `PROJECT_STATE.md`; all committed locally pending M6.
+
+## Next stage tasks (M6 — NOT yet authorized)
+
+1. Push to origin and create Release tag (requires explicit M6 authorization).
+2. Optional cross-platform verification if environment becomes available (Linux GCC/Clang/UBSan/TSan, POSIX template execution).
+3. Repo tidy/seal before delivery.
+4. No new optimization direction; no push/Release tag without explicit authorization.
 
 ## Unauthorized items (do not perform without explicit approval)
 

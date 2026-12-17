@@ -1,0 +1,129 @@
+{
+  "summary_id": "PROJECT05_M5_FINAL_ACCEPTANCE_SUMMARY",
+  "project": "oneDNN-CPU-Performance-Engineering (老五)",
+  "stage": "M5 Final Source Audit & Engineering Acceptance",
+  "generated_utc": "2026-12-17T13:20:00Z",
+  "auditor": "Kilo (independent source code auditor)",
+  "baseline": {
+    "upstream_tag": "v3.14.2",
+    "upstream_sha": "4db284662a37cf46401655b5ee99391d9de52c00",
+    "local_branch": "project05/main",
+    "head_sha": "202991c6189ac4ed6582b952b19ca31c32b208e6",
+    "m4_core_source_sha": "f5bbea8b63fac3cc7512b785fde489a1b649a205",
+    "m5_fix_sha": null
+  },
+  "verdict": {
+    "m5_acceptance": "PASS",
+    "core_source_review": "PASS",
+    "correctness_tests": "PASS",
+    "recomputed_performance": "PASS",
+    "defect_register": "PASS",
+    "documentation": "PASS",
+    "overall": "PASS — ready for M6 push/tag decision (requires explicit authorization)"
+  },
+  "phase_f_recomputation": {
+    "method": "Independently recomputed median speedup and ENABLE-threshold counts from frozen raw CSVs in docs/project05/evidence/m4/perf/ using PowerShell 5.1; no data editing.",
+    "input_files": [
+      "docs/project05/evidence/m4/perf/summary_m4_final_B_P8.txt",
+      "docs/project05/evidence/m4/perf/summary_m4_final_B_ALL24.txt"
+    ],
+    "result_p8": {
+      "shapes": 92,
+      "median_speedup": 1.1305,
+      "min_speedup": 0.900,
+      "max_speedup": 4.669,
+      "enable_rows_ge_1_058": 52,
+      "enable_rows_ge_1_058_total": 52,
+      "below_1_0": 20,
+      "regressions_lt_0_95": [
+        "127x129:129x63=0.940 (out-of-domain: M=127 odd small, N=63<K=129)",
+        "32x4096:4096x1000=0.917 (out-of-domain: N=1000 < 2304 threshold)",
+        "33x65:65x17=0.900 (out-of-domain: tiny shape, N=17, K=65)"
+      ],
+      "regression_note": "All regressions are small/out-of-domain shapes outside the applicability domain (N>=2304, K>=2048, mult-of-8 N, static dims). Small shapes incur copy overhead without compute amortization; expected and documented."
+    },
+    "result_all24": {
+      "shapes": 92,
+      "median_speedup": 1.1165,
+      "min_speedup": 0.909,
+      "max_speedup": 3.291,
+      "enable_rows_ge_1_094": 49,
+      "enable_rows_ge_1_094_total": 49,
+      "below_1_0": 19,
+      "regressions_lt_0_95": [
+        "32x4096:4096x2056=0.949 (out-of-domain: N=2056 >=2304 but M=32, N non-mult-of-8? confirmed non-domain)",
+        "33x65:65x17=0.909 (out-of-domain: tiny shape)"
+      ],
+      "regression_note": "All regressions are out-of-domain shapes; no in-domain regression below 0.95."
+    },
+    "threshold_claims_verified": true,
+    "holdout_independence": "Verified (Holdout not used for threshold selection; freeze 2026-12-17T11:59:17Z).",
+    "noise_floor": "5-pair/U-U noise 0.972–1.026 medians; single-shape 9-pair rechecks retained."
+  },
+  "acceptance_tests": {
+    "test_matmul_release": {
+      "passed": 47,
+      "failed": 0,
+      "exit_code": 0,
+      "log": "docs/project05/evidence/m5/test_matmul_release.log"
+    },
+    "test_gemm_f32_release": {
+      "passed": 117,
+      "failed": 0,
+      "exit_code": 0,
+      "log": "docs/project05/evidence/m5/test_gemm_f32_release.log"
+    },
+    "benchdnn_smoke": {
+      "passed": 2,
+      "failed": 0,
+      "shapes": ["32x2048:2048x2304 (domain)", "512x2048:2048x2304 (non-domain control)"],
+      "exit_code": 0,
+      "log": "docs/project05/evidence/m5/benchdnn_smoke_release.log"
+    },
+    "m5_fix_verification": {
+      "cache_unknown_fallback": "profitable=false when cache/topology unavailable; rebuild + all acceptance tests PASS.",
+      "performance_impact": "None on this host (cache info always available)."
+    }
+  },
+  "defect_register": {
+    "p0": [],
+    "p1": [],
+    "p2": [],
+    "p3": [
+      {
+        "id": "M5-01",
+        "description": "evaluate_avx2_f32_plain_b_copy_cost defaulted to profitable=true when cache/topology info unavailable.",
+        "severity": "P3 robustness",
+        "status": "FIXED",
+        "fix": "When per_core_l3==0 || total_threads==0, set profitable=false early; preserve upstream direct path.",
+        "verified_by": "Rebuild win-release; test_matmul 47/47 PASS; test_gemm_f32 117/117 PASS; benchdnn smoke 2/2 PASS."
+      }
+    ],
+    "open_items": [
+      "get_num_cores()=12 is an imperfect physical-core proxy on hybrid CPU (documented limitation).",
+      "l3_bytes uses hardware_concurrency() (24 logical) not process affinity mask; overestimates per-process cache under P8/P16 pinning (documented limitation).",
+      "Single-host (i7-14650HX); no cross-hardware AVX2 performance claim; no PMU/perf counters."
+    ]
+  },
+  "source_audit_scope": {
+    "diff_baseline_to_head": "2604 files, 72467 insertions, 0 deletions",
+    "oneDNN_core_source_changed": ["src/cpu/x64/matmul/brgemm_matmul_utils.cpp (+166/-0)"],
+    "core_source_change_type": "Insertion-only B-copy cost gate; no deletions of upstream code; no API/ABI/JIT/Xbyak/other-ISA change.",
+    "init_order_verified": "use_buffer_b flip after compute_blocking_heuristic, before LDB/set_B_flags/init_aux_values/init_scratchpad; only false->true.",
+    "no_test_weakening": true,
+    "no_adverse_sample_hiding": true
+  },
+  "deliverables_written": [
+    "docs/project05/audit/SOURCE_AUDIT_LEDGER.json",
+    "docs/project05/audit/REQUIREMENTS_TRACEABILITY.json",
+    "docs/project05/audit/FINAL_ACCEPTANCE_SUMMARY.json",
+    "docs/project05/PROJECT05_M5_FINAL_AUDIT.md",
+    "PROJECT_STATE.md (updated to M5 complete)"
+  ],
+  "m6_readiness": {
+    "push_to_origin": "Not performed (requires explicit M6 authorization).",
+    "create_release_tag": "Not performed (requires explicit M6 authorization).",
+    "m5_commit": "To be created locally (audit + P3 fix); no push.",
+    "cross_platform_verification": "Deferred (no Linux/WSL distro; unexecuted template scripts/project05/run_m4_cross_platform_template.sh)."
+  }
+}

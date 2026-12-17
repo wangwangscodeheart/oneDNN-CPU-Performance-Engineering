@@ -1733,8 +1733,9 @@ struct avx2_f32_plain_b_copy_cost_t {
 // direct path is cheap to re-read, so require at least 8 FLOPs per copied
 // byte, doubled when the thread count exceeds the number of physical cores.
 // The estimated L3 capacity uses the per-core L3 share times the total logical
-// CPU count. If cache/topology information is unavailable, keep the domain
-// behavior without the cost gate.
+// CPU count. If cache/topology information is unavailable, the cost gate is
+// declined and the upstream direct plain-B path is preserved (conservative
+// fallback: do not add the B-copy path when the benefit cannot be estimated).
 avx2_f32_plain_b_copy_cost_t evaluate_avx2_f32_plain_b_copy_cost(
         const brgemm_matmul_conf_t &bgmmc) {
     avx2_f32_plain_b_copy_cost_t c;
@@ -1765,7 +1766,12 @@ avx2_f32_plain_b_copy_cost_t evaluate_avx2_f32_plain_b_copy_cost(
 
     const unsigned per_core_l3 = platform::get_per_core_cache_size(3);
     const unsigned total_threads = std::thread::hardware_concurrency();
-    if (per_core_l3 == 0 || total_threads == 0) return c;
+    // Conservative fallback: when cache/topology information is unavailable,
+    // do not add the B-copy path; preserve the upstream direct plain-B behavior.
+    if (per_core_l3 == 0 || total_threads == 0) {
+        c.profitable = false;
+        return c;
+    }
     c.cache_known = true;
     c.l3_bytes = static_cast<double>(per_core_l3) * total_threads;
     const double row_stride_bytes = bgmmc.B_strides[1] > 0
