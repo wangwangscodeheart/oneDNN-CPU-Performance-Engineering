@@ -1,318 +1,180 @@
 {
-  "audit_id": "PROJECT05_M5_SOURCE_AUDIT_LEDGER",
+  "audit_id": "PROJECT05_M6_FINAL_SOURCE_AUDIT_LEDGER",
   "project": "oneDNN-CPU-Performance-Engineering (老五)",
-  "stage": "M5 Final Source Audit & Engineering Acceptance",
-  "generated_utc": "2026-12-17T12:56:00Z",
+  "stage": "M6 Final Delivery & Repository Freeze",
+  "generated_utc": "2026-12-17T13:55:40Z",
   "auditor": "Kilo (independent source code auditor)",
   "baseline": {
     "upstream_tag": "v3.14.2",
     "upstream_sha": "4db284662a37cf46401655b5ee99391d9de52c00",
     "local_branch": "project05/main",
-    "head_sha": "202991c6189ac4ed6582b952b19ca31c32b208e6",
+    "m2_core_source_sha": "b0a357a25dddba1986ab241477d6f8293cd1a7f3",
     "m4_core_source_sha": "f5bbea8b63fac3cc7512b785fde489a1b649a205",
-    "m4_final_record_sha": "202991c6189ac4ed6582b952b19ca31c32b208e6"
+    "final_business_source_sha": "fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b",
+    "final_core_file_blob_sha": "d65474fdb399c11b5ba15a4f545b301ddf11dc70",
+    "final_release_tag": "project05-v1.0.0",
+    "final_delivery_commit_sha": "sealed commit recorded in PROJECT_STATE.md and FINAL_ACCEPTANCE_SUMMARY.json (tag project05-v1.0.0)"
   },
-  "comparison": "git diff 4db284662a37cf46401655b5ee99391d9de52c00..HEAD",
+  "comparison": "git diff 4db284662a37cf46401655b5ee99391d9de52c00..fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b",
   "diff_scope": {
-    "files_changed_total": 2604,
-    "insertions_total": 72467,
-    "deletions_total": 0,
+    "files_changed_total_at_final_business_source": 2612,
+    "insertions_total_at_final_business_source": 73430,
+    "deletions_total_at_final_business_source": 0,
     "oneDNN_core_source_files_changed": [
       "src/cpu/x64/matmul/brgemm_matmul_utils.cpp"
     ],
-    "oneDNN_core_source_insertions": 166,
+    "oneDNN_core_source_insertions": 172,
     "oneDNN_core_source_deletions": 0,
-    "note": "All remaining changed files are autonomous project05 docs/scripts/tools/evidence; no upstream CMakeLists.txt, API/ABI, JIT, Xbyak, or other-ISA source was modified."
+    "core_source_change_breakdown": "M2 b0a357a2: +62/-0; M4 f5bbea8b63: +166/-0 vs upstream (M4 delta +116/-12); M5 fd6b6179b3: +172/-0 vs upstream (M4->final +9/-3, net +6) adding cache-unknown conservative fallback.",
+    "note": "All remaining changed files at final business source are autonomous project05 docs/scripts/tools/evidence; M6 adds delivery report, Chinese project README, demo tool/script, M6 evidence and updated audit JSON/state. No upstream CMakeLists.txt, API/ABI, JIT, Xbyak, blocking heuristic, tests or other-ISA source was modified. No build artifacts or .idea are tracked.",
+    "m6_additional_scope": [
+      "docs/project05/README.md (Chinese project entry)",
+      "docs/project05/DELIVERY_REPORT.md (final unified delivery report)",
+      "docs/project05/PERFORMANCE.md (section 15 reconciliation appended)",
+      "docs/project05/evidence/m6/ (final-source rebuild/test/perf/demo/cache-unknown evidence, test_matrix.csv, README.md)",
+      "tools/project05/demo/ (reproducible CLI demo source + CMakeLists, no hardcoded absolute paths)",
+      "scripts/project05/run_demo.ps1",
+      "scripts/project05/m6_shapes_retest.txt",
+      "scripts/project05/m6_shapes_single_neg.txt",
+      "docs/project05/audit/*.json updated to final state; PROJECT_STATE.md updated; root README.md top PROJECT 05 entry added; LICENSE/upstream README preserved"
+    ]
   },
   "git_state_verified": {
-    "head": "202991c6189ac4ed6582b952b19ca31c32b208e6 (M4 final record commit)",
+    "final_business_source_head": "fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b (docs: record PROJECT 05 M5 final source audit and engineering acceptance; contains M5-01 P3 source fix)",
     "branch": "project05/main",
     "remotes": {
-      "upstream": "https://github.com/uxlfoundation/oneDNN.git (fetch+push, unmodified)",
-      "origin": "git@github.com:wangwangscodeheart/oneDNN-CPU-Performance-Engineering.git (fetch+push, local-only commits, not pushed)"
+      "upstream": "https://github.com/uxlfoundation/oneDNN.git (fetch+push, not modified, not pushed)",
+      "origin": "git@github.com:wangwangscodeheart/oneDNN-CPU-Performance-Engineering.git (fetch+push; empty at M6 start; M6 pushes project05/main and project05-v1.0.0 without force)"
     },
-    "working_tree": "only untracked .idea/ (pre-existing IDE metadata, excluded)",
+    "working_tree": "only untracked .idea/ (pre-existing IDE metadata, never committed)",
     "upstream_sha_is_ancestor_of_head": true,
+    "m2_core_sha_is_ancestor_of_head": true,
     "m4_core_sha_is_ancestor_of_head": true,
-    "merge_base_head_upstream_main": "4025da4b5fdf6e2a647755675675675675675675"
+    "history_rewrite_or_force_push": false
   },
   "core_source_change": {
     "path": "src/cpu/x64/matmul/brgemm_matmul_utils.cpp",
-    "job_responsibility": "BRGEMM FP32 MatMul configuration utilities: domain predicate, cost model, and init-time gating that selectively enables the pre-existing upstream B-copy/B-buffer (use_buffer_b) path for plain AVX2 f32 GEMM.",
-    "modification_type": "Insertion-only (+166 M4; M5 added a conservative cache-unknown fallback, net +~8). No deletions of upstream code.",
-    "corresponding_requirement": "M2/M4 Candidate B cost-aware B-copy gating (cache-residency + compute-intensity + oversubscription double threshold).",
+    "job_responsibility": "BRGEMM FP32 MatMul configuration utilities: domain predicate, cost model, init-time gating that selectively enables the pre-existing upstream B-copy/B-buffer (use_buffer_b) path for plain AVX2 f32 GEMM, with conservative unknown-cache fallback.",
+    "modification_type": "Insertion-only vs fixed upstream (+172/-0). No deletions of upstream code. M5-01 changed 3 comment/guard lines and added 5 lines (+9/-3 in M4->final diff).",
+    "corresponding_requirement": "M2/M4 Candidate B cost-aware B-copy gating (cache-residency + compute-intensity + oversubscription double threshold) and M5-01 cache-unknown fallback.",
     "modified_functions": [
-      "is_avx2_f32_plain_b_copy_domain(bgmmc, bm_conf_utils) [NEW]",
-      "avx2_f32_plain_b_copy_cost_t [NEW struct]",
-      "evaluate_avx2_f32_plain_b_copy_cost(bgmmc) [NEW]",
-      "should_enable_avx2_f32_plain_b_copy(bgmmc, bm_conf_utils) [NEW]",
-      "init_brgemm_matmul_conf(...) [EDIT: added gating block + verbose diagnostics]"
+      "is_avx2_f32_plain_b_copy_domain(bgmmc, bm_conf_utils) [NEW, line ~1685]",
+      "avx2_f32_plain_b_copy_cost_t [NEW struct, line ~1715]",
+      "evaluate_avx2_f32_plain_b_copy_cost(bgmmc) [NEW, line ~1739]",
+      "should_enable_avx2_f32_plain_b_copy(bgmmc, bm_conf_utils) [NEW, line ~1800]",
+      "init_brgemm_matmul_conf(...) [EDIT: gating block ~2703-2721 + opt-in verbose diagnostics ~2893-2922]"
     ],
     "includes_added": ["<thread>", "\"common/verbose.hpp\""],
-    "affected_call_chain": "dnnl_matmul_primitive_desc_create -> matmul_desc_init -> cpu_matmul_list:get_matmul_impl_list -> brgemm_matmul_t<avx2> -> init_brgemm_matmul_conf -> (NEW) should_enable_avx2_f32_plain_b_copy -> bgmmc.use_buffer_b=true -> LDB=get_actual_LDB() (wei_n_blk) -> init_aux_values -> init_scratchpad (buffer_b) -> JIT copy kernel -> execute_body.",
-    "initialization_order_verified": "use_buffer_b flip occurs AFTER compute_blocking_heuristic and BEFORE LDB (get_actual_LDB), set_B_flags, init_aux_values, and init_scratchpad, so descriptor/buffer/kernel stay consistent. use_buffer_b is only flipped false->true, never true->false.",
-    "test_basis": "M2/M3/M4 correctness + guard + memory + concurrency + ASan suites; M4 frozen performance matrix; M5 gtest/test_matmul (47 PASS), test_gemm_f32 (117 PASS), benchdnn smoke (domain + non-domain PASS).",
-    "audit_status": "REVIEWED - no P0/P1 correctness defects found; one P3 robustness hardening applied (cache-unknown conservative fallback).",
+    "cost_predicate": {
+      "domain": "AVX2, f32 src/wei/dst/acc, plain layouts, 2D, batch=1, static dims, non-GEMV, zero offsets, no bias/reduce/sum/eltwise/binary/scales/decompression/sparse/s8s8/zp; 2<=M<=256, N>=2304, K>=2048, N%8==0, N non-power-of-two.",
+      "cache_model": "span_bytes = (K-1)*B_row_stride + N*sizeof(float); l3_bytes = get_per_core_cache_size(3) * hardware_concurrency(); if per_core_l3==0 or total_threads==0 then profitable=false (conservative upstream fallback).",
+      "compute_model": "q = FLOPs / copy_bytes; copy_bytes = M_chunks*N_chunks*K*wei_n_blk*sizeof(float). If span_bytes > l3_bytes enable; else require q>=8, doubled to q>=16 when nthr > get_num_cores().",
+      "host_values": "per_core_l3=1310720 B, hardware_concurrency=24, l3_bytes=31457280 B, get_num_cores=12."
+    },
+    "affected_call_chain": "dnnl_matmul_primitive_desc_create -> matmul_desc_init -> cpu_matmul_list:get_matmul_impl_list -> brgemm_matmul_t<avx2> -> init_brgemm_matmul_conf -> compute_blocking_heuristic -> (NEW) should_enable_avx2_f32_plain_b_copy -> bgmmc.use_buffer_b=true -> wei_n_blk/LDB=get_actual_LDB() -> set_B_flags -> init_aux_values -> init_scratchpad(buffer_b) -> JIT copy kernel -> execute_body -> parallel().",
+    "initialization_order_verified": "use_buffer_b flip occurs AFTER compute_blocking_heuristic and BEFORE wei_n_blk adjustment, LDB (get_actual_LDB), set_B_flags, init_aux_values, init_scratchpad and copy kernel creation; only flips false->true, never true->false.",
+    "api_abi_change": false,
+    "jit_xbyak_blocking_change": false,
+    "temporary_experiment_switches": false,
+    "benchmark_specific_logic": false,
+    "known_diagnostic_observation": "P3-02: opt-in verbose fallback line reuses reason=cache_resident_low_compute for cache-unknown fallback; l3_bytes=0 and min_flops_per_copy_byte=0.0 distinguish it. Cosmetic diagnostic label only; source frozen, no behavior impact.",
+    "m6_source_verification": {
+      "config_equivalence_vs_m4_B": "184/184 rows exact match (92 shapes x P8/ALL24) for hit/use_buffer_b/blocking/chunks/LDB/wei_n_blk/copy calls/bytes/scratchpad; evidence/m6/model_final_config.csv vs evidence/m4/model/model_m4B_config.csv.",
+      "cache_unknown_simulation": "Temporary diagnostic worktree from fd6b6179b3 with test-only level-3 cache query override: control enabled scratchpad 2102528; unknown-cache target fallback scratchpad 5248 equal baseline, reference PASS; negative fallback scratchpad 5248. Evidence: evidence/m6/cacheunknown_*.",
+      "final_source_retests": "Release/Debug gtests PASS; correctness 59 probes + 24 modes + 38 parity + 35 config rows + 12 thread sweep PASS; memory 82/82 PASS; concurrency 7/7 PASS; smoke 2/2 PASS; targeted perf retest 11 shapes P8/ALL24 5 pairs + 9-pair negative ALL24 retained; demo PASS."
+    },
+    "audit_status": "REVIEWED - no P0/P1/P2 defects; P3 M5-01 fixed in fd6b6179b3; P3-02 diagnostic wording open accepted.",
     "open_items": [
-      "Cache-unknown fallback hardened in M5 (profitable=false instead of default true).",
-      "l3_bytes uses hardware_concurrency() (24 logical) not the process affinity mask; overestimates per-process cache under P8/P16 pinning (documented limitation, not a defect).",
+      "P3-02 cosmetic verbose reason label for cache-unknown fallback (accepted; source frozen).",
+      "l3_bytes uses hardware_concurrency() (24 logical) not process affinity mask; overestimates per-process cache share under P8/P16 affinity (documented limitation, not a defect).",
       "get_num_cores()=12 is an imperfect physical-core proxy on this hybrid CPU (documented)."
     ]
   },
   "autonomous_tools": [
-    {
-      "path": "tools/project05/cpu_probe/CMakeLists.txt",
-      "job_responsibility": "CMake build for CPU CPUID/topology probe.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/cpu_probe/cpu_probe.cpp",
-      "job_responsibility": "Probes CPUID/cache/topology; records get_per_core_cache_size(1/2/3), get_num_cores(), hardware_concurrency(), ISA. Feeds B1 cache-info audit.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/m1_probe/CMakeLists.txt",
-      "job_responsibility": "CMake build for M1 probe.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/m1_probe/m1_probe.cpp",
-      "job_responsibility": "M1 mechanism research prototype probe.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/m2_probe/CMakeLists.txt",
-      "job_responsibility": "CMake build for M2 probe.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/m2_probe/m2_probe.cpp",
-      "job_responsibility": "M2 probe; config/copy model and shape exploration.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/m4_probe/CMakeLists.txt",
-      "job_responsibility": "CMake build for M4 probe.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/m4_probe/m4_probe.cpp",
-      "job_responsibility": "M4 probe; verifies init order / overflow / zero / unknown-platform fallback.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/platform_probe/CMakeLists.txt",
-      "job_responsibility": "CMake build for platform probe.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/platform_probe/platform_probe.cpp",
-      "job_responsibility": "Platform probe; records cache/topology values used in evidence.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/asan_negative_control/CMakeLists.txt",
-      "job_responsibility": "CMake build for ASan negative control.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "tools/project05/asan_negative_control/asan_negative_control.cpp",
-      "job_responsibility": "ASan negative control (out-of-bounds trigger) validating ASan instrumentation boundary (JIT uninstrumented).",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    }
+    {"path": "tools/project05/cpu_probe/CMakeLists.txt", "job_responsibility": "CMake build for CPU CPUID/topology probe.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/cpu_probe/cpu_probe.cpp", "job_responsibility": "Probes CPUID/cache/topology; records get_per_core_cache_size(1/2/3), get_num_cores(), hardware_concurrency(), ISA.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/platform_probe/CMakeLists.txt", "job_responsibility": "CMake build for platform cache/topology probe.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/platform_probe/platform_probe.cpp", "job_responsibility": "Records platform cache/topology values used in evidence.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/m1_probe/CMakeLists.txt", "job_responsibility": "CMake build for M1 mechanism prototype probe.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/m1_probe/m1_probe.cpp", "job_responsibility": "M1 mechanism research prototype probe.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/m2_probe/CMakeLists.txt", "job_responsibility": "CMake build for M2/M3/M6 shared probe.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/m2_probe/m2_probe.cpp", "job_responsibility": "FP64 reference modes 0-11, config model, guard/userscratch/strided/unaligned/offset/pd_threads/concurrency probe.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/m4_probe/CMakeLists.txt", "job_responsibility": "CMake build for M4 lifecycle/coldwarm probe.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/m4_probe/m4_probe.cpp", "job_responsibility": "Lifecycle creation/cache and cold/warm/rotation/weight-change probe.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/asan_negative_control/CMakeLists.txt", "job_responsibility": "CMake build for ASan negative control.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/asan_negative_control/asan_negative_control.cpp", "job_responsibility": "ASan negative control (clean vs heap-buffer-overflow) validating ASan instrumentation boundary.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/demo/CMakeLists.txt", "job_responsibility": "CMake build for reproducible CLI demo; derives repo root from source dir, no absolute D: path.", "modification_type": "NEW (M6)", "audit_status": "REVIEWED"},
+    {"path": "tools/project05/demo/demo.cpp", "job_responsibility": "Actual oneDNN MatMul CLI demo: CPU/ISA/version/impl/scratchpad, timing, FP64 correctness, repeat/input checks; used with baseline and optimized DLLs.", "modification_type": "NEW (M6)", "audit_status": "REVIEWED"}
   ],
   "autonomous_scripts": [
-    {
-      "path": "scripts/project05/run_baseline.ps1",
-      "job_responsibility": "Baseline benchdnn runner with affinity masks (1t/P4/P8/P16/E8/ALL24/U*).",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m1_ab.ps1",
-      "job_responsibility": "M1 A/B comparison runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m2_ab_bins.ps1",
-      "job_responsibility": "M2 binary A/B runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m2_probes.ps1",
-      "job_responsibility": "M2 probe runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m2_regression.ps1",
-      "job_responsibility": "M2 regression runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m3_adverse_perf.ps1",
-      "job_responsibility": "M3 adverse performance runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m3_asan.ps1",
-      "job_responsibility": "M3 ASan runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m3_concurrency.ps1",
-      "job_responsibility": "M3 concurrency runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m3_correctness.ps1",
-      "job_responsibility": "M3 correctness runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m3_memory_safety.ps1",
-      "job_responsibility": "M3 memory safety runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m3_upstream.ps1",
-      "job_responsibility": "M3 upstream regression runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m4_config_model.ps1",
-      "job_responsibility": "M4 config/copy model runner.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/run_m4_cross_platform_template.sh",
-      "job_responsibility": "Unexecuted POSIX cross-platform verification template (future, not part of M5 evidence).",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED - NOT executed (no Linux/WSL distro); documented as out-of-scope for M5."
-    },
-    {
-      "path": "scripts/project05/summarize_m2_ab.ps1",
-      "job_responsibility": "M2 A/B summarizer.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/summarize_m4_final.ps1",
-      "job_responsibility": "M4 final summarizer.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/summarize_perf.ps1",
-      "job_responsibility": "Performance summarizer.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/evaluate_m4_variants.ps1",
-      "job_responsibility": "M4 variant evaluation (V1/V2/V3) on Discovery set.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "scripts/project05/*.txt (shape manifests)",
-      "job_responsibility": "Frozen shape manifests (discovery/holdout/final regression/controls/targets) used for dataset traceability.",
-      "modification_type": "NEW",
-      "audit_status": "REVIEWED - freeze recorded 2026-12-17T11:59:17Z."
-    }
+    {"path": "scripts/project05/run_baseline.ps1", "job_responsibility": "Baseline benchdnn runner with affinity masks.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m1_ab.ps1", "job_responsibility": "M1 A/B comparison runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m2_ab_bins.ps1", "job_responsibility": "Binary A/B paired runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m2_probes.ps1", "job_responsibility": "M2 probe runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m2_regression.ps1", "job_responsibility": "M2 36-case x 6-config regression runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m3_adverse_perf.ps1", "job_responsibility": "M3 adverse performance G1-G4 runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m3_asan.ps1", "job_responsibility": "M3/M4 ASan artifact/negative-control/probe/benchdnn runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m3_concurrency.ps1", "job_responsibility": "M3/M4/M6 concurrency runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m3_correctness.ps1", "job_responsibility": "M3/M4/M6 correctness/boundary/parity/config/thread runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m3_memory_safety.ps1", "job_responsibility": "M3/M4/M6 guard/userscratch/unaligned runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m3_upstream.ps1", "job_responsibility": "M3/M4 upstream regression runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m4_config_model.ps1", "job_responsibility": "Config/copy model runner.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_m4_cross_platform_template.sh", "job_responsibility": "Unexecuted POSIX cross-platform verification template; NOT executed (no Linux/WSL distro).", "modification_type": "NEW", "audit_status": "REVIEWED - NOT EXECUTED"},
+    {"path": "scripts/project05/summarize_m2_ab.ps1", "job_responsibility": "A/B summary generator.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/summarize_m4_final.ps1", "job_responsibility": "M4 final matrix summary generator; uses model_m4B_config hit for ENABLE/FALLBACK.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/summarize_perf.ps1", "job_responsibility": "Performance summarizer.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/evaluate_m4_variants.ps1", "job_responsibility": "Discovery-only V1/V2/V3 variant evaluation.", "modification_type": "NEW", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/run_demo.ps1", "job_responsibility": "Reproducible demo runner: builds demo, builds/reuses clean baseline DLL from fixed upstream commit, runs 3 workloads, parses policy lines, prints report; no absolute D: paths.", "modification_type": "NEW (M6)", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/m6_shapes_retest.txt", "job_responsibility": "Frozen 11-shape final-source targeted retest list (targets, historical negatives, non-target).", "modification_type": "NEW (M6)", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/m6_shapes_single_neg.txt", "job_responsibility": "Single-shape negative 9-pair recheck list (2x2048:2048x2304).", "modification_type": "NEW (M6)", "audit_status": "REVIEWED"},
+    {"path": "scripts/project05/*.txt (shape manifests)", "job_responsibility": "Frozen shape manifests for discovery/holdout/regression/controls/targets/retest; freeze recorded 2026-12-17T11:59:17Z for M4 sets.", "modification_type": "NEW", "audit_status": "REVIEWED"}
   ],
   "autonomous_docs": [
-    {
-      "path": "docs/project05/PERFORMANCE.md",
-      "job_responsibility": "Project performance narrative; section 14 updated with M4 results.",
-      "modification_type": "EDIT",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "docs/project05/PROJECT05_M0_REPORT.md",
-      "job_responsibility": "M0 takeover/baseline report.",
-      "modification_type": "PRE-EXISTING (reviewed, not modified in M5)",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "docs/project05/PROJECT05_M1_DESIGN.md",
-      "job_responsibility": "M1 design report.",
-      "modification_type": "PRE-EXISTING",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "docs/project05/PROJECT05_M2_IMPLEMENTATION.md",
-      "job_responsibility": "M2 implementation report.",
-      "modification_type": "PRE-EXISTING",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "docs/project05/PROJECT05_M3_HARDENING.md",
-      "job_responsibility": "M3 hardening report.",
-      "modification_type": "PRE-EXISTING",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "docs/project05/PROJECT05_M4_PERFORMANCE_AUDIT.md",
-      "job_responsibility": "M4 performance audit report (A-V).",
-      "modification_type": "PRE-EXISTING",
-      "audit_status": "REVIEWED"
-    },
-    {
-      "path": "docs/project05/PROJECT_STATE.md",
-      "job_responsibility": "Project state; updated to reflect M5 in progress.",
-      "modification_type": "EDIT",
-      "audit_status": "TO_UPDATE_AT_M5_COMPLETION"
-    },
-    {
-      "path": "docs/project05/AGENTS.md",
-      "job_responsibility": "Project agent instructions.",
-      "modification_type": "PRE-EXISTING (reviewed, not modified)",
-      "audit_status": "REVIEWED"
-    }
+    {"path": "docs/project05/README.md", "job_responsibility": "Chinese project entry: positioning, upstream, autonomous scope, problem, strategy, predicate/fallback, mechanism, performance, correctness/memory/concurrency, build/demo, limitations, report links.", "modification_type": "NEW (M6)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/DELIVERY_REPORT.md", "job_responsibility": "Final unified delivery report (sections A-Q) including mandatory M4/M5 statistical reconciliation and final-source retest.", "modification_type": "NEW (M6)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/PERFORMANCE.md", "job_responsibility": "Performance baseline/narrative; sections 1-14 historical M0-M4; section 15 M6 reconciliation, unified table, corrections.", "modification_type": "EDIT (M6 section 15)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/PROJECT05_M0_REPORT.md", "job_responsibility": "M0 takeover/baseline report.", "modification_type": "PRE-EXISTING (preserved)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/PROJECT05_M1_DESIGN.md", "job_responsibility": "M1 design report.", "modification_type": "PRE-EXISTING (preserved)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/PROJECT05_M2_IMPLEMENTATION.md", "job_responsibility": "M2 implementation report.", "modification_type": "PRE-EXISTING (preserved)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/PROJECT05_M3_HARDENING.md", "job_responsibility": "M3 hardening report.", "modification_type": "PRE-EXISTING (preserved)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/PROJECT05_M4_PERFORMANCE_AUDIT.md", "job_responsibility": "M4 performance audit report (historical; 47/47 ALL24 ENABLE correct).", "modification_type": "PRE-EXISTING (preserved)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/PROJECT05_M5_FINAL_AUDIT.md", "job_responsibility": "M5 final audit report (historical process evidence; M6 report corrects its +166/-0 and ALL24 49/49 statements).", "modification_type": "PRE-EXISTING (preserved)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/audit/SOURCE_AUDIT_LEDGER.json", "job_responsibility": "Final source audit ledger (this file).", "modification_type": "EDIT (M6 update)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/audit/REQUIREMENTS_TRACEABILITY.json", "job_responsibility": "Requirements traceability M0-M6.", "modification_type": "EDIT (M6 update)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/audit/FINAL_ACCEPTANCE_SUMMARY.json", "job_responsibility": "Machine-readable final acceptance summary.", "modification_type": "EDIT (M6 update)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/evidence/m6/test_matrix.csv", "job_responsibility": "Unified test matrix (20 asset rows) with purpose/command/source/expected/actual/evidence/limits and status counts.", "modification_type": "NEW (M6)", "audit_status": "REVIEWED"},
+    {"path": "docs/project05/evidence/m6/README.md", "job_responsibility": "M6 evidence index.", "modification_type": "NEW (M6)", "audit_status": "REVIEWED"},
+    {"path": "PROJECT_STATE.md", "job_responsibility": "Project state updated to M6 sealed; final commits/remotes/tag/limitations.", "modification_type": "EDIT (M6)", "audit_status": "REVIEWED"},
+    {"path": "README.md", "job_responsibility": "Upstream oneDNN README preserved with PROJECT 05 Chinese entry block at top.", "modification_type": "EDIT (M6 top block only)", "audit_status": "REVIEWED"}
   ],
   "evidence_summary": {
     "evidence_root": "docs/project05/evidence",
     "categories": {
       "m1": "M1 mechanism research evidence",
       "m2": "M2 A/B perf, correctness, guard, ASan sample evidence",
-      "m3": "M3 hardening (correctness/memory/concurrency/ASan/adverse perf) evidence",
-      "m4": "M4 frozen performance matrix (Discovery/Holdout/Final Regression), regression logs, ASan, concurrency, memory, upstream logs, binary SHA256",
-      "m5": "M5 acceptance evidence (gtest logs, benchdnn smoke log, rebuild log) created in this stage"
+      "m3": "M3 hardening evidence",
+      "m4": "M4 frozen performance matrix, regression, ASan, concurrency, memory, upstream evidence",
+      "m5": "M5 acceptance evidence (contains test_matmul/test_gemm_f32 logs, rebuild log, recompute script; referenced smoke log absent and superseded by m6/benchdnn_smoke_release.log)",
+      "m6": "M6 final-source rebuild, Release/Debug gtests, api-c, smoke, correctness/memory/concurrency final reruns, config equivalence model, cache-unknown simulation, targeted perf retests, demo results, test_matrix.csv"
     },
-    "note": "Bulk evidence logs (perf CSVs, regression logs, ASan/concurrency/memory logs, console logs) are audit reference material, not source code; individually cataloged in evidence/README files per stage. Not re-listed one-by-one in this ledger due to volume (2604 files)."
+    "preservation": "No historical raw data overwritten, deleted or edited. M6 adds new evidence under evidence/m6/."
   },
   "m5_local_fix": {
     "path": "src/cpu/x64/matmul/brgemm_matmul_utils.cpp",
     "defect_id": "M5-01 (P3 robustness)",
-    "description": "evaluate_avx2_f32_plain_b_copy_cost returned profitable=true (enabled B-copy) when cache/topology info was unavailable (get_per_core_cache_size(3)==0 or hardware_concurrency()==0), violating the B1 conservative-fallback requirement.",
-    "fix": "When per_core_l3==0 || total_threads==0, set profitable=false and return early, preserving the upstream direct plain-B path. Comment updated.",
-    "contract_violated": "Phase B1: unavailable hardware info must have a conservative, explicit fallback (do not enable an optimization whose benefit cannot be estimated).",
-    "fix_before_evidence": "cache-unknown path enabled copy (profitable=true default).",
-    "fix_after_evidence": "cache-unknown path declines copy (profitable=false); verified by rebuild + test_matmul (47 PASS) + test_gemm_f32 (117 PASS) + benchdnn smoke (2 PASS).",
-    "performance_impact": "None on this host (cache info always available). Only affects hypothetical platforms where the cache query fails; preserves upstream behavior there."
+    "commit": "fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b",
+    "description": "evaluate_avx2_f32_plain_b_copy_cost returned profitable=true when cache/topology info unavailable.",
+    "fix": "When per_core_l3==0 || total_threads==0 set profitable=false and return early; preserve upstream direct plain-B path; comment updated.",
+    "verification": "Final source rebuilt; test_matmul 47/47, test_gemm_f32 117/117, smoke 2/2 PASS (M5); M6 final-source correctness/memory/concurrency/gtests PASS; diagnostic simulation confirms fallback and baseline scratchpad 5248.",
+    "performance_impact": "None on this host (cache info always available); only affects hypothetical platforms where cache query fails."
   },
-  "review_conclusion": "100% of autonomous core source reviewed. The only oneDNN core change is the insertion-only brgemm_matmul_utils.cpp B-copy cost gate. No P0/P1 defects. One P3 robustness fix applied and verified. All autonomous tools/scripts/docs reviewed. Evidence is preserved (no history overwritten)."
+  "repo_hygiene": {
+    "git_diff_check": "Run after M6 edits; intended to be clean on new changes (historical M5 markdown trailing-space and m1_probe EOF blank line cleaned if present).",
+    "json_utf8_no_bom": "All formal JSON validated by strict UTF-8 parse.",
+    "no_tracked_build_artifacts": true,
+    "no_secrets": "No GitHub tokens, SSH private keys, credentials, or personal sensitive data committed.",
+    "upstream_license_preserved": true,
+    "cli_ci_status": "NOT RUN (no GitHub API/gh credential verification; no local CI run; upstream CI results not reused)"
+  },
+  "review_conclusion": "M6 final delivery source audit complete: 100% of autonomous core source unchanged from audited fd6b6179b3; only core file brgemm_matmul_utils.cpp (+172/-0); single P3 M5-01 fix present and verified; M4/M5 statistical discrepancy reconciled (ALL24 ENABLE true 47/47); final-source config equivalence 184/184; final-source regression/perf/demo evidence recorded; no open P0/P1/P2; M6 documentation/demo/repo freeze complete."
 }

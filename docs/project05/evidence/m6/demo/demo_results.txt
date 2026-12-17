@@ -1,0 +1,27 @@
+=== PROJECT 05 reproducible demo (not the formal benchmark) ===
+workspace_root=D:\oneDNN-CPU-Performance-Engineering
+optimized_build=build/win-release
+optimized_dnnl_sha256=308D1BBF849CC989DEF3FD871849540C4AA6757E408D5DCCBBF7AEF5B31F4903
+baseline_dnnl_sha256=08039E4D0814498F43A211AF0B4DAAB5590F8B0B54B026885B293400C26FC9E0
+threads=8 affinity_mask=0x5555 iters=10
+DEMO_INFO brand="Intel(R) Core(TM) i7-14650HX" logical_cpus=24 onednn_version=3.14.1 onednn_commit=4db284662a37cf46401655b5ee99391d9de52c00 isa=avx2_vnni l1_per_core=32768 l2_per_core=1048576 l3_per_core=1310720 cores_api=12 cache_line=64
+----------------------------------------------------------------
+workload=target_positive shape=32x4096:4096x4104 note=stable positive target (large B, compact copy path enabled)
+baseline  impl=brg_matmul:avx2 scratchpad_bytes=5248 min_ms=3.7885 avg_ms=4.1692 correctness=PASS
+optimized impl=brg_matmul:avx2 scratchpad_bytes=2102528 min_ms=2.3769 avg_ms=2.6757 correctness=PASS repeat_bitwise=1 inputs_unchanged=1 max_tol_ratio=7.60458e-05
+policy=ENABLED speedup_min=1.594x
+policy_line=avx2_f32_plain_b_copy:enabled,M=32,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+----------------------------------------------------------------
+workload=historical_negative_fallback shape=2x2048:2048x2304 note=historical negative under M2 policy; cost gate now preserves upstream direct path
+baseline  impl=brg_matmul:avx2 scratchpad_bytes=5248 min_ms=0.1012 avg_ms=0.1124 correctness=PASS
+optimized impl=brg_matmul:avx2 scratchpad_bytes=5248 min_ms=0.0805 avg_ms=0.0899 correctness=PASS repeat_bitwise=1 inputs_unchanged=1 max_tol_ratio=0.000192272
+policy=FALLBACK speedup_min=1.257x
+policy_line=avx2_f32_plain_b_copy:fallback,reason=cache_resident_low_compute,M=2,N=2304,K=2048,M_chunks=1,N_chunks=36,K_chunks=2,flops_per_copy_byte=1.000,min_flops_per_copy_byte=8.0,l3_bytes=31457280,span_bytes=18874368,nthr=8,cores=12
+----------------------------------------------------------------
+workload=non_target_unchanged shape=64x2048:2048x2048 note=non-target power-of-two N; existing upstream path, new policy not applicable
+baseline  impl=brg_matmul:avx2 scratchpad_bytes=2102528 min_ms=0.5747 avg_ms=0.6410 correctness=PASS
+optimized impl=brg_matmul:avx2 scratchpad_bytes=2102528 min_ms=0.5412 avg_ms=0.8820 correctness=PASS repeat_bitwise=1 inputs_unchanged=1 max_tol_ratio=0.000284099
+policy=NOT_APPLICABLE speedup_min=1.062x
+----------------------------------------------------------------
+DEMO_STATUS=PASS
+Note: this demo is an illustrative single-run comparison; formal performance evidence is in docs/project05/DELIVERY_REPORT.md and docs/project05/PERFORMANCE.md.

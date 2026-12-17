@@ -2,13 +2,13 @@
 
 ## M5 Final Source Audit & Engineering Acceptance — oneDNN CPU Performance Engineering (老五)
 
-**Stage:** M5 Final Source Audit & Engineering Acceptance  
-**Project:** oneDNN-CPU-Performance-Engineering (internal codename 老五, PROJECT 05)  
-**Baseline:** oneDNN upstream tag `v3.14.2`, commit `4db284662a37cf46401655b5ee99391d9de52c00`  
-**Branch:** `project05/main`  
-**HEAD (M4 final record):** `202991c6189ac4ed6582b952b19ca31c32b208e6`  
-**M5 fix commit:** to be created locally (no push/tag)  
-**Generated:** 2026-12-17T13:20:00Z  
+**Stage:** M5 Final Source Audit & Engineering Acceptance
+**Project:** oneDNN-CPU-Performance-Engineering (internal codename 老五, PROJECT 05)
+**Baseline:** oneDNN upstream tag `v3.14.2`, commit `4db284662a37cf46401655b5ee99391d9de52c00`
+**Branch:** `project05/main`
+**HEAD (M4 final record):** `202991c6189ac4ed6582b952b19ca31c32b208e6`
+**M5 fix commit:** to be created locally (no push/tag)
+**Generated:** 2026-12-17T13:20:00Z
 **Auditor:** Kilo (independent source code auditor)
 
 ---

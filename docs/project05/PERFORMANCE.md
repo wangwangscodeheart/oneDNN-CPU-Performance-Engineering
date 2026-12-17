@@ -324,3 +324,40 @@ Final performance (92-shape frozen matrix, 5 alternating pairs P8/ALL24, raw log
 - Cache/lifecycle/prepacked: cached primitive create 0.005–0.008 ms vs cold 0.38–0.47 ms; first exec 0.87–11.45 ms; copy path wins cold/rotating for W>L3, warm-state dependence for L3-resident. Prepacked exec remains 1.12–1.40x faster than B plain on tested shapes but needs 0.96–8.08 ms reorder; reported separately.
 
 B regression rerun: correctness suite (59 probes, 24 numerical modes max tol ratio 0.00769, 38 benchdnn cases, 35 config rows, PD/M_chunks) PASS; guard/canary 82/82 PASS; concurrency 7/7 PASS; ASan instrumented build/probe/benchdnn PASS (negative control confirms detection); M2 36x6=216 regression PASS; upstream gtests test_matmul 47p/17s, test_gemm_f32 117p/2s Release+Debug, api-c, ctest 2/2, benchdnn smoke/shapes_2d/bitwise PASS. Thresholds v1/v2/v3 were compared on Discovery only; V2 selected before holdout; Holdout results were not used to retune. No push/tag; M4 result PASS — READY FOR M5 FINAL SOURCE AUDIT.
+
+## 15. M5/M6 final source reconciliation and unified performance statistics (2026-12-17)
+
+M6 final delivery updates and supersedes two M4/earlier statements above:
+
+1. **Final core source size**: M4 Candidate B (`f5bbea8b63`) was `brgemm_matmul_utils.cpp` +166/-0 vs fixed upstream. Final business source (`fd6b6179b3`) adds the M5-01 cache-unknown conservative fallback (M4→final: +9/-3 lines), so the final diff vs upstream is **+172/-0**.
+2. **Cache-unknown contract**: M4/M5 audit fixed M5-01 so that when `get_per_core_cache_size(3)==0` or `hardware_concurrency()==0`, `profitable=false` and the upstream direct plain-B path is preserved (not "keep prior M2 behavior"). Verified in M6 by a temporary diagnostic worktree that forced level-3 cache query to 0: domain shape fell back with scratchpad 5,248 B equal to clean baseline, FP64 reference PASS; control without override enabled with scratchpad 2,102,528 B (`docs/project05/evidence/m6/cacheunknown_*`).
+
+### 15.1 Unified total table (source version, dataset, environment, samples, method, ENABLE/fallback, worst result)
+
+All formal measurements: Intel Core i7-14650HX (8 P-core SMT + 8 E-core, 24 logical CPU, 30 MB L3), Windows 11 Home 10.0.26300, MSVC 19.44.35228 Release, OpenMP vcomp 2.0, ISA `avx2_vnni`, impl `brg_matmul:avx2`; `benchdnn --matmul --mode=P --dt=f32 --stag=ab --wtag=ab --dtag=ab --max-ms-per-prb=100`; alternating base/candidate independent process pairs; per-process min time; paired speedup = median of per-pair `base_min/cand_min`; P8 = 8 threads + mask `0x5555`, ALL24 = 24 + `0xFFFFFF`.
+
+| Source version | Dataset | Samples | ENABLE / fallback | Median / geomean | Worst | Evidence |
+|---|---|---|---:|---:|---:|---|
+| M4 B `f5bbea8b63` (final-config-equivalent) | Target 12 shapes, P8 | 5 pairs × 12 | 12 ENABLE / 0 fallback | 1.572x / 1.686x | 1.123x | `evidence/m4/model/final_summary_console.txt` |
+| M4 B `f5bbea8b63` | Target 12 shapes, ALL24 | 5 pairs × 12 | 12 ENABLE / 0 fallback | 1.479x / 1.555x | 1.137x | same |
+| M4 B `f5bbea8b63` | Holdout 15 domain, P8 | 5 pairs × 15 | 12 ENABLE / 3 fallback | 1.327x / 1.466x | 0.982x | same |
+| M4 B `f5bbea8b63` | Holdout 15 domain, ALL24 | 5 pairs × 15 | 10 ENABLE / 5 fallback | 1.130x / 1.229x | 0.954x | same |
+| M4 B `f5bbea8b63` | Final matrix 92, P8 | 5 pairs × 92 | 52 ENABLE / 6 FALLBACK / 34 OUT_OF_DOMAIN | 1.1305x / 1.349x | 0.900x (out-of-domain noise); ENABLE min 1.058x | `evidence/m4/perf/summary_m4_final_B_P8.txt` |
+| M4 B `f5bbea8b63` | Final matrix 92, ALL24 | 5 pairs × 92 | 47 ENABLE / 11 FALLBACK / 34 OUT_OF_DOMAIN | 1.1165x / 1.274x | 0.909x (out-of-domain noise); ENABLE min 1.094x | `evidence/m4/perf/summary_m4_final_B_ALL24.txt` |
+| Final `fd6b6179b3` | Targeted retest 11 shapes, P8 | 5 pairs × 11 | per-shape (4 ENABLE, rest fallback/out-of-domain) | target3 1.221x; fallback5 1.016x | 0.985x (fallback same-path) | `evidence/m6/perf/summary_m6_retest_P8.txt` |
+| Final `fd6b6179b3` | Targeted retest 11 shapes, ALL24 | 5 pairs × 11 | per-shape (3 ENABLE, rest fallback/out-of-domain) | target3 1.667x; fallback5 1.009x | 0.940x 5-pair same-path noise; 9-pair 0.964x | `evidence/m6/perf/summary_m6_retest_ALL24.txt` |
+
+### 15.2 M4 vs M5 statistical reconciliation (mandatory gate)
+
+- M4 **target** medians (1.572x P8 / 1.479x ALL24) use the 12-shape `m2_shapes_target.txt` set; M5 full-matrix medians (1.1305x P8 / 1.1165x ALL24) use the 92-shape frozen final regression matrix. Different datasets, not conflicting measurements.
+- M4 full-matrix medians 1.131x/1.117x and M5 recomputed 1.1305x/1.1165x are the same 92 raw records at different display precision. No records added, deleted, duplicated, or overwritten.
+- **ALL24 ENABLE count**: M4 correctly reported **47/47** ≥1.094x. M5 reported 49/49 because its recompute script counted all 92 rows with `speedup >= 1.094`, which includes two non-ENABLE rows: `48x2048:2048x2368` (FALLBACK, 1.120x, same-path 5-pair noise) and `1x4096:4096x4096` (OUT_OF_DOMAIN, 1.109x). The authoritative count is **47/47**, min 1.094x. P8 52/52 is correct (no non-ENABLE row reaches 1.058x).
+- M5 report Phase A's "+166/-0" was the M4 source statistic; final source is +172/-0. The M5 report also referenced `evidence/m5/benchdnn_smoke_release.log`, which was not present; the M6 smoke log `evidence/m6/benchdnn_smoke_release.log` is the authoritative final-source smoke evidence.
+- Source difference M4 B → final is only the M5-01 cache-unknown fallback. Final source config model matches M4 B on 92 shapes × P8/ALL24 = **184/184 rows with 0 mismatches** (`evidence/m6/model_final_config.csv` vs `evidence/m4/model/model_m4B_config.csv`), so M4 frozen data remains usable for final-source statistics with explicit source-version labelling, supplemented by M6 final-source targeted retests (not relabelled as final-source measurements).
+
+### 15.3 Final negative-sample and thread-config summary
+
+- Historical severe M2/M3 regressions are removed by generic cost gate (no shape blacklist): `2x2048x2304` ALL24 A 0.536x → B 0.995x (9-pair; final source 9-pair 0.964x, range 0.755–1.159x, same-path sub-ms noise); P8 A 0.821x → B 1.006x; `16x2056x2312` E8 0.849x → 0.969x, MIX16 0.839x → 1.024x, ALL24 0.953x → 1.026x; `6x3072x2368` ALL24 0.878x → 1.002x; `20x2056x2368` ALL24 0.950x → 0.971x.
+- Accepted trade-offs: small-M L3-resident wins sacrificed (including holdout `12x2304x2560` P8 1.621x → 1.017x, `16x2056x2312` P8/P16/T2, `20x2056x2304` ALL24, `6x3072x2368` P8). Remaining sub-1.0 medians are fallback/out-of-domain same-path noise or documented holdout trade-offs.
+- Thread configs (M4 B 5-pair paired medians, key shapes): `32x4096x4104` 1t 1.150x, T2 1.193x, T4 1.235x, P8 1.713x, P16 1.697x, E8 1.048x, MIX16 1.173x, ALL24 1.410x, DEFAULT 1.490x; `256x4096x4104` (M_chunks>1) 1t 1.193x, T2 1.222x, T4 1.119x, P8 1.138x, P16 1.770x, E8 1.188x, MIX16 1.209x, ALL24 1.581x, DEFAULT 1.576x; fallback `16x2056x2312` 0.968–1.050x (noise); fallback `2x2048x2304` 0.973–1.024x except noisy MIX16 0.896x (documented same-path deviation; U-U noise floor 0.972–1.026).
+- Full final delivery narrative, test matrix, demo results and limitations: `docs/project05/DELIVERY_REPORT.md`; test matrix CSV `docs/project05/evidence/m6/test_matrix.csv`; evidence index `docs/project05/evidence/m6/README.md`.

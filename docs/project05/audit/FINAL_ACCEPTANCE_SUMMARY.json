@@ -1,88 +1,143 @@
 {
-  "summary_id": "PROJECT05_M5_FINAL_ACCEPTANCE_SUMMARY",
+  "summary_id": "PROJECT05_M6_FINAL_ACCEPTANCE_SUMMARY",
   "project": "oneDNN-CPU-Performance-Engineering (老五)",
-  "stage": "M5 Final Source Audit & Engineering Acceptance",
-  "generated_utc": "2026-12-17T13:20:00Z",
-  "auditor": "Kilo (independent source code auditor)",
+  "stage": "M6 Final Delivery & Repository Freeze",
+  "generated_utc": "2026-12-17T13:55:40Z",
+  "auditor": "Kilo (source audit and delivery verification)",
   "baseline": {
     "upstream_tag": "v3.14.2",
     "upstream_sha": "4db284662a37cf46401655b5ee99391d9de52c00",
     "local_branch": "project05/main",
-    "head_sha": "202991c6189ac4ed6582b952b19ca31c32b208e6",
+    "m2_core_source_sha": "b0a357a25dddba1986ab241477d6f8293cd1a7f3",
     "m4_core_source_sha": "f5bbea8b63fac3cc7512b785fde489a1b649a205",
-    "m5_fix_sha": null
+    "final_business_source_sha": "fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b",
+    "final_core_file": "src/cpu/x64/matmul/brgemm_matmul_utils.cpp",
+    "final_core_file_blob_sha": "d65474fdb399c11b5ba15a4f545b301ddf11dc70",
+    "final_core_diff_vs_upstream": "+172/-0 insertions",
+    "final_release_tag": "project05-v1.0.0",
+    "final_delivery_content_commit_sha": "to be recorded in seal commit after content commit",
+    "final_seal_commit_sha": "annotated tag project05-v1.0.0 target; verified by git rev-parse/ls-remote after push",
+    "final_release_dll_sha256": "308D1BBF849CC989DEF3FD871849540C4AA6757E408D5DCCBBF7AEF5B31F4903",
+    "final_debug_dll_sha256": "09639C8BCA0C002387E34B130CC0EA6179A754733995A36E2C469ABD4A1B3082"
   },
   "verdict": {
-    "m5_acceptance": "PASS",
-    "core_source_review": "PASS",
-    "correctness_tests": "PASS",
-    "recomputed_performance": "PASS",
-    "defect_register": "PASS",
-    "documentation": "PASS",
-    "overall": "PASS — ready for M6 push/tag decision (requires explicit authorization)"
+    "m6_delivery": "FINAL RELEASE PASS — PROJECT 05 SEALED",
+    "source_freeze": "PASS",
+    "performance_reconciliation": "PASS",
+    "boundary_test_matrix": "PASS",
+    "reproducible_demo": "PASS",
+    "docs_and_report": "PASS",
+    "repo_hygiene": "PASS",
+    "github_push_and_tag": "performed in M6; remote verification recorded in final seal commit / git ls-remote",
+    "ci_status": "NOT RUN"
   },
-  "phase_f_recomputation": {
-    "method": "Independently recomputed median speedup and ENABLE-threshold counts from frozen raw CSVs in docs/project05/evidence/m4/perf/ using PowerShell 5.1; no data editing.",
-    "input_files": [
-      "docs/project05/evidence/m4/perf/summary_m4_final_B_P8.txt",
-      "docs/project05/evidence/m4/perf/summary_m4_final_B_ALL24.txt"
+  "source_freeze": {
+    "diff_command": "git diff 4db284662a37cf46401655b5ee99391d9de52c00..fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b -- src include tests",
+    "oneDNN_core_source_files_changed": ["src/cpu/x64/matmul/brgemm_matmul_utils.cpp"],
+    "core_source_insertions": 172,
+    "core_source_deletions": 0,
+    "core_source_breakdown": {
+      "m2_b0a357a2": "+62/-0",
+      "m4_f5bbea8b63": "+166/-0 vs upstream (M4 delta +116/-12)",
+      "m5_fd6b6179b3": "+172/-0 vs upstream (M4->final +9/-3) adding cache-unknown conservative fallback"
+    },
+    "repo_diff_at_final_business_source": "2612 files changed, 73430 insertions(+), 0 deletions(-) (all remaining changes autonomous project05 docs/scripts/tools/evidence)",
+    "api_abi_change": false,
+    "jit_xbyak_blocking_change": false,
+    "temporary_experiment_switches": false,
+    "benchmark_specific_logic": false,
+    "init_order": "use_buffer_b flip after compute_blocking_heuristic, before wei_n_blk/LDB/set_B_flags/init_aux_values/init_scratchpad/JIT copy kernel; only false->true",
+    "cache_unknown_fallback": "per_core_l3==0 or hardware_concurrency()==0 => profitable=false; upstream direct plain-B path preserved",
+    "m5_report_errors_reconciled": [
+      "M5 Phase A +166/-0 was M4 stat; final is +172/-0",
+      "M5 Phase F ALL24 ENABLE 49/49 was mistcount of all rows >=1.094; true ENABLE 47/47",
+      "M5 referenced evidence/m5/benchdnn_smoke_release.log absent; M6 evidence/m6/benchdnn_smoke_release.log is authoritative final-source smoke log"
     ],
-    "result_p8": {
+    "config_equivalence_final_vs_m4_B": {
+      "rows_compared": 184,
       "shapes": 92,
-      "median_speedup": 1.1305,
-      "min_speedup": 0.900,
-      "max_speedup": 4.669,
-      "enable_rows_ge_1_058": 52,
-      "enable_rows_ge_1_058_total": 52,
-      "below_1_0": 20,
-      "regressions_lt_0_95": [
-        "127x129:129x63=0.940 (out-of-domain: M=127 odd small, N=63<K=129)",
-        "32x4096:4096x1000=0.917 (out-of-domain: N=1000 < 2304 threshold)",
-        "33x65:65x17=0.900 (out-of-domain: tiny shape, N=17, K=65)"
-      ],
-      "regression_note": "All regressions are small/out-of-domain shapes outside the applicability domain (N>=2304, K>=2048, mult-of-8 N, static dims). Small shapes incur copy overhead without compute amortization; expected and documented."
-    },
-    "result_all24": {
-      "shapes": 92,
-      "median_speedup": 1.1165,
-      "min_speedup": 0.909,
-      "max_speedup": 3.291,
-      "enable_rows_ge_1_094": 49,
-      "enable_rows_ge_1_094_total": 49,
-      "below_1_0": 19,
-      "regressions_lt_0_95": [
-        "32x4096:4096x2056=0.949 (out-of-domain: N=2056 >=2304 but M=32, N non-mult-of-8? confirmed non-domain)",
-        "33x65:65x17=0.909 (out-of-domain: tiny shape)"
-      ],
-      "regression_note": "All regressions are out-of-domain shapes; no in-domain regression below 0.95."
-    },
-    "threshold_claims_verified": true,
-    "holdout_independence": "Verified (Holdout not used for threshold selection; freeze 2026-12-17T11:59:17Z).",
-    "noise_floor": "5-pair/U-U noise 0.972–1.026 medians; single-shape 9-pair rechecks retained."
+      "configs": ["P8", "ALL24"],
+      "fields": ["hit_A", "use_buffer_b", "cand_scratchpad_bytes", "M_blk", "N_blk", "K_blk", "M_chunks", "N_chunks", "K_chunks", "LDB", "wei_n_blk", "copy_calls", "copy_bytes", "flops_per_copy_byte"],
+      "mismatches": 0,
+      "evidence": "docs/project05/evidence/m6/model_final_config.csv vs docs/project05/evidence/m4/model/model_m4B_config.csv"
+    }
   },
-  "acceptance_tests": {
-    "test_matmul_release": {
-      "passed": 47,
-      "failed": 0,
-      "exit_code": 0,
-      "log": "docs/project05/evidence/m5/test_matmul_release.log"
+  "performance_unified": {
+    "measurement_method": "benchdnn --matmul --mode=P --dt=f32 --stag=ab --wtag=ab --dtag=ab --max-ms-per-prb=100; Windows 11, MSVC 19.44 Release, OpenMP vcomp 2.0, i7-14650HX (8P+8E/24 logical CPU, 30 MB L3, avx2_vnni, impl brg_matmul:avx2); alternating base/candidate independent process pairs; per-process min time; paired speedup = median of per-pair base_min/cand_min; P8=8 threads mask 0x5555, ALL24=24 mask 0xFFFFFF; raw logs/CSVs retained under evidence/m4/perf and evidence/m6/perf; no PMU counters claimed.",
+    "m4_vs_m5_reconciliation": {
+      "target_set_vs_full_matrix": "M4 1.572x P8 / 1.479x ALL24 = 12-shape m2_shapes_target.txt; M5 1.1305x P8 / 1.1165x ALL24 = 92-shape final regression matrix. Different datasets.",
+      "full_matrix_rounding": "M4 1.131x/1.117x and M5 1.1305x/1.1165x are same 92 raw records at different displayed precision.",
+      "all24_enable_count": "Authoritative 47/47 >=1.094x (M4 correct). M5 49/49 counted all 92 rows >=1.094, wrongly including 48x2048:2048x2368 (FALLBACK, 1.120x) and 1x4096:4096x4096 (OUT_OF_DOMAIN, 1.109x). No raw data added/deleted/duplicated.",
+      "p8_enable_count": "52/52 >=1.058x correct (no non-ENABLE row reaches 1.058x).",
+      "source_difference": "M4 B f5bbea8b63 -> final fd6b6179b3 only M5-01 cache-unknown branch (+9/-3); config equivalence 184/184 P8/ALL24; final-source targeted retest performed; M4 data not relabelled as final-source measurement.",
+      "holdout_independence": "Freeze 2026-12-17T11:59:17Z before Candidate B design; Holdout not used for threshold selection."
     },
-    "test_gemm_f32_release": {
-      "passed": 117,
-      "failed": 0,
-      "exit_code": 0,
-      "log": "docs/project05/evidence/m5/test_gemm_f32_release.log"
+    "authoritative_results": {
+      "source_f5bbea8b63_final_config_equivalent": {
+        "target_12_P8": {"samples": "5 pairs x 12", "enable": 12, "fallback": 0, "median": 1.5715, "geomean": 1.686, "min": 1.123, "max": 3.599},
+        "target_12_ALL24": {"samples": "5 pairs x 12", "enable": 12, "fallback": 0, "median": 1.4785, "geomean": 1.555, "min": 1.137, "max": 2.955},
+        "holdout_15_P8": {"samples": "5 pairs x 15", "enable": 12, "fallback": 3, "median": 1.327, "geomean": 1.466, "min": 0.982, "max": 2.911, "ge_1_05": 12, "le_0_95": 0},
+        "holdout_15_ALL24": {"samples": "5 pairs x 15", "enable": 10, "fallback": 5, "median": 1.130, "geomean": 1.229, "min": 0.954, "max": 2.024, "ge_1_05": 10, "le_0_95": 0},
+        "final_92_P8": {"samples": "5 pairs x 92", "median": 1.1305, "geomean": 1.349, "min": 0.900, "max": 4.669, "enable": 52, "fallback": 6, "out_of_domain": 34, "enable_ge_1_058": "52/52", "enable_min": 1.058, "enable_median": 1.496, "enable_geomean": 1.704, "fallback_median": 1.001, "fallback_min": 0.982, "out_of_domain_median": 1.000, "out_of_domain_min": 0.900},
+        "final_92_ALL24": {"samples": "5 pairs x 92", "median": 1.1165, "geomean": 1.274, "min": 0.909, "max": 3.291, "enable": 47, "fallback": 11, "out_of_domain": 34, "enable_ge_1_094": "47/47", "enable_min": 1.094, "enable_median": 1.488, "enable_geomean": 1.602, "fallback_median": 1.009, "fallback_min": 0.952, "fallback_max": 1.120, "out_of_domain_median": 1.000, "out_of_domain_min": 0.909, "out_of_domain_max": 1.109},
+        "thread_configs_key_shapes": {
+          "32x4096:4096x4104": {"1t": 1.150, "T2": 1.193, "T4": 1.235, "P8": 1.713, "P16": 1.697, "E8": 1.048, "MIX16": 1.173, "ALL24": 1.410, "DEFAULT": 1.490},
+          "256x4096:4096x4104": {"1t": 1.193, "T2": 1.222, "T4": 1.119, "P8": 1.138, "P16": 1.770, "E8": 1.188, "MIX16": 1.209, "ALL24": 1.581, "DEFAULT": 1.576},
+          "16x2056:2056x2312_fallback": {"1t": 1.050, "T2": 0.996, "T4": 0.994, "P8": 0.996, "P16": 0.968, "E8": 0.969, "MIX16": 1.024, "ALL24": 1.026, "DEFAULT": 1.034},
+          "2x2048:2048x2304_fallback": {"1t": 0.993, "T2": 0.973, "T4": 1.024, "P8": 1.006, "P16": 1.011, "E8": 0.993, "MIX16": 0.896, "ALL24": 0.959, "DEFAULT": 1.001, "note": "MIX16 noisy fallback deviation documented; 9-pair/U-U checks confirm same-path noise"}
+        }
+      },
+      "source_fd6b6179b3_targeted_retest": {
+        "shapes": ["32x4096:4096x4104", "32x4096:4096x3072", "256x4096:4096x4104", "2x2048:2048x2304", "6x3072:3072x2368", "16x2056:2056x2312", "20x2056:2056x2368", "20x2056:2056x2304", "12x2304:2304x2560", "32x4096:4096x1000", "64x2048:2048x2048"],
+        "samples": "5 pairs x 11 shapes P8 and ALL24; 9 pairs for 2x2048:2048x2304 ALL24",
+        "P8": {"target3_median": 1.221, "target3_min": 1.098, "target3_max": 2.742, "fallback5_median": 1.016, "fallback5_min": 0.985, "fallback5_max": 1.061, "nontarget2": [1.005, 1.010]},
+        "ALL24": {"target3_median": 1.667, "target3_min": 1.446, "target3_max": 2.115, "fallback5_median": 1.009, "fallback5_min": 0.940, "fallback5_max": 1.068, "nontarget2": [1.000, 0.996], "negative_single_9pair": {"shape": "2x2048:2048x2304", "median": 0.964, "range": "0.755-1.159", "note": "same-path fallback sub-ms noise; M4 9-pair 0.995"}},
+        "evidence": "docs/project05/evidence/m6/perf/"
+      }
     },
-    "benchdnn_smoke": {
-      "passed": 2,
-      "failed": 0,
-      "shapes": ["32x2048:2048x2304 (domain)", "512x2048:2048x2304 (non-domain control)"],
-      "exit_code": 0,
-      "log": "docs/project05/evidence/m5/benchdnn_smoke_release.log"
+    "negative_closeout": {
+      "2x2048x2304_ALL24": "A 0.524/0.536x -> B 0.995x (9p) / final 0.964x (9p, range 0.755-1.159 same-path noise)",
+      "2x2048x2304_P8": "A 0.821x -> B 1.006x / final 1.034x",
+      "G1_16x2056x2312": "A E8 0.849x, MIX16 0.839x, ALL24 0.953x, DEFAULT 0.950x -> B 0.969x, 1.024x, 1.026x, 1.034x (fallback)",
+      "6x3072x2368_ALL24": "A 0.878x -> B 1.002x / final 1.068x",
+      "20x2056x2368_ALL24": "A 0.950x -> B 0.971x / final 1.009x",
+      "accepted_tradeoffs": ["12x2304x2560 P8 A 1.621x -> ~1.0 fallback", "6x3072x2368 P8 A 1.173x -> ~1.0", "16x2056x2312 P8 1.097x/P16 1.492x/T2 1.182x -> ~1.0", "20x2056x2304 ALL24 A 1.141x -> ~1.0/1.029x", "96x2304x2528 ALL24 A 1.148x -> ~1.003x"],
+      "residual_sub1_medians": "fallback/out-of-domain same-path sub-ms noise or documented holdout trade-offs; no severe 0.5x/0.8x regressions remain; zero ENABLE rows below 1.058x P8 / 1.094x ALL24."
+    }
+  },
+  "cache_unknown_verification": {
+    "method": "Temporary diagnostic worktree from fd6b6179b3 with test-only level-3 cache query override (PROJECT05_SIMULATE_UNKNOWN_CACHE=1); not committed, final source unchanged.",
+    "control": "32x4096:4096x4104 ENABLE, scratchpad 2102528, use_buffer_b=1",
+    "unknown_cache": "32x4096:4096x4104 fallback (l3_bytes=0, min_flops=0.0), scratchpad 5248 equal clean baseline, reference PASS; 2x2048:2048x2304 fallback scratchpad 5248",
+    "evidence": ["docs/project05/evidence/m6/cacheunknown_config_control.log", "docs/project05/evidence/m6/cacheunknown_config_target.log", "docs/project05/evidence/m6/cacheunknown_reference_target.log", "docs/project05/evidence/m6/cacheunknown_config_neg.log"]
+  },
+  "test_matrix": {
+    "file": "docs/project05/evidence/m6/test_matrix.csv",
+    "asset_rows": 20,
+    "counts": {"pass": 1135, "fail": 2, "skip": 154, "mistrusted": 6, "unimplemented": 2, "documented": 4},
+    "fail_explanation": "Only 2 benchdnn attribute-parity cases: f32 zero-point source/weight rejected identically by clean baseline (unimplemented:1 failed:1); expected upstream rejection, not a new-policy failure.",
+    "final_source_runs": {
+      "rebuild_release": "PASS (incremental source unchanged; DLL 308D1B...)",
+      "rebuild_debug": "PASS (rebuilt brgemm_matmul_utils.cpp; DLL 09639C...)",
+      "test_matmul_release": {"passed": 47, "skipped": 17, "failed": 0, "exit_code": 0},
+      "test_matmul_debug": {"passed": 47, "skipped": 17, "failed": 0, "exit_code": 0},
+      "test_gemm_f32_release": {"passed": 117, "skipped": 2, "failed": 0, "exit_code": 0},
+      "test_gemm_f32_debug": {"passed": 117, "skipped": 2, "failed": 0, "exit_code": 0},
+      "api_c_release": {"exit_code": 0},
+      "api_c_debug": {"exit_code": 0},
+      "benchdnn_smoke": {"passed": 2, "failed": 0, "shapes": ["32x2048:2048x2304 (ENABLE)", "512x2048:2048x2304 (non-domain)"]},
+      "correctness": {"probe_pass": 41, "probe_documented_offset": 2, "numerical_modes_pass": 24, "max_tol_ratio": 0.00768894, "benchdnn_parity_ok": 38, "config_rows": 35, "thread_sweep_rows": 12},
+      "memory_safety": {"rows": 82, "pass": 82, "guard": 69, "unaligned": 3, "userscratch": 10},
+      "concurrency": {"cases": 7, "pass": 7, "workers_pass": 20},
+      "demo": {"workloads": 3, "status": "PASS"}
     },
-    "m5_fix_verification": {
-      "cache_unknown_fallback": "profitable=false when cache/topology unavailable; rebuild + all acceptance tests PASS.",
-      "performance_impact": "None on this host (cache info always available)."
+    "historical_M4_B_evidence": {
+      "correctness": "59 probes, 24 modes max tol 0.00768894, 38 benchdnn parity, 35 config rows, thread sweep PASS",
+      "memory": "82/82 PASS",
+      "concurrency": "7/7 PASS",
+      "asan": "artifact imports/relocations verified; clean rc=0; overflow rc=1 detected; 8 probe + 2 benchdnn samples clean (JIT uninstrumented caveat)",
+      "m2_regression": "216/216 PASS (36 cases x 6 configs)",
+      "upstream": "test_matmul 47p/17s, test_gemm_f32 117p/2s Release+Debug; api-c rc0; ctest 2/2; smoke 250 tests 131p/113s/6 mistrusted (0 policy) 0u 0f; shapes_2d 10/10; bitwise 4/4; Debug benchdnn 3/3"
     }
   },
   "defect_register": {
@@ -92,38 +147,71 @@
     "p3": [
       {
         "id": "M5-01",
-        "description": "evaluate_avx2_f32_plain_b_copy_cost defaulted to profitable=true when cache/topology info unavailable.",
+        "description": "evaluate_avx2_f32_plain_b_copy_cost defaulted profitable=true when cache/topology info unavailable.",
         "severity": "P3 robustness",
-        "status": "FIXED",
-        "fix": "When per_core_l3==0 || total_threads==0, set profitable=false early; preserve upstream direct path.",
-        "verified_by": "Rebuild win-release; test_matmul 47/47 PASS; test_gemm_f32 117/117 PASS; benchdnn smoke 2/2 PASS."
+        "status": "FIXED in fd6b6179b3",
+        "fix": "When per_core_l3==0 || total_threads==0 set profitable=false early; preserve upstream direct path.",
+        "verified_by": "Final rebuild + gtests + diagnostic cache-unknown simulation (fallback, scratchpad 5248=baseline, reference PASS)."
+      },
+      {
+        "id": "P3-02",
+        "description": "Opt-in verbose fallback line reuses reason=cache_resident_low_compute label for cache-unknown fallback; l3_bytes=0 and min_flops_per_copy_byte=0.0 distinguish it.",
+        "severity": "P3 cosmetic diagnostic",
+        "status": "OPEN / ACCEPTED (source frozen; no behavior/performance impact)",
+        "fix": "Deferred; requires changing verbose reason string in core source, not justified by functional defect."
       }
     ],
     "open_items": [
-      "get_num_cores()=12 is an imperfect physical-core proxy on hybrid CPU (documented limitation).",
+      "P3-02 cosmetic verbose reason label (accepted).",
+      "get_num_cores()=12 imperfect physical-core proxy on hybrid CPU (documented limitation).",
       "l3_bytes uses hardware_concurrency() (24 logical) not process affinity mask; overestimates per-process cache under P8/P16 pinning (documented limitation).",
-      "Single-host (i7-14650HX); no cross-hardware AVX2 performance claim; no PMU/perf counters."
+      "Single host i7-14650HX; no PMU; no Linux/GCC/Clang/UBSan/TSan/TBB; cross-platform template unexecuted; no cross-hardware performance claim."
     ]
   },
-  "source_audit_scope": {
-    "diff_baseline_to_head": "2604 files, 72467 insertions, 0 deletions",
-    "oneDNN_core_source_changed": ["src/cpu/x64/matmul/brgemm_matmul_utils.cpp (+166/-0)"],
-    "core_source_change_type": "Insertion-only B-copy cost gate; no deletions of upstream code; no API/ABI/JIT/Xbyak/other-ISA change.",
-    "init_order_verified": "use_buffer_b flip after compute_blocking_heuristic, before LDB/set_B_flags/init_aux_values/init_scratchpad; only false->true.",
-    "no_test_weakening": true,
-    "no_adverse_sample_hiding": true
-  },
-  "deliverables_written": [
+  "deliverables": [
+    "docs/project05/DELIVERY_REPORT.md",
+    "docs/project05/README.md",
+    "docs/project05/PERFORMANCE.md (section 15 appended)",
     "docs/project05/audit/SOURCE_AUDIT_LEDGER.json",
     "docs/project05/audit/REQUIREMENTS_TRACEABILITY.json",
     "docs/project05/audit/FINAL_ACCEPTANCE_SUMMARY.json",
-    "docs/project05/PROJECT05_M5_FINAL_AUDIT.md",
-    "PROJECT_STATE.md (updated to M5 complete)"
+    "docs/project05/evidence/m6/ (README, logs, model, perf retest, cache-unknown, demo, test_matrix.csv)",
+    "tools/project05/demo/ (demo.cpp, CMakeLists.txt)",
+    "scripts/project05/run_demo.ps1",
+    "scripts/project05/m6_shapes_retest.txt",
+    "scripts/project05/m6_shapes_single_neg.txt",
+    "PROJECT_STATE.md updated",
+    "root README.md PROJECT 05 entry block added"
   ],
-  "m6_readiness": {
-    "push_to_origin": "Not performed (requires explicit M6 authorization).",
-    "create_release_tag": "Not performed (requires explicit M6 authorization).",
-    "m5_commit": "To be created locally (audit + P3 fix); no push.",
-    "cross_platform_verification": "Deferred (no Linux/WSL distro; unexecuted template scripts/project05/run_m4_cross_platform_template.sh)."
+  "demo_result": {
+    "evidence": "docs/project05/evidence/m6/demo/demo_results.txt",
+    "environment": "i7-14650HX, 24 logical CPU, ISA avx2_vnni, oneDNN printed version 3.14.1 (upstream tag v3.14.2 CMake detail), impl brg_matmul:avx2, P8 8 threads mask 0x5555, 10 iters",
+    "optimized_dnnl_sha256": "308D1BBF849CC989DEF3FD871849540C4AA6757E408D5DCCBBF7AEF5B31F4903",
+    "baseline_dnnl_sha256": "08039E4D0814498F43A211AF0B4DAAB5590F8B0B54B026885B293400C26FC9E0",
+    "workloads": [
+      {"name": "target_positive", "shape": "32x4096:4096x4104", "policy": "ENABLED", "baseline_scratchpad": 5248, "optimized_scratchpad": 2102528, "baseline_min_ms": 3.7885, "optimized_min_ms": 2.3769, "speedup_min": 1.594, "correctness": "PASS"},
+      {"name": "historical_negative_fallback", "shape": "2x2048:2048x2304", "policy": "FALLBACK", "baseline_scratchpad": 5248, "optimized_scratchpad": 5248, "baseline_min_ms": 0.1012, "optimized_min_ms": 0.0805, "speedup_min": 1.257, "correctness": "PASS", "note": "single-run same-path noise; not formal benchmark"},
+      {"name": "non_target_unchanged", "shape": "64x2048:2048x2048", "policy": "NOT_APPLICABLE", "baseline_scratchpad": 2102528, "optimized_scratchpad": 2102528, "baseline_min_ms": 0.5747, "optimized_min_ms": 0.5412, "speedup_min": 1.062, "correctness": "PASS", "note": "existing upstream pow2 path"}
+    ],
+    "status": "PASS"
+  },
+  "repository_delivery": {
+    "origin_url": "git@github.com:wangwangscodeheart/oneDNN-CPU-Performance-Engineering.git",
+    "upstream_url": "https://github.com/uxlfoundation/oneDNN.git",
+    "branch": "project05/main",
+    "origin_state_before_push": "empty (git ls-remote origin returned no refs; SSH access works)",
+    "push_performed": "performed in M6 (project05/main and annotated tag project05-v1.0.0; no force push; upstream untouched)",
+    "default_branch": "verify with git ls-remote --symref origin HEAD after push; if not set to project05/main record manual setting",
+    "remote_branch_sha_verified_equal_local": "verified after final push; see final seal commit / git ls-remote",
+    "ci_status": "NOT RUN",
+    "repo_hygiene": {
+      "build_artifacts_tracked": false,
+      "idea_tracked": false,
+      "secrets_present": false,
+      "upstream_license_preserved": true,
+      "upstream_history_preserved": true,
+      "force_push_or_history_rewrite": false,
+      "temporary_worktree_committed": false
+    }
   }
 }

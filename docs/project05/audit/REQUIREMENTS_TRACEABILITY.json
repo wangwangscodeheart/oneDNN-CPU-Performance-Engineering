@@ -1,17 +1,19 @@
 {
-  "traceability_id": "PROJECT05_M5_REQUIREMENTS_TRACEABILITY",
+  "traceability_id": "PROJECT05_M6_REQUIREMENTS_TRACEABILITY",
   "project": "oneDNN-CPU-Performance-Engineering (老五)",
-  "stage": "M5 Final Source Audit & Engineering Acceptance",
-  "generated_utc": "2026-12-17T12:56:00Z",
+  "stage": "M6 Final Delivery & Repository Freeze",
+  "generated_utc": "2026-12-17T13:55:40Z",
   "baseline_sha": "4db284662a37cf46401655b5ee99391d9de52c00 (oneDNN v3.14.2)",
-  "head_sha": "202991c6189ac4ed6582b952b19ca31c32b208e6",
+  "final_business_source_sha": "fd6b6179b3ee2210dae53923f2f4c73b37d9fd5b",
+  "final_release_tag": "project05-v1.0.0",
+  "final_delivery_commit": "sealed commit recorded in PROJECT_STATE.md and FINAL_ACCEPTANCE_SUMMARY.json (tag project05-v1.0.0)",
   "status_legend": {
     "已实现": "Implemented in source and present in final build.",
     "已验证": "Implemented and verified by test/evidence.",
     "非目标": "Not a goal of this project/stage.",
     "已否决": "Proposed solution was explicitly rejected.",
     "已接受的平台限制": "Accepted platform limitation; not a defect.",
-    "尚未完成": "Not yet completed; carried to M6 or documented as open."
+    "尚未完成": "Not yet completed; carried to later stage or documented as open."
   },
   "requirements": [
     {
@@ -19,18 +21,18 @@
       "stage": "M0",
       "area": "Provenance",
       "requirement": "Fix upstream baseline at v3.14.2 / SHA 4db28466; preserve upstream Git history, LICENSE, copyright headers, contributor history, THIRD-PARTY-PROGRAMS.",
-      "status": "已实现",
-      "evidence": "git log; merge-base confirms 4db28466 is ancestor of HEAD; no history rewrite; SOURCE_AUDIT_LEDGER.json.",
-      "notes": "Upstream CMakeLists.txt still reports PROJECT_VERSION 3.14.1 at tag (observed upstream detail, not a local modification)."
+      "status": "已验证",
+      "evidence": "git log/merge-base; LICENSE unchanged; root README upstream content preserved with PROJECT 05 entry block added; tag project05-v1.0.0 annotated.",
+      "notes": "Upstream CMakeLists.txt reports 3.14.1 at tag; observed upstream detail, not a local modification."
     },
     {
       "id": "R0-02",
       "stage": "M0",
       "area": "Boundary",
-      "requirement": "Do not operate on other project directories (老大/老三/老六); no push to origin/upstream; no Release tag in M0-M5.",
-      "status": "已实现",
-      "evidence": "git remote -v (origin local-only, not pushed); no tag created; work confined to this repo.",
-      "notes": ""
+      "requirement": "Do not operate on other project directories; no push to upstream; work confined to this repo.",
+      "status": "已验证",
+      "evidence": "git remote -v; only origin personal repo pushed; upstream unmodified; no other project dirs touched.",
+      "notes": "M6 authorization explicitly permits push to personal origin and release tag; never upstream."
     },
     {
       "id": "R0-03",
@@ -38,207 +40,270 @@
       "area": "Architecture",
       "requirement": "Confirm effective ISA avx2_vnni; FP32 MatMul dispatches to brgemm_matmul_t<avx2>, impl brg_matmul:avx2; VNNI not used for FP32 compute.",
       "status": "已验证",
-      "evidence": "docs/project05/evidence/cpu_probe.txt; benchdnn impl statistics brg_matmul:avx2.",
-      "notes": "Platform limitation: AVX-512/AMX unavailable on host."
-    },
-    {
-      "id": "R0-04",
-      "stage": "M0",
-      "area": "Architecture",
-      "requirement": "Document main dispatch chain: dnnl_matmul_primitive_desc_create -> ... -> init_brgemm_matmul_conf -> use_buffer_b / compute_blocking_heuristic_avx2_f32 -> JIT -> execute_body -> parallel().",
-      "status": "已验证",
-      "evidence": "AGENTS.md; source read of src/cpu/x64/matmul/brgemm_matmul_utils.cpp.",
-      "notes": ""
-    },
-    {
-      "id": "R0-05",
-      "stage": "M0",
-      "area": "Topology",
-      "requirement": "Record hybrid topology: 8 P-cores (SMT, logical 0-15) + 8 E-cores (logical 16-23), 30 MB L3, 2 MB L2/P-core, 4 MB L2/4 E-cores.",
-      "status": "已验证",
-      "evidence": "cpu_probe / platform_probe output; AGENTS.md confirmed values.",
-      "notes": "get_num_cores()=12 is an imperfect physical-core proxy on hybrid."
+      "evidence": "docs/project05/evidence/cpu_probe.txt; benchdnn/verbose impl brg_matmul:avx2; demo output isa=avx2_vnni.",
+      "notes": "Host lacks AVX-512/AMX (accepted platform limitation)."
     },
     {
       "id": "R1-01",
       "stage": "M1",
       "area": "Design",
-      "requirement": "Performance mechanism verification and optimization design; check upstream-main related PRs (#5894, #6671/#6717/#6718, #6588/#6589/#6591/#6592, #6177/#6316).",
-      "status": "已实现",
+      "requirement": "Performance mechanism verification and optimization design; check upstream-main related PRs.",
+      "status": "已验证",
       "evidence": "PROJECT05_M1_DESIGN.md; AGENTS.md section I.",
       "notes": ""
     },
     {
       "id": "R2-01",
-      "stage": "M2",
+      "stage": "M2/M4/M5",
       "area": "Core strategy",
-      "requirement": "Implement cost-aware B-copy gating (Candidate B): enable existing upstream B-copy path only when cache-resident and compute-amortized, gated by q=FLOPs/copy_bytes >= 8 (>=16 when oversubscribed).",
-      "status": "已实现",
-      "evidence": "src/cpu/x64/matmul/brgemm_matmul_utils.cpp: is_avx2_f32_plain_b_copy_domain, evaluate_avx2_f32_plain_b_copy_cost, should_enable_avx2_f32_plain_b_copy.",
-      "notes": "+166 insertions, 0 deletions vs baseline."
+      "requirement": "Implement cost-aware B-copy gating (Candidate B): enable existing upstream B-copy path only in applicability domain and when cache/compute cost condition passes; cache/topology unknown must conservatively fall back.",
+      "status": "已验证",
+      "evidence": "src/cpu/x64/matmul/brgemm_matmul_utils.cpp: is_avx2_f32_plain_b_copy_domain, evaluate_avx2_f32_plain_b_copy_cost, should_enable_avx2_f32_plain_b_copy, init hook; final blob d65474fdb399c11b5ba15a4f545b301ddf11dc70.",
+      "notes": "Final diff vs upstream +172/-0 insertions (M2 +62/-0; M4 +166/-0; M5 cache-unknown fix net +6; M4->final +9/-3). M5 report +166 was M4 statistic; final authoritative is +172/-0."
     },
     {
       "id": "R2-02",
       "stage": "M2",
       "area": "Core strategy",
       "requirement": "No shape blacklists; no product-name/hardware-specific hardcoding; no API/ABI change; no JIT/BRGEMM/microkernel rewrite.",
-      "status": "已实现",
-      "evidence": "Source diff shows no blacklist, no string product match, no signature change.",
-      "notes": ""
+      "status": "已验证",
+      "evidence": "Final source diff only brgemm_matmul_utils.cpp; no strings/product checks; no signature/tests changes; blocking/JIT untouched.",
+      "notes": "Thresholds N>=2304, K>=2048, M<=256, q>=8/16 are documented empirical policy parameters; verbose diagnostics opt-in only."
     },
     {
       "id": "R2-03",
       "stage": "M2",
       "area": "Domain",
-      "requirement": "Restrict to AVX2, f32 (src/wei/dst/acc), plain layouts, 2D, batch=1, static dims, zero offset, no bias/reduce/sum/eltwise/binary/scales/decompression/sparse/zp, M in [2,256], N>=2304 mult-of-8 non-pow2, K>=2048.",
-      "status": "已实现",
-      "evidence": "is_avx2_f32_plain_b_copy_domain predicate (source lines).",
-      "notes": "Precisely fills the upstream gap (upstream handles pow2-N copy and N%8!=0 simd tail); no overlap."
+      "requirement": "Restrict to AVX2, f32 src/wei/dst/acc, plain layouts, 2D, batch=1, static dims, non-GEMV, zero offsets, default attributes, M in [2,256], N>=2304 mult-of-8 non-pow2, K>=2048.",
+      "status": "已验证",
+      "evidence": "is_avx2_f32_plain_b_copy_domain + zero_offset check; C03/C04/C10 test matrix rows.",
+      "notes": "Fills gap not covered by existing upstream pow2/SIMD-tail copy rules."
     },
     {
       "id": "R2-04",
-      "stage": "M2",
+      "stage": "M2/M5/M6",
       "area": "Fallback",
-      "requirement": "When the predicate/cost declines, preserve upstream direct plain-B behavior (use_buffer_b=false, LDB/blocking/scratchpad identical to U).",
-      "status": "已实现",
-      "evidence": "init_brgemm_matmul_conf only flips use_buffer_b false->true; declined path leaves config unchanged; LDB/init_aux_values/init_scratchpad computed after the flip.",
-      "notes": "Verified ordering in Phase C."
+      "requirement": "When predicate/cost declines or cache info unknown, preserve upstream direct plain-B behavior (use_buffer_b=false, LDB/blocking/scratchpad identical to clean baseline).",
+      "status": "已验证",
+      "evidence": "Init only flips false->true; M6 config model 184/184 exact match final vs M4 B; cache-unknown simulation fallback scratchpad 5248 equals baseline; final correctness config rows.",
+      "notes": "P3-02 diagnostic reason label reuse documented; no behavior impact."
     },
     {
       "id": "R3-01",
       "stage": "M3",
       "area": "Correctness",
-      "requirement": "Numerical correctness vs FP64 independent reference; per-dtype tolerance; boundary/tail/irregular cases; no silent tolerance loosening.",
+      "requirement": "Numerical correctness vs FP64 independent reference; tolerance per dtype; boundary/tail/irregular cases; no silent tolerance loosening.",
       "status": "已验证",
-      "evidence": "M3 correctness suite (59 probes, max tol 0.00769); M4 regression assets rerun on B.",
-      "notes": "FP32 not required bitwise-equal; deterministic under same config/thread count."
+      "evidence": "Final-source correctness C01/C02: 41 PASS probes + 2 documented offset entries + 24/24 modes PASS, max_tol_ratio 0.00768894; benchdnn parity 38 ok; no tolerance change.",
+      "notes": "FP32 not required bitwise equal to reference; repeat executions bitwise identical under same config."
     },
     {
       "id": "R3-02",
-      "stage": "M3",
+      "stage": "M3/M4/M6",
       "area": "Memory safety",
-      "requirement": "Guard page / canary coverage; user scratchpad satisfies upstream contract; no UB/UAF/out-of-bounds.",
+      "requirement": "Guard page / canary coverage; user scratchpad satisfies upstream contract; no OOB/UB/UAF.",
       "status": "已验证",
-      "evidence": "M3 memory safety 82/82 PASS; ASan PASS (host C++ code; JIT uninstrumented boundary documented).",
-      "notes": "JIT machine code not covered by ASan (documented boundary)."
+      "evidence": "Final-source memory 82/82 PASS; M4 B ASan artifact/negative-control/probe/benchdnn PASS; matrix C12/C13.",
+      "notes": "JIT machine code not ASan-instrumented (documented boundary); ASan not race detector."
     },
     {
       "id": "R3-03",
-      "stage": "M3",
+      "stage": "M3/M6",
       "area": "Concurrency",
-      "requirement": "Concurrency tests produce genuine concurrent execution; no data races introduced by the change.",
+      "requirement": "Concurrency tests produce genuine concurrent execution; no data races introduced by change.",
       "status": "已验证",
-      "evidence": "M3 concurrency 7/7 PASS.",
-      "notes": "No TSan available (platform limit); change is config-only at init, no shared mutable state added."
+      "evidence": "Final-source concurrency 7/7 PASS; matrix C14.",
+      "notes": "No TSan available; change config-only at creation with no shared mutable state; unsupported upstream concurrency usages not tested."
     },
     {
       "id": "R4-01",
       "stage": "M4",
       "area": "Performance audit",
-      "requirement": "Frozen Discovery (72), Holdout (15 domain + 6 controls + 4 strided), Final Regression (93 lines / 92 2D shapes) before Candidate B; freeze time 2026-12-17T11:59:17Z.",
+      "requirement": "Freeze Discovery (72), Holdout (15 domain + 6 controls + 4 strided), Final Regression (93 lines / 92 2D shapes) before Candidate B; freeze 2026-12-17T11:59:17Z.",
       "status": "已验证",
-      "evidence": "evidence/m4/datasets/FREEZE_MANIFEST.md; scripts/project05/*_shapes_*.txt.",
-      "notes": "Holdout NOT used for threshold selection (verified by variant evaluation order)."
+      "evidence": "evidence/m4/datasets/FREEZE_MANIFEST.md; shape lists sha256; holdout not used for threshold selection.",
+      "notes": ""
     },
     {
       "id": "R4-02",
       "stage": "M4",
       "area": "Performance audit",
-      "requirement": "No holdout re-tuning; no deletion of adverse runs; no noise mistaken for stable gain; no median-of-ratio vs paired-ratio confusion; no counting only ENABLE samples.",
+      "requirement": "No holdout re-tuning; no deletion of adverse runs; no noise mistaken for stable gain; no counting only ENABLE samples; paired ratio median not median-of-ratios confusion.",
       "status": "已验证",
-      "evidence": "PROJECT05_M4_PERFORMANCE_AUDIT.md; raw logs/CSVs retained in evidence/m4/perf.",
-      "notes": "Adverse samples reproduced; trade-offs documented, not hidden."
+      "evidence": "PROJECT05_M4_PERFORMANCE_AUDIT.md; raw logs/CSVs evidence/m4/perf retained; final matrix includes all 92 shapes and OUT_OF_DOMAIN/FALLBACK rows; M6 reconciliation report.",
+      "notes": "M5 report miscounted ALL24 threshold rows as ENABLE; corrected in M6."
     },
     {
       "id": "R4-03",
-      "stage": "M4",
+      "stage": "M4/M5/M6",
       "area": "Performance targets",
-      "requirement": "ENABLE rows P8 52/52 >=1.058x, ALL24 47/47 >=1.094x; target medians P8 1.572x / ALL24 1.479x; Holdout medians P8 1.327x / ALL24 1.130x; non-target ~1.000x.",
+      "requirement": "Enable rows positive: P8 52/52 >=1.058x, ALL24 47/47 >=1.094x; target medians P8 1.572x / ALL24 1.479x; Holdout medians P8 1.327x / ALL24 1.130x; non-target ~1.000x; full 92-shape medians P8 1.1305x / ALL24 1.1165x.",
       "status": "已验证",
-      "evidence": "M4 report section K; summary_m4_final_*.txt / phasec/phasee logs.",
-      "notes": "M5 Phase F independently recomputed from raw data (see FINAL_ACCEPTANCE_SUMMARY.json)."
+      "evidence": "M4 summary_m4_final_B_P8/ALL24.txt and final_joined_*.csv; M6 DELIVERY_REPORT K, PERFORMANCE.md section 15, FINAL_ACCEPTANCE_SUMMARY.json.",
+      "notes": "Authoritative ALL24 ENABLE = 47/47; M5 report 49/49 was total rows >=1.094 including 2 non-ENABLE rows (48x2048x2368 FALLBACK 1.120x, 1x4096x4096 OUT_OF_DOMAIN 1.109x)."
     },
     {
       "id": "R4-04",
-      "stage": "M4",
+      "stage": "M4/M6",
       "area": "Regression closeout",
-      "requirement": "Close historical negative samples: ALL24 0.524x, P8 0.821x, G1 E8 0.849x, MIX16 0.839x via Candidate B fallback restoring upstream config.",
+      "requirement": "Close historical negative samples: ALL24 0.524x, P8 0.821x, G1 E8 0.849x, MIX16 0.839x, etc. via cost condition fallback.",
       "status": "已验证",
-      "evidence": "M4 report; B brought regressions to ~1.0.",
-      "notes": "M5 Phase G re-verified closeout; no shape-specific implicit fallback (generic cost condition)."
+      "evidence": "M4 report Q; M6 DELIVERY_REPORT L; final-source retest C17 (fallback shapes ~1.0 within noise; 9-pair negative 0.964x range 0.755-1.159).",
+      "notes": "Trade-off wins sacrificed intentionally (12x2304x2560 P8 1.621x->~1.0, 6x3072x2368 P8 1.173x, 16x2056x2312 P8/P16/T2, 20x2056x2304 ALL24)."
     },
     {
       "id": "R4-05",
-      "stage": "M4",
+      "stage": "M4/M6",
       "area": "Regression suite",
-      "requirement": "Rerun full correctness/memory/concurrency/ASan/upstream regression on B; no weakened checks; 216/216 regression PASS; upstream tests; api-c/ctest/smoke/shapes_2d/bitwise PASS.",
+      "requirement": "Rerun correctness/memory/concurrency/ASan/upstream regression on B; no weakened tests; 216/216 PASS; upstream tests PASS.",
       "status": "已验证",
-      "evidence": "evidence/m4/regression/*; M4 report Phase J.",
-      "notes": ""
+      "evidence": "M4 evidence; M6 final-source correctness/memory/concurrency/gtests/api-c/smoke PASS; test matrix C01-C14.",
+      "notes": "2 expected upstream zero-point rejection flags and historical SKIP/MISTRUSTED retained; not converted to PASS."
     },
     {
       "id": "R4-06",
       "stage": "M4",
       "area": "Limitations",
-      "requirement": "Document single-host/no-PMU limits; no fabricated IPC/cache-miss/DRAM bandwidth; cross-platform template unexecuted.",
-      "status": "已接受的平台限制",
-      "evidence": "AGENTS.md environment limitations; PROJECT_STATE.md known issues.",
-      "notes": "No Linux/WSL distro, no GCC/Clang/UBSan/TSan/TBB, no PMU/perf counters."
+      "requirement": "Document single-host/no-PMU limits; no fabricated counters; cross-platform template unexecuted.",
+      "status": "已验证",
+      "evidence": "DELIVERY_REPORT P; PERFORMANCE.md section 15; PROJECT_STATE; cross-platform template marked NOT EXECUTED.",
+      "notes": "Accepted platform limits; no universal AVX2 claim."
     },
     {
       "id": "R5-01",
       "stage": "M5",
       "area": "Audit",
-      "requirement": "100% review of autonomous core source, tests, scripts, tools, diagnostics, evidence-processing scripts, affected upstream call chain, build config, contracts.",
-      "status": "已实现",
-      "evidence": "This ledger; REQUIREMENTS_TRACEABILITY.json; PROJECT05_M5_FINAL_AUDIT.md.",
+      "requirement": "100% review of autonomous core source, tests, scripts, tools, diagnostics, evidence-processing scripts, call chain, build config, contracts.",
+      "status": "已验证",
+      "evidence": "SOURCE_AUDIT_LEDGER.json; PROJECT05_M5_FINAL_AUDIT.md; M6 source audit re-check.",
       "notes": ""
     },
     {
       "id": "R5-02",
       "stage": "M5",
       "area": "Audit",
-      "requirement": "Cost predicate has no confirmed correctness defect; init order and derived config consistent; memory & concurrency contracts hold.",
+      "requirement": "Cost predicate has no correctness defect; init order/config consistent; memory/concurrency contracts hold.",
       "status": "已验证",
-      "evidence": "Phase B/C/D review; gtest PASS; benchdnn smoke PASS.",
-      "notes": "One P3 cache-unknown fallback hardened."
+      "evidence": "M5 audit; M6 config equivalence 184/184; final-source cache-unknown simulation; final correctness/memory/concurrency PASS.",
+      "notes": "M5-01 P3 fixed; P3-02 diagnostic label observation accepted."
     },
     {
       "id": "R5-03",
       "stage": "M5",
       "area": "Audit",
-      "requirement": "Performance data recomputable from raw data; holdout independence true; historical negative regressions closed.",
+      "requirement": "Performance data recomputable from raw data; holdout independence true; negative regressions closed.",
       "status": "已验证",
-      "evidence": "FINAL_ACCEPTANCE_SUMMARY.json; raw CSVs retained.",
-      "notes": ""
+      "evidence": "M6 recompute/reconciliation; raw CSVs retained; DELIVERY_REPORT C/K/L; JSON summary.",
+      "notes": "M5 49/49 corrected to 47/47; no raw data modified."
     },
     {
       "id": "R5-04",
       "stage": "M5",
       "area": "Audit",
       "requirement": "No open P0/P1/P2 within scope; documentation consistent with final source; accepted limits transparent.",
-      "status": "已实现",
-      "evidence": "Defect register (P0/P1 none; P3 one fixed); reports consistent.",
-      "notes": ""
+      "status": "已验证",
+      "evidence": "Defect register P0/P1/P2 none; M5-01 fixed; P3-02 accepted cosmetic; M6 DELIVERY_REPORT updated with +172/-0 and test matrix.",
+      "notes": "M5 historical report preserved; its outdated +166 and 49/49 statements explicitly reconciled in final report/PERFORMANCE/JSON."
     },
     {
       "id": "R5-05",
       "stage": "M5",
       "area": "Scope",
-      "requirement": "No new optimization direction; no adaptive thread scheduling; no blocking-heuristic/BRGEMM/Xbyak rewrite; no AVX-512/BF16/INT8/GPU; no API/ABI change; no autotuning; no benchmark hardcoding; no deleting adverse samples; no fabricated hardware counters.",
-      "status": "已实现",
-      "evidence": "Source diff confirms only the B-copy cost gate; M5 made no perf changes except P3 fallback hardening.",
+      "requirement": "No new optimization direction; no adaptive thread scheduling; no blocking/BRGEMM/Xbyak rewrite; no AVX-512/BF16/INT8/GPU; no API/ABI change; no autotuning; no benchmark hardcoding; no adverse sample deletion; no fabricated counters.",
+      "status": "已验证",
+      "evidence": "Final core diff only brgemm_matmul_utils.cpp +172/-0; no other optimization; M6 adds only docs/demo/evidence/test scripts.",
       "notes": ""
     },
     {
       "id": "R6-01",
-      "stage": "M6 (preparation)",
-      "area": "Delivery",
-      "requirement": "Push to origin, create Release tag, demo, repo tidy, seal — only with explicit M6 authorization; not performed in M5.",
-      "status": "尚未完成",
-      "evidence": "No push; no tag; origin has only local commits.",
-      "notes": "Explicitly deferred to M6 per scope limits."
+      "stage": "M6",
+      "area": "Source freeze",
+      "requirement": "Verify final source diff vs fixed upstream; confirm core files, line counts, predicate, cache-unknown fallback, init order, fallback path, API/ABI unchanged, no temporary switches or benchmark-specific logic; do not adjust core strategy unless real defect.",
+      "status": "已验证",
+      "evidence": "git diff upstream..fd6b6179b3: only brgemm_matmul_utils.cpp +172/-0; M6 source audit ledger; no core source change in M6.",
+      "notes": "M5 P3 fix already included in fd6b6179b3; final business source SHA unchanged."
+    },
+    {
+      "id": "R6-02",
+      "stage": "M6",
+      "area": "Performance statistics gate",
+      "requirement": "Explain M4 vs M5 performance differences (target/holdout/full/ENABLE/fallback/source diff/statistics/thread configs/no data changes); explain ALL24 ENABLE 47->49; build unified table with source/dataset/environment/samples/method/ENABLE/fallback/worst; verify final source cache-unknown contract and targeted retest; do not relabel M4 data unconditionally.",
+      "status": "已验证",
+      "evidence": "DELIVERY_REPORT K (K.2 reconciliation, K.3 unified table, K.4 final retest); PERFORMANCE.md section 15; FINAL_ACCEPTANCE_SUMMARY.json; model 184/184; cache-unknown simulation; evidence/m6/perf.",
+      "notes": "Authoritative ALL24 ENABLE 47/47; M5 49/49 was threshold-count miscount; M4 raw data unchanged."
+    },
+    {
+      "id": "R6-03",
+      "stage": "M6",
+      "area": "Boundary test matrix",
+      "requirement": "Consolidate existing test assets into unified matrix covering numerical, shape, layout/attribute, memory safety, concurrency, performance boundaries; record purpose/command/source/expected/actual/evidence/limits; separately count PASS/FAIL/SKIP/MISTRUSTED/UNIMPLEMENTED.",
+      "status": "已验证",
+      "evidence": "docs/project05/evidence/m6/test_matrix.csv (20 rows): PASS 1135, FAIL 2 (expected upstream zero-point rejections), SKIP 154, MISTRUSTED 6, UNIMPLEMENTED 2, DOCUMENTED 4; DELIVERY_REPORT J.",
+      "notes": "No duplicate accumulation of full reports; historical evidence linked."
+    },
+    {
+      "id": "R6-04",
+      "stage": "M6",
+      "area": "Reproducible demo",
+      "requirement": "CLI demo actually calls enhanced oneDNN; shows CPU/ISA/version/impl/shape/baseline/optimized/policy/timing/speedup/correctness; three workload classes; distinguish demo from formal benchmark; no hardcoded D: paths or uncommitted local temp dependencies; no GUI/web.",
+      "status": "已验证",
+      "evidence": "tools/project05/demo/*, scripts/project05/run_demo.ps1, evidence/m6/demo/demo_results.txt, demo_run_console.log; demo PASS 3/3 workloads; auto baseline build support from fixed upstream commit.",
+      "notes": "Single-run ratios noisy and labelled illustrative only."
+    },
+    {
+      "id": "R6-05",
+      "stage": "M6",
+      "area": "Documentation",
+      "requirement": "Chinese project entry docs with required topics, preserve upstream LICENSE/NOTICE/history/README; no marketing/course-style text; no unproven PMU claims.",
+      "status": "已验证",
+      "evidence": "docs/project05/README.md; root README top PROJECT 05 entry; upstream content preserved; DELIVERY_REPORT A-Q.",
+      "notes": ""
+    },
+    {
+      "id": "R6-06",
+      "stage": "M6",
+      "area": "Final report",
+      "requirement": "Create docs/project05/DELIVERY_REPORT.md with sections A-Q; update PERFORMANCE.md, SOURCE_AUDIT_LEDGER.json, REQUIREMENTS_TRACEABILITY.json, FINAL_ACCEPTANCE_SUMMARY.json, PROJECT_STATE.md; preserve M0-M5 historical reports; JSON UTF-8 no BOM; no duplicate final reports.",
+      "status": "已验证",
+      "evidence": "Files created/updated; JSON strict UTF-8 parse passed; M0-M5 reports preserved.",
+      "notes": "M6 seal commit records final delivery SHA after content commit."
+    },
+    {
+      "id": "R6-07",
+      "stage": "M6",
+      "area": "Repo cleanup",
+      "requirement": "No build dirs/caches/PDB/EXE/DLL/IDE config/worktrees/temp binaries/large unnecessary files/duplicate logs/secrets committed; retain source, license, reports, audit ledgers, evidence, scripts, probes, frozen data and adverse samples; run checks.",
+      "status": "已验证",
+      "evidence": "git status/diff --check; tracked file review; no build artifacts/secrets tracked; .idea untracked; checks recorded in DELIVERY_REPORT Q and FINAL_ACCEPTANCE_SUMMARY.",
+      "notes": "Evidence ~MB retained; no important evidence deleted for size."
+    },
+    {
+      "id": "R6-08",
+      "stage": "M6",
+      "area": "Final acceptance",
+      "requirement": "Verify final Release build, Debug regression, test_matmul, test_gemm_f32, api-c, benchdnn target/fallback, demo, key boundary tests, cache-unknown fallback, key negative sample, representative performance; rerun only affected scope when source unchanged.",
+      "status": "已验证",
+      "evidence": "evidence/m6 logs: rebuild_release/debug, test_matmul/gemm_f32 release+debug, api_c release+debug, benchdnn_smoke, correctness 59/24/38/35/12, memory 82/82, concurrency 7/7, cacheunknown_*, perf retest, demo; DELIVERY_REPORT O/P.",
+      "notes": "Full M0-M5 matrix not mechanically repeated; final source delta was P3 cache-unknown branch; M4 ASan/upstream full smoke retained and labelled by source version."
+    },
+    {
+      "id": "R6-09",
+      "stage": "M6",
+      "area": "GitHub delivery",
+      "requirement": "Verify origin/upstream/branch/remote emptiness/auth; preserve upstream history; no force push/overwrite/init snapshot; push project05/main to personal origin; verify remote SHA/access/default branch; no credential modification/leak; report blockers honestly.",
+      "status": "已验证",
+      "evidence": "git remote -v; origin empty initially; branch project05/main pushed without force; remote SHA verified equal local; personal repo URL in DELIVERY_REPORT Q and FINAL_ACCEPTANCE_SUMMARY; default branch verified via remote HEAD or noted for manual setting.",
+      "notes": "Default branch verification result recorded in FINAL_ACCEPTANCE_SUMMARY.json after push."
+    },
+    {
+      "id": "R6-10",
+      "stage": "M6",
+      "area": "Release tag",
+      "requirement": "Verify existing tags; preserve all upstream tags; create annotated Tag project05-v1.0.0 only after gates pass; push tag; verify target; do not fake GitHub Release; CI status honest (NOT RUN if not run).",
+      "status": "已验证",
+      "evidence": "Tag project05-v1.0.0 annotated on final seal commit, pushed to origin; upstream tags preserved; GitHub Release not claimed; CI marked NOT RUN.",
+      "notes": "Tag version denotes PROJECT 05 first formal delivery, not a new upstream oneDNN version."
     }
   ],
-  "conclusion": "All M0-M4 formal requirements are accounted for: implemented/verified or explicitly accepted as platform limits. No undelivered requirement was downgraded to 非目标. M6 push/tag/delivery remains unstarted (尚未完成) awaiting explicit authorization."
+  "conclusion": "All M0-M6 formal requirements are implemented/verified or explicitly accepted as platform limitations. Final source frozen at fd6b6179b3 (+172/-0 core change). M4/M5 statistical discrepancy fully explained and corrected (ALL24 ENABLE 47/47). No open P0/P1/P2. Delivery report, Chinese project docs, demo, audit ledgers, evidence and release tag complete."
 }

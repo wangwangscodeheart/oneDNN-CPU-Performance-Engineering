@@ -1,3 +1,16 @@
+## PROJECT 05（老五）自主增强项目入口
+
+本项目基于 oneDNN 固定版本 `v3.14.2`（commit `4db284662a37cf46401655b5ee99391d9de52c00`），实现了面向 AVX2 FP32 Plain-Weight MatMul 的微架构感知执行策略优化（成本感知 B-buffer/B-copy 门控），并附带完整正确性、内存安全、并发与性能验证证据。
+
+- 中文项目说明：[docs/project05/README.md](docs/project05/README.md)
+- 最终统一交付报告：[docs/project05/DELIVERY_REPORT.md](docs/project05/DELIVERY_REPORT.md)
+- 性能基线与统一统计：[docs/project05/PERFORMANCE.md](docs/project05/PERFORMANCE.md)
+- 可复现 Demo：`powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\project05\run_demo.ps1`
+
+上游 oneDNN 的许可证、贡献者历史与原始说明保持不变，完整上游 README 如下。
+
+---
+
 [![UXL Foundation Logo](https://github.com/uxlfoundation/artwork/blob/main/foundation/uxl-foundation-logo-horizontal-color.png)][UXL Foundation]
 
 # oneAPI Deep Neural Network Library (oneDNN)
