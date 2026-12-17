@@ -4,7 +4,7 @@
 
 - Stage: **M3 complete - awaiting review and M4 authorization**.
 - Gate result: **PASS - READY FOR M4 PERFORMANCE AUDIT** (see `docs/project05/PROJECT05_M3_HARDENING.md`, sections A-R). Correctness/memory/concurrency hardening passed; residual performance-domain limitations (small-M/cache-resident/high-thread corner and G1 ALL24/E8/MIX16) are documented as M4 audit inputs.
-- Formal branch `project05/main`: M2 core change in `src/cpu/x64/matmul/brgemm_matmul_utils.cpp` only (+62/-0 vs fixed upstream) remains **unchanged in M3** (`git diff b0a357a25d -- src` empty). M3 adds only tools/scripts/evidence/docs; nothing pushed, no Release tag.
+- Formal branch `project05/main`: M2 core change in `src/cpu/x64/matmul/brgemm_matmul_utils.cpp` only (+62/-0 vs fixed upstream) remains **unchanged in M3** (`git diff b0a357a25d -- src` empty). M3 adds only tools/scripts/evidence/docs; all commits local-only, nothing pushed, no Release tag.
 - Mechanism (authoritative): within the verified AVX2 FP32 Plain-Weight MatMul applicability domain, actively enable the existing B-copy/B-buffer compute path to improve BRGEMM efficiency through a compact weight layout. It adds copy calls/software bytes/per-thread scratchpad/creation JIT cost; not a reduction of B-copy, not weight-packing elimination, not a new SIMD microkernel/JIT rewrite/blocking-heuristic redesign.
 - M1 experiment worktree `D:\_w05_m1_exp` remains isolated outside the formal branch (used only for diagnostic software copy counters in M3; no diagnostic env/instrumentation in formal code).
 - Environment limitations unchanged: Windows-only MSVC toolchain, no WSL distro, no hardware PMU/perf counters, benchdnn Windows timer has no cycles; no Linux/GCC/Clang/UBSan/TSan/TBB runtime available.
@@ -21,7 +21,8 @@
   - M2 formal source: `b0a357a25dddba1986ab241477d6f8293cd1a7f3`
   - M2 final record: `ee3452cff9afcde50936f6df38d453f217163e57`
   - M3 test assets/evidence checkpoint: `d46dc23910230db3a23790511e9061585bf3c0d8` (`project05: add M3 correctness hardening tools and evidence`)
-  - M3 documentation/report update follows as the next local commit on `project05/main`.
+  - M3 documentation/report: `1d943b33b6759a080aceaad895f5f2f0aaf9eaf0` (`docs: record PROJECT 05 M3 hardening report and state`)
+  - Final M3 state/record follow-up commit is the HEAD after this update on `project05/main`.
 - `.idea/` remains untracked pre-existing metadata; build directories ignored by upstream `.gitignore`.
 - Build directories: `build/win-release`, `build/win-debug`, `build/baseline-v3.14.2`, `build/win-asan`, `build/tools/cpu-probe`, `build/tools/m1-probe*`, `build/tools/m2-probe`, `build/tools/m2-probe-baseline`, `build/tools/m2-probe-asan`, `build/tools/asan-negative-control`.
 

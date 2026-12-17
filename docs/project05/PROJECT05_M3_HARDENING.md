@@ -229,7 +229,7 @@ Predefined new validation set `scripts/project05/m3_shapes_validation.txt` (not 
 - M2 formal source commit: `b0a357a25dddba1986ab241477d6f8293cd1a7f3`.
 - M2 final record commit (M3 start HEAD): `ee3452cff9afcde50936f6df38d453f217163e57`.
 - M3 test assets/evidence checkpoint commit: `d46dc23910230db3a23790511e9061585bf3c0d8` (`project05: add M3 correctness hardening tools and evidence`).
-- M3 report/state/PERFORMANCE documentation update is the following local commit on `project05/main`. All commits local only; no push, no tag, no history rewrite; upstream history preserved.
+- M3 report/state/PERFORMANCE documentation commit: `1d943b33b6759a080aceaad895f5f2f0aaf9eaf0` (`docs: record PROJECT 05 M3 hardening report and state`). This SHA line and PROJECT_STATE commit list are recorded in the immediate follow-up local docs-state commit (final HEAD on `project05/main`); all commits local only, no push, no tag, no history rewrite; upstream history preserved.
 
 ## Q. M4 performance audit preparation
 
