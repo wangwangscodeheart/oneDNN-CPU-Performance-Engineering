@@ -1,0 +1,2 @@
+﻿shape | base_med_ms | base_range | cand_med_ms | cand_range | paired_speedup_med | speedup_range | base_GF | cand_GF | base_ctime_ms | cand_ctime_ms
+24x2048:2048x2368 | 0.3350 | 0.2698-0.3413 | 0.2939 | 0.2901-0.3244 | 1.125x | 0.9300-1.1457 | 694.9 | 792.1 | 0.0105 | 0.0142

@@ -1,0 +1,33 @@
+﻿== Existing ASan build artifact check ==
+CMAKE_CXX_FLAGS:STRING=/fsanitize=address
+CMAKE_EXE_LINKER_FLAGS:STRING=/fsanitize=address
+CMAKE_SHARED_LINKER_FLAGS:STRING=/fsanitize=address
+dnnl.dll imports clang_rt: True
+benchdnn.exe imports clang_rt: True
+dnnl.dll __asan_report import references: 10
+benchdnn.exe __asan_report import references: 10
+brgemm_matmul_utils.obj __asan relocation refs: 8513
+brgemm_matmul.obj __asan relocation refs: 40407
+brgemm_matmul_copy_utils.obj __asan relocation refs: 18125
+LNK warnings in M2 ASan build log: LINK : warning LNK4044: 无法识别的选项“/fsanitize=address”；已忽略 [D:\oneDNN-CPU-Performance-Engineering\build\win-asan\src\dnnl.vcxproj] || LINK : warning LNK4302: 请将 "/DEBUG" 添加到链接命令行，以便更好地报告 ASAN 错误 [D:\oneDNN-CPU-Performance-Engineering\build\win-asan\src\dnnl.vcxproj] || LINK : warning LNK4044: 无法识别的选项“/fsanitize=address”；已忽略 [D:\oneDNN-CPU-Performance-Engineering\build\win-asan\tests\benchdnn\benchdnn.vcxproj] || LINK : warning LNK4302: 请将 "/DEBUG" 添加到链接命令行，以便更好地报告 ASAN 错误 [D:\oneDNN-CPU-Performance-Engineering\build\win-asan\tests\benchdnn\benchdnn.vcxproj]
+== Negative control ==
+configure/rc: 0 build/rc: 0 linker warnings: LINK : warning LNK4302: 请将 "/DEBUG" 添加到链接命令行，以便更好地报告 ASAN 错误 [D:\oneDNN-CPU-Performance-Engineering\build\tools\asan-negative-control\asan_negative_control.vcxproj]
+clean rc=0 ok=True
+error rc=1 detected=True
+error report excerpt: ================================================================= | ==10216==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x12802f7a0040 at pc 0x7ff76be71a4f bp 0x00d919b5f690 sp 0x00d919b5f698 | WRITE of size 4 at 0x12802f7a0040 thread T0 |     #0 0x7ff76be71a4e  (D:\oneDNN-CPU-Performance-Engineering\build\tools\asan-negative-control\Release\asan_negative_control.exe+0x140001a4e) |     #1 0x7ff76be72eb3  (D:\oneDNN-CPU-Performance-Engineering\build\tools\asan-negative-control\Release\asan_negative_control.exe+0x140002eb3) |     #2 0x7ffaafa4dda6 in BaseThreadInitThunk+0x16 (C:\Windows\System32\KERNEL32.DLL+0x18002dda6)
+ASan probe ref_mode0 rc=0 pass=True asan_error=False
+ASan probe ref_mode11 rc=0 pass=True asan_error=False
+ASan probe ref_fallback_mode0 rc=0 pass=True asan_error=False
+ASan probe guard_B_end rc=0 pass=True asan_error=False
+ASan probe guard_B_end_fallback rc=0 pass=True asan_error=False
+ASan probe userscratch_end rc=0 pass=True asan_error=False
+ASan probe conc_independent rc=0 pass=True asan_error=False
+ASan probe conc_shared_user rc=0 pass=True asan_error=False
+ASan benchdnn sample 32x2048:2048x2304 rc=0 ok=True
+ASan benchdnn sample 2x2048:2048x2304 rc=0 ok=True
+== Scope notes ==
+C++ objects in oneDNN ASan build and probe are instrumented; negative control proves runtime detects heap-buffer-overflow and exits nonzero.
+JIT-generated x86-64 machine code is not instrumented by ASan; guard-page/canary probes cover JIT memory edges.
+External dependencies (VCOMP140, VCRUNTIME, Windows DLLs) are not ASan-instrumented.
+LNK4044: link.exe ignores /fsanitize=address; MSVC cl objects embed defaultlib clang_rt.asan_dynamic-x86_64, verified by imports and relocations. Correct recipe: pass /fsanitize=address to CMAKE_CXX_FLAGS (compiler) only.
+failures: none

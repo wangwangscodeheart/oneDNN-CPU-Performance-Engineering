@@ -1,0 +1,8 @@
+﻿label,scenario,threads,mask,workers,cycles,hit_lines,worker_pass,worker_fail,summary_status,rc,detail
+indep_omp1_w4c3,independent,1,21845,4,3,4,4,0,PASS,0,M3CONC_SUMMARY scenario=independent workers=4 cycles=3 status=PASS
+indep_omp8_w2c2,independent,8,21845,2,2,2,2,0,PASS,0,M3CONC_SUMMARY scenario=independent workers=2 cycles=2 status=PASS
+shared_user_omp1_w4c3,shared_user,1,21845,4,3,1,4,0,PASS,0,M3CONC_SUMMARY scenario=shared_user workers=4 cycles=3 status=PASS
+shared_user_omp2_w4c2,shared_user,2,21845,4,2,1,4,0,PASS,0,M3CONC_SUMMARY scenario=shared_user workers=4 cycles=2 status=PASS
+shared_user_omp8_w2c2_all24,shared_user,8,16777215,2,2,1,2,0,PASS,0,M3CONC_SUMMARY scenario=shared_user workers=2 cycles=2 status=PASS
+shared_user_omp24_w2c2,shared_user,24,16777215,2,2,1,2,0,PASS,0,M3CONC_SUMMARY scenario=shared_user workers=2 cycles=2 status=PASS
+indep_omp8_fallback_small_m,independent,8,21845,2,2,1,2,0,PASS,0,M3CONC_SUMMARY scenario=independent workers=2 cycles=2 status=PASS

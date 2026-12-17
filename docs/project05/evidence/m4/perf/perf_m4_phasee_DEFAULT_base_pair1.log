@@ -1,0 +1,14 @@
+﻿Template entries: %impl%|%desc%|%-ctime%|%+ctime%|%-time%|%0time%|%+time%|%-Gflops%|%0Gflops%
+impl|desc|min_ctime|max_ctime|min_time|avg_time|max_time|min_Gflops|avg_Gflops
+brg_matmul:avx2|16x2056:2056x2312|0.012|0.9427|0.2992|0.407298|0.6958|508.393|373.464
+brg_matmul:avx2|2x2048:2048x2304|0.0101|0.7031|0.0805|0.104634|0.4385|234.464|180.385
+brg_matmul:avx2|32x4096:4096x4104|0.0164|0.8623|3.2755|3.53287|4.4279|328.45|304.523
+brg_matmul:avx2|256x4096:4096x4104|0.0125|1.0168|25.1306|25.3847|25.9119|342.479|339.051
+============================================================
+= Implementation statistics (--summary=no-impl to disable) =
+============================================================
+| brg_matmul:avx2 : 4 (100%)                               |
+============================================================
+tests:4 passed:4 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+total perf: min(ms):28.7858 avg(ms):29.4295
+total: 0.63s; create_pd: 0.00s (0%); create_prim: 0.00s (0%); fill: 0.11s (18%); execute: 0.00s (0%);

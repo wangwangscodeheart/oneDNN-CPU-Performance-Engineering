@@ -1,0 +1,8 @@
+﻿0:PASSED (109 ms) __REPRO: --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab 2x2048:2048x2304
+============================================================
+= Implementation statistics (--summary=no-impl to disable) =
+============================================================
+| brg_matmul:avx2 : 1 (100%)                               |
+============================================================
+tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+total: 0.11s; create_pd: 0.00s (4%); create_prim: 0.00s (1%); fill: 0.06s (50%); execute: 0.00s (0%); compute_ref: 0.02s (14%); compare: 0.01s (5%);

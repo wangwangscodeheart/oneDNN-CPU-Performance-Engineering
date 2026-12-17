@@ -1,0 +1,1494 @@
+﻿### base_A_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=A edge=end pad=0 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=262144 pad_modified=0
+### base_A_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=A edge=start pad=0 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=262144 pad_modified=0
+### base_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=B edge=end pad=0 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=18874368 pad_modified=0
+### base_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=B edge=start pad=0 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=18874368 pad_modified=0
+### base_C_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=C edge=end pad=0 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=294912 pad_modified=0
+### base_C_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=C edge=start pad=0 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=294912 pad_modified=0
+### n_tail_A_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=A edge=end pad=0 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=262144 pad_modified=0
+### n_tail_A_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=A edge=start pad=0 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=262144 pad_modified=0
+### n_tail_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=B edge=end pad=0 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=18939904 pad_modified=0
+### n_tail_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=B edge=start pad=0 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=18939904 pad_modified=0
+### n_tail_C_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=C edge=end pad=0 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3072 tail_bytes=0 layout_bytes=295936 pad_modified=0
+### n_tail_C_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=C edge=start pad=0 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3072 layout_bytes=295936 pad_modified=0
+### nk_tail_A_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2049:2049x2312 target=A edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3968 tail_bytes=0 layout_bytes=262272 pad_modified=0
+### nk_tail_A_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2049:2049x2312 target=A edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3968 layout_bytes=262272 pad_modified=0
+### nk_tail_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2049:2049x2312 target=B edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3040 tail_bytes=0 layout_bytes=18949152 pad_modified=0
+### nk_tail_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2049:2049x2312 target=B edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3040 layout_bytes=18949152 pad_modified=0
+### nk_tail_C_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2049:2049x2312 target=C edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3072 tail_bytes=0 layout_bytes=295936 pad_modified=0
+### nk_tail_C_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2049:2049x2312 target=C edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3072 layout_bytes=295936 pad_modified=0
+### k_tail_A_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2056,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2056:2056x2304 target=A edge=end pad=0 status=PASS sampled=204 max_abs_err=3.43998e-05 max_tol_ratio=0.000132903 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3072 tail_bytes=0 layout_bytes=263168 pad_modified=0
+### k_tail_A_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2056,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2056:2056x2304 target=A edge=start pad=0 status=PASS sampled=204 max_abs_err=3.43998e-05 max_tol_ratio=0.000132903 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3072 layout_bytes=263168 pad_modified=0
+### k_tail_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2056,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2056:2056x2304 target=B edge=end pad=0 status=PASS sampled=204 max_abs_err=3.43998e-05 max_tol_ratio=0.000132903 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=18948096 pad_modified=0
+### k_tail_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2056,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2056:2056x2304 target=B edge=start pad=0 status=PASS sampled=204 max_abs_err=3.43998e-05 max_tol_ratio=0.000132903 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=18948096 pad_modified=0
+### k_tail_C_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2056,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2056:2056x2304 target=C edge=end pad=0 status=PASS sampled=204 max_abs_err=3.43998e-05 max_tol_ratio=0.000132903 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=294912 pad_modified=0
+### k_tail_C_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2056,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2056:2056x2304 target=C edge=start pad=0 status=PASS sampled=204 max_abs_err=3.43998e-05 max_tol_ratio=0.000132903 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=294912 pad_modified=0
+### mchunk8_p8_A_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=A edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3076 tail_bytes=0 layout_bytes=2089980 pad_modified=0
+### mchunk8_p8_A_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=A edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3076 layout_bytes=2089980 pad_modified=0
+### mchunk8_p8_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=B edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3040 tail_bytes=0 layout_bytes=18949152 pad_modified=0
+### mchunk8_p8_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=B edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3040 layout_bytes=18949152 pad_modified=0
+### mchunk8_p8_C_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=C edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=1056 tail_bytes=0 layout_bytes=2358240 pad_modified=0
+### mchunk8_p8_C_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=C edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=1056 layout_bytes=2358240 pad_modified=0
+### mchunk8_1t_A_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:1
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=255,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=A edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3076 tail_bytes=0 layout_bytes=2089980 pad_modified=0
+### mchunk8_1t_A_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:1
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=255,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=A edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3076 layout_bytes=2089980 pad_modified=0
+### mchunk8_1t_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:1
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=255,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=B edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3040 tail_bytes=0 layout_bytes=18949152 pad_modified=0
+### mchunk8_1t_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:1
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=255,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=B edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3040 layout_bytes=18949152 pad_modified=0
+### mchunk8_1t_C_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:1
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=255,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=C edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=1056 tail_bytes=0 layout_bytes=2358240 pad_modified=0
+### mchunk8_1t_C_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:1
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=255,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=C edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=1056 layout_bytes=2358240 pad_modified=0
+### mchunk7_all24_A_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=128,N_blk=64,K_blk=1024,M_chunks=2,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=A edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3076 tail_bytes=0 layout_bytes=2089980 pad_modified=0
+### mchunk7_all24_A_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=128,N_blk=64,K_blk=1024,M_chunks=2,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=A edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3076 layout_bytes=2089980 pad_modified=0
+### mchunk7_all24_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=128,N_blk=64,K_blk=1024,M_chunks=2,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=B edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3040 tail_bytes=0 layout_bytes=18949152 pad_modified=0
+### mchunk7_all24_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=128,N_blk=64,K_blk=1024,M_chunks=2,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=B edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3040 layout_bytes=18949152 pad_modified=0
+### mchunk7_all24_C_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=128,N_blk=64,K_blk=1024,M_chunks=2,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=C edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=1056 tail_bytes=0 layout_bytes=2358240 pad_modified=0
+### mchunk7_all24_C_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=128,N_blk=64,K_blk=1024,M_chunks=2,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=C edge=start pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=1056 layout_bytes=2358240 pad_modified=0
+### mchunk8_big_A_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=A edge=end pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=4194304 pad_modified=0
+### mchunk8_big_A_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=A edge=start pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=4194304 pad_modified=0
+### mchunk8_big_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=B edge=end pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=67239936 pad_modified=0
+### mchunk8_big_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=B edge=start pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=67239936 pad_modified=0
+### mchunk8_big_C_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=C edge=end pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=4202496 pad_modified=0
+### mchunk8_big_C_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=C edge=start pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=4202496 pad_modified=0
+### mchunk7_all24_A_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=37,N_blk=64,K_blk=1024,M_chunks=7,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=A edge=end pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=4194304 pad_modified=0
+### mchunk7_all24_A_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=37,N_blk=64,K_blk=1024,M_chunks=7,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=A edge=start pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=4194304 pad_modified=0
+### mchunk7_all24_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=37,N_blk=64,K_blk=1024,M_chunks=7,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=B edge=end pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=67239936 pad_modified=0
+### mchunk7_all24_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=37,N_blk=64,K_blk=1024,M_chunks=7,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=B edge=start pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=67239936 pad_modified=0
+### mchunk7_all24_C_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=37,N_blk=64,K_blk=1024,M_chunks=7,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=C edge=end pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=4202496 pad_modified=0
+### mchunk7_all24_C_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=37,N_blk=64,K_blk=1024,M_chunks=7,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=256x4096:4096x4104 target=C edge=start pad=0 status=PASS sampled=210 max_abs_err=4.00174e-05 max_tol_ratio=3.81117e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=4202496 pad_modified=0
+### fallback_small_m_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:fallback,reason=cache_resident_low_compute,M=2,N=2304,K=2048,M_chunks=1,N_chunks=36,K_chunks=2,flops_per_copy_byte=1.000,min_flops_per_copy_byte=8.0,l3_bytes=31457280,span_bytes=18874368,nthr=8,cores=12
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=2x2048:2048x2304 target=B edge=end pad=0 status=PASS sampled=4608 max_abs_err=4.83122e-05 max_tol_ratio=0.000191861 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=18874368 pad_modified=0
+### fallback_small_m_B_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:fallback,reason=cache_resident_low_compute,M=2,N=2304,K=2048,M_chunks=1,N_chunks=36,K_chunks=2,flops_per_copy_byte=1.000,min_flops_per_copy_byte=8.0,l3_bytes=31457280,span_bytes=18874368,nthr=8,cores=12
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=2x2048:2048x2304 target=B edge=start pad=0 status=PASS sampled=4608 max_abs_err=4.83122e-05 max_tol_ratio=0.000191861 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=18874368 pad_modified=0
+### fallback_nk_tail_B_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:fallback,reason=cache_resident_low_compute,M=2,N=2312,K=2049,M_chunks=1,N_chunks=37,K_chunks=3,flops_per_copy_byte=0.976,min_flops_per_copy_byte=8.0,l3_bytes=31457280,span_bytes=18949152,nthr=8,cores=12
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=2x2049:2049x2312 target=B edge=end pad=0 status=PASS sampled=4624 max_abs_err=4.26451e-05 max_tol_ratio=0.000173438 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3040 tail_bytes=0 layout_bytes=18949152 pad_modified=0
+### padB_nk_tail_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2049:2049x2312 target=B edge=end pad=24 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=2944 tail_bytes=0 layout_bytes=19145856 pad_modified=0
+### padB_nk_tail_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2049:2049x2312 target=B edge=start pad=24 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=2944 layout_bytes=19145856 pad_modified=0
+### padA_n_tail_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=A edge=end pad=16 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=2048 tail_bytes=0 layout_bytes=264192 pad_modified=0
+### padA_n_tail_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=A edge=start pad=16 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=2048 layout_bytes=264192 pad_modified=0
+### padC_n_tail_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=C edge=end pad=24 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=299008 pad_modified=0
+### padC_n_tail_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2312 target=C edge=start pad=24 status=PASS sampled=210 max_abs_err=3.86075e-05 max_tol_ratio=0.000155616 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=299008 pad_modified=0
+### padB_mchunk_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=B edge=end pad=8 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3008 tail_bytes=0 layout_bytes=19014720 pad_modified=0
+### padB_mchunk_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=255x2049:2049x2312 target=B edge=start pad=8 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=3008 layout_bytes=19014720 pad_modified=0
+### padA_base_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=A edge=end pad=32 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=266240 pad_modified=0
+### padA_base_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=A edge=start pad=32 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=266240 pad_modified=0
+### padC_base_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=C edge=end pad=32 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=299008 pad_modified=0
+### padC_base_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M2GUARD shape=32x2048:2048x2304 target=C edge=start pad=32 status=PASS sampled=204 max_abs_err=4.30934e-05 max_tol_ratio=0.000171864 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=299008 pad_modified=0
+### base_off1 rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3UNALIGNED shape=32x2048:2048x2304 offset_elems=1 ptr_mod64=36 status=PASS sampled=204 max_tol_ratio=0.000103283 inputs_unchanged=1
+### base_off3 rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3UNALIGNED shape=32x2048:2048x2304 offset_elems=3 ptr_mod64=44 status=PASS sampled=204 max_tol_ratio=0.000124945 inputs_unchanged=1
+### nk_tail_off1 rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3UNALIGNED shape=32x2049:2049x2312 offset_elems=1 ptr_mod64=36 status=PASS sampled=210 max_tol_ratio=0.000111316 inputs_unchanged=1
+### base_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=32x2048:2048x2304 edge=end status=PASS scratchpad_bytes=2102528 start_mod64=0 sampled=204 max_abs_err=4.01612e-05 max_tol_ratio=0.000158873 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=2816 tail_bytes=0
+### base_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2304,K=2048,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=36,K_chunks=2,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=32x2048:2048x2304 edge=start status=PASS scratchpad_bytes=2102528 start_mod64=0 sampled=204 max_abs_err=4.01612e-05 max_tol_ratio=0.000158873 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=0 tail_bytes=2816
+### nk_tail_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=32x2049:2049x2312 edge=end status=PASS scratchpad_bytes=2102528 start_mod64=0 sampled=210 max_abs_err=2.60046e-05 max_tol_ratio=0.000100842 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=2816 tail_bytes=0
+### nk_tail_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=32,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=1,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=32x2049:2049x2312 edge=start status=PASS scratchpad_bytes=2102528 start_mod64=0 sampled=210 max_abs_err=2.60046e-05 max_tol_ratio=0.000100842 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=0 tail_bytes=2816
+### mchunk8_p8_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=255x2049:2049x2312 edge=end status=PASS scratchpad_bytes=2102528 start_mod64=0 sampled=210 max_abs_err=2.60046e-05 max_tol_ratio=0.000100842 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=2816 tail_bytes=0
+### mchunk8_p8_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=255,N=2312,K=2049,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=37,K_chunks=3,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=255x2049:2049x2312 edge=start status=PASS scratchpad_bytes=2102528 start_mod64=0 sampled=210 max_abs_err=2.60046e-05 max_tol_ratio=0.000100842 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=0 tail_bytes=2816
+### mchunk8_big_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=256x4096:4096x4104 edge=end status=PASS scratchpad_bytes=2102528 start_mod64=0 sampled=210 max_abs_err=5.49614e-05 max_tol_ratio=5.51943e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=2816 tail_bytes=0
+### mchunk8_big_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:8
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=32,N_blk=64,K_blk=1024,M_chunks=8,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=256x4096:4096x4104 edge=start status=PASS scratchpad_bytes=2102528 start_mod64=0 sampled=210 max_abs_err=5.49614e-05 max_tol_ratio=5.51943e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=0 tail_bytes=2816
+### mchunk7_all24_end rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=37,N_blk=64,K_blk=1024,M_chunks=7,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=256x4096:4096x4104 edge=end status=PASS scratchpad_bytes=6307072 start_mod64=0 sampled=210 max_abs_err=5.49614e-05 max_tol_ratio=5.51943e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=768 tail_bytes=0
+### mchunk7_all24_start rc=0
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit f44af7faf66f8228c545ed656eb9e44a5895ae83)
+onednn_verbose,v1,info,cpu,runtime:OpenMP,nthr:24
+onednn_verbose,v1,info,cpu,isa:Intel AVX2 with Intel DL Boost
+onednn_verbose,v1,info,gpu,runtime:none
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,create:dispatch,brgemm_matmul,datatype configuration not supported on this isa,src\cpu\x64\matmul\brgemm_matmul_utils.cpp:2089
+onednn_verbose,v1,cpu,matmul,avx2_f32_plain_b_copy:enabled,M=256,N=4104,K=4096,M_blk=37,N_blk=64,K_blk=1024,M_chunks=7,N_chunks=65,K_chunks=4,LDB=64,wei_n_blk=64,use_buffer_b=1
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+onednn_verbose,v1,primitive,create:dispatch,brgemm_ir,unsupported isa,src\cpu\x64\brgemm\brgemm_ir.cpp:729
+M3SCRATCH shape=256x4096:4096x4104 edge=start status=PASS scratchpad_bytes=6307072 start_mod64=0 sampled=210 max_abs_err=5.49614e-05 max_tol_ratio=5.51943e-05 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=0 tail_bytes=768

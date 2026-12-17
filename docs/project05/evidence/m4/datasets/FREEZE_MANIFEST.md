@@ -1,0 +1,28 @@
+﻿# M4 dataset freeze manifest
+
+freeze_utc=2026-12-17T11:59:17Z
+frozen_before_candidate_b_design=yes
+source_versions: U=4db284662a37cf46401655b5ee99391d9de52c00 A=b0a357a25dddba1986ab241477d6f8293cd1a7f3 B=f5bbea8b63fac3cc7512b785fde489a1b649a205 (frozen lists unchanged; B defined after freeze)
+
+## Discovery Set
+scripts\project05\m2_shapes_target.txt sha256=846E44FB5BB78513D1949ED695AAEF7673E7721CBAD2A508823C2F2E0180F46B
+scripts\project05\m2_shapes_validation.txt sha256=B0FB524CBE44FD19E45FF94153C5F74B0A8AB8439EAEF474C7C9CC8F35E127E5
+scripts\project05\m2_shapes_mchunks.txt sha256=4C6766CA22E5675DB13D663AF94A06B76DFFC3A73CAAC6848E50FB2D4FA991D0
+scripts\project05\m2_shapes_nontarget.txt sha256=D69D3594B3640A2003A2E6C4D0B79C6DF8990D8A5EBC9A80D251DF5AEE4CD2AE
+scripts\project05\m3_shapes_g1.txt sha256=D6331B564D0AC75F61F4CBEC07CFBB12B0E094770FF140F3D6394E2F53524B74
+scripts\project05\m3_shapes_g2.txt sha256=45B905A8347BB218538264FE4D84C9F84ED4DC5BAF423F2C19E0F32EFFBE473E
+scripts\project05\m3_shapes_g3_core.txt sha256=CC9605C544BD3CE5965FD6080716AFEFF2C6BDB45468A11FB255EB44771D24C4
+scripts\project05\m3_shapes_g3_kn.txt sha256=D2CD5C076C49043269C6123C9A3AE29582B0150A95CB1CB9E3609D50D697DF54
+scripts\project05\m3_shapes_validation.txt sha256=18BA3AB260833486CF2DBCC2715A137FD9636205ED90393A8D4D2C69736D6355
+scripts\project05\m3_shapes_controls.txt sha256=60DB6582AF0A42A73C1293F5AFCD482DA132E8FE7189CC69CB947DA5FBEEAF81
+Discovery purpose: M1/M2/M3 workload shapes + historical negative samples; allowed for mechanism analysis and threshold design.
+
+## Holdout Validation Set
+scripts\project05\m4_shapes_holdout.txt sha256=B16A5582B654D37E966E8346E2F926DB1614B24DB84FB66EB4F51D2E49F9C9E5
+scripts\project05\m4_shapes_holdout_nontarget.txt sha256=6665BDABF90DBAF16829CBE2A69FC54F986953B0CA4298A798976049D03C5381
+scripts\project05\m4_shapes_holdout_strided.txt sha256=0BA0E88E1DB30B62CA68C1F3309DE8D512DF7EDEE9941D39EE5657F77D3CECA5
+Holdout purpose: unseen M/N/K, weight working sets, M_chunks, thread counts, N/K tails, plain strides; not used for threshold selection.
+
+## Final Regression Set
+scripts/project05/m4_shapes_regression.txt sha256=22D5603831C0F32256B93ED2E76F5A83C5E45F201C671EA46985CF2876B482F7 count=93
+Note: 48x3072:3072x3072 in m4_shapes_holdout_nontarget.txt is in-domain (N=3072 not power-of-two); reported as an in-domain holdout shape.

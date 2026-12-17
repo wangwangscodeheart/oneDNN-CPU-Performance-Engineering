@@ -1,0 +1,4 @@
+﻿probe cases: 59
+benchdnn cases: 38
+config rows: 35
+failures: none

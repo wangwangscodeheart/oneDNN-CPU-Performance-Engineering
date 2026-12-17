@@ -9,7 +9,8 @@ param(
     [int]$MaxMs = 100,
     [int]$Threads = 8,
     [int64]$Mask = 0x5555,
-    [string]$ExtraArgs = ""
+    [string]$ExtraArgs = "",
+    [string]$Strides = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -31,12 +32,15 @@ function Invoke-Variant {
     if ($Mask -gt 0) { $proc.ProcessorAffinity = [IntPtr]$Mask }
     $argsList = @(
         "--matmul", "--mode=P", "--dt=f32",
-        "--stag=ab", "--wtag=ab", "--dtag=ab",
         "--max-ms-per-prb=$MaxMs",
-        "--perf-template=$template",
-        "--batch=$ShapesFile"
+        "--perf-template=$template"
     )
+    if ($Strides -eq "") {
+        $argsList += @("--stag=ab", "--wtag=ab", "--dtag=ab")
+    }
     if ($ExtraArgs -ne "") { $argsList += ($ExtraArgs -split " ") }
+    if ($Strides -ne "") { $argsList += ("--strides=" + $Strides) }
+    $argsList += ("--batch=" + $ShapesFile)
     $lines = & $exe @argsList 2>&1
     $rawFile = Join-Path $OutDir ("perf_" + $TagPrefix + "_" + $Variant + "_pair" + $Pair + ".log")
     $lines | Set-Content -Path $rawFile -Encoding UTF8

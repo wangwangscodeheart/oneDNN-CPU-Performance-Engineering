@@ -1,0 +1,12 @@
+﻿name,config,rc,status,detail
+test_matmul_release,release/debug,0,PASS,[  PASSED  ] 47 tests. [  SKIPPED ] 17 tests.
+test_matmul_debug,release/debug,0,PASS,[  PASSED  ] 47 tests. [  SKIPPED ] 17 tests.
+test_gemm_f32_release,release/debug,0,PASS,[  PASSED  ] 117 tests. [  SKIPPED ] 2 tests.
+test_gemm_f32_debug,release/debug,0,PASS,[  PASSED  ] 117 tests. [  SKIPPED ] 2 tests.
+api_c_release,release,0,PASS,System.Object[]
+api_c_debug,debug,0,PASS,System.Object[]
+ctest_release,release,0,PASS,100% tests passed out of 2
+benchdnn_smoke,candidate,0,PASS,tests:250 passed:131 skipped:113 mistrusted:6 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+benchdnn_shapes_2d,candidate,0,PASS,tests:10 passed:10 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+benchdnn_bitwise,candidate,0,PASS,tests:4 passed:4 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+benchdnn_debug,candidate,0,PASS,32x2048:2048x2304 tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0 hit=True/True ; 32x2049:2049x2312 tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0 hit=True/True ; 2x2048:2048x2304 tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0 hit=False/False

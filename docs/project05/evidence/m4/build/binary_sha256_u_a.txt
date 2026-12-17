@@ -1,0 +1,6 @@
+4051040B522BF8D7209833CEDFCD2484AB4BA035938A6CE8C8D5080018441902  D:\oneDNN-CPU-Performance-Engineering\build\m4-u-release\tests\benchdnn\Release\benchdnn.exe
+CCDD83C893D0B38FAC0FF55437AC0ABFEA1D2716589D27608BBDF1BBA82C30D2  D:\oneDNN-CPU-Performance-Engineering\build\m4-a-release\tests\benchdnn\Release\benchdnn.exe
+CBB051EFA163C3EE1DB85B0F700897230BBB3E14D9C853F7E21438F09E9CFC83  D:\oneDNN-CPU-Performance-Engineering\build\tools\m4-probe-u\Release\m2_probe.exe
+77EA98061891F289538514E6422C18061E8BA422F8485A7B4CDA58C5EDE30D17  D:\oneDNN-CPU-Performance-Engineering\build\tools\m4-probe-a\Release\m2_probe.exe
+B2A39E81840FDBD61773429021015AB6C31BC2099EBB36525E5971A0310669C2  D:\oneDNN-CPU-Performance-Engineering\build\m4-u-release\src\Release\dnnl.dll
+A00B9B8A5ED3D6ABAACFE766295B026C9818771AC1D70D50C242618CD58292F0  D:\oneDNN-CPU-Performance-Engineering\build\m4-a-release\src\Release\dnnl.dll

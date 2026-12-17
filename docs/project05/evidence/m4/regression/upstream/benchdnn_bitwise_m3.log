@@ -1,0 +1,11 @@
+﻿0:PASSED (2 ms) __REPRO: --mode=B --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --attr-deterministic=false --impl=brg_matmul:avx2 7x13:13x9
+1:PASSED (13 ms) __REPRO: --mode=B --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --attr-deterministic=false --impl=brg_matmul:avx2 128x128:128x128
+2:PASSED (10 ms) __REPRO: --mode=B --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --attr-deterministic=false --impl=brg_matmul:avx2 1023x1025:1025x769
+3:PASSED (77 ms) __REPRO: --mode=B --matmul --impl=brg_matmul:avx2 --stag=ab --wtag=ab --dtag=ab --attr-deterministic=false --impl=brg_matmul:avx2 32x4096:4096x4104
+============================================================
+= Implementation statistics (--summary=no-impl to disable) =
+============================================================
+| brg_matmul:avx2 : 4 (100%)                               |
+============================================================
+tests:4 passed:4 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+total: 0.10s; create_pd: 0.00s (1%); create_prim: 0.00s (1%); fill: 0.07s (65%); execute: 0.01s (11%);

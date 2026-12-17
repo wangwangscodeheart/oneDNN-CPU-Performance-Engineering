@@ -1,0 +1,21 @@
+﻿### ref_mode0 omp=8 rc=0 ok=True
+M2REF shape=32x2048:2048x2312 mode=0 status=PASS sampled=210 max_abs_err=3.44927e-05 max_rel_err=4.77267e-05 max_tol_ratio=0.000141736 inputs_unchanged=1 repeat_pass=1 repeat_bitwise=1 repeat_max_diff=0 weight_change_pass=1 tol_floor=1e-30 nonfinite_checked=0 mxcsr=0x1fa0
+### ref_mode11 omp=8 rc=0 ok=True
+M2REF shape=32x2048:2048x2312 mode=11 status=PASS sampled=46240 max_abs_err=2.25265e+10 max_rel_err=0.000386114 max_tol_ratio=0.00768894 inputs_unchanged=1 repeat_pass=1 repeat_bitwise=1 repeat_max_diff=0 weight_change_pass=1 tol_floor=1.14794e-41 nonfinite_checked=27744 mxcsr=0x1fb2
+### ref_fallback_mode0 omp=8 rc=0 ok=True
+M2REF shape=2x2048:2048x2304 mode=0 status=PASS sampled=4608 max_abs_err=4.97959e-05 max_rel_err=0.0151694 max_tol_ratio=0.000201908 inputs_unchanged=1 repeat_pass=1 repeat_bitwise=1 repeat_max_diff=0 weight_change_pass=1 tol_floor=1e-30 nonfinite_checked=0 mxcsr=0x1fa0
+### guard_B_end omp=8 rc=0 ok=True
+M2GUARD shape=32x2049:2049x2312 target=B edge=end pad=0 status=PASS sampled=210 max_abs_err=4.02145e-05 max_tol_ratio=0.00016199 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=3040 tail_bytes=0 layout_bytes=18949152 pad_modified=0
+### guard_B_end_fallback omp=8 rc=0 ok=True
+M2GUARD shape=2x2048:2048x2304 target=B edge=end pad=0 status=PASS sampled=4608 max_abs_err=4.83122e-05 max_tol_ratio=0.000191861 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 weights_unchanged=1 prefix_bytes=0 tail_bytes=0 layout_bytes=18874368 pad_modified=0
+### userscratch_end omp=8 rc=0 ok=True
+M3SCRATCH shape=255x2049:2049x2312 edge=end status=PASS scratchpad_bytes=2102528 start_mod64=0 sampled=210 max_abs_err=2.60046e-05 max_tol_ratio=0.000100842 prefix_canary_ok=1 trailing_canary_ok=1 canary_ok=1 inputs_unchanged=1 prefix_bytes=2816 tail_bytes=0
+### conc_independent omp=1 rc=0 ok=True
+M3CONC scenario=independent worker=0 shape=32x2048:2048x2304 status=PASS cycles_ok=1/1 max_tol_ratio=0.000140134 err=
+M3CONC scenario=independent worker=1 shape=63x2048:2048x2312 status=PASS cycles_ok=1/1 max_tol_ratio=0.000125465 err=
+M3CONC_SUMMARY scenario=independent workers=2 cycles=1 status=PASS
+### conc_shared_user omp=1 rc=0 ok=True
+M3CONC_SHARED_START shape=32x2048:2048x2304 scratchpad_bytes=263040 workers=2 cycles=1
+M3CONC scenario=shared_user worker=0 shape=32x2048:2048x2304 status=PASS cycles_ok=1/1 max_tol_ratio=0.000124877 scratch_canary_ok=1 err=
+M3CONC scenario=shared_user worker=1 shape=32x2048:2048x2304 status=PASS cycles_ok=1/1 max_tol_ratio=0.00014388 scratch_canary_ok=1 err=
+M3CONC_SUMMARY scenario=shared_user workers=2 cycles=1 status=PASS
