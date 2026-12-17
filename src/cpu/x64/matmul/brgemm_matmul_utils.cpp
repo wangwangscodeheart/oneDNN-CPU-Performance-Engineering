@@ -14,6 +14,7 @@
 * limitations under the License.
 *******************************************************************************/
 
+#include <thread>
 #include <unordered_set>
 
 #include "common/dnnl_thread.hpp"
@@ -1681,15 +1682,7 @@ bool prefer_single_thread_avx2_f32(const brgemm_matmul_conf_t &bgmmc,
     return gemm_cycles < threading_overhead;
 }
 
-// Enable the existing copy-B path for plain f32 AVX2 GEMM when a large
-// non-power-of-two N makes direct plain-B access (LDB = N) significantly
-// slower than a compact LDB = wei_n_blk copy. Keep M small; the direct path
-// also traverses B per M chunk, and measured M_chunks > 1 cases still benefit
-// from the compact copy. Pow2 N and SIMD-tail N are already handled by
-// brgemm_matmul_conf_utils_t::use_buffer_b().
-// The thresholds are empirical; they are not claimed to be optimal for all
-// AVX2 CPUs.
-bool should_enable_avx2_f32_plain_b_copy(const brgemm_matmul_conf_t &bgmmc,
+bool is_avx2_f32_plain_b_copy_domain(const brgemm_matmul_conf_t &bgmmc,
         const brgemm_matmul_conf_utils_t &bm_conf_utils) {
     if (!bm_conf_utils.is_f32() || bgmmc.isa != avx2) return false;
     if (bgmmc.ndims != 2 || bgmmc.batch != 1) return false;
@@ -1717,6 +1710,91 @@ bool should_enable_avx2_f32_plain_b_copy(const brgemm_matmul_conf_t &bgmmc,
     if (bgmmc.N < 2304 || bgmmc.K < 2048) return false;
     if (bgmmc.N % 8 != 0 || math::is_pow2(bgmmc.N)) return false;
     return true;
+}
+
+struct avx2_f32_plain_b_copy_cost_t {
+    bool cache_known = false;
+    bool cache_resident = false;
+    bool profitable = true;
+    dim_t m_chunks = 0;
+    dim_t n_chunks = 0;
+    dim_t k_chunks = 0;
+    double flops = 0.0;
+    double copy_bytes = 0.0;
+    double flops_per_copy_byte = 0.0;
+    double min_flops_per_copy_byte = 0.0;
+    double l3_bytes = 0.0;
+    double span_bytes = 0.0;
+};
+
+// Estimate whether the extra B-copy traffic is amortized. The copy path moves
+// about M_chunks * N_chunks * K * wei_n_blk * sizeof(float) bytes per
+// execution. When the plain-B working set fits in the last-level cache, the
+// direct path is cheap to re-read, so require at least 8 FLOPs per copied
+// byte, doubled when the thread count exceeds the number of physical cores.
+// The estimated L3 capacity uses the per-core L3 share times the total logical
+// CPU count. If cache/topology information is unavailable, keep the domain
+// behavior without the cost gate.
+avx2_f32_plain_b_copy_cost_t evaluate_avx2_f32_plain_b_copy_cost(
+        const brgemm_matmul_conf_t &bgmmc) {
+    avx2_f32_plain_b_copy_cost_t c;
+    const dim_t m_chunk_elems = bgmmc.M_blk * bgmmc.M_chunk_size;
+    const dim_t n_chunk_elems = bgmmc.N_blk * bgmmc.N_chunk_size;
+    const dim_t k_chunk_elems
+            = bgmmc.K_blk * bgmmc.K_chunk_size * bgmmc.brgemm_batch_size;
+    if (m_chunk_elems <= 0 || n_chunk_elems <= 0 || k_chunk_elems <= 0)
+        return c;
+    c.m_chunks = div_up(bgmmc.M, m_chunk_elems);
+    c.n_chunks = div_up(bgmmc.N, n_chunk_elems);
+    c.k_chunks = div_up(bgmmc.K, k_chunk_elems);
+    int64_t wei_n_blk = bgmmc.wei_n_blk;
+    if (wei_n_blk <= 0) return c;
+    if (bgmmc.wei_n_blk > bgmmc.N_blk && bgmmc.N != bgmmc.N_blk) {
+        const dim_t n_elements_in_wei_zmm = platform::get_cache_line_size()
+                / (data_type_vnni_granularity(bgmmc.wei_dt)
+                        * bgmmc.tr_b_dt_sz);
+        if (n_elements_in_wei_zmm > 0)
+            wei_n_blk = rnd_up(bgmmc.N_blk, n_elements_in_wei_zmm);
+    }
+    c.flops = 2.0 * static_cast<double>(bgmmc.M) * bgmmc.N * bgmmc.K;
+    c.copy_bytes = static_cast<double>(c.m_chunks)
+            * static_cast<double>(c.n_chunks) * bgmmc.K
+            * static_cast<double>(wei_n_blk) * sizeof(float);
+    if (!(c.copy_bytes > 0.0)) return c;
+    c.flops_per_copy_byte = c.flops / c.copy_bytes;
+
+    const unsigned per_core_l3 = platform::get_per_core_cache_size(3);
+    const unsigned total_threads = std::thread::hardware_concurrency();
+    if (per_core_l3 == 0 || total_threads == 0) return c;
+    c.cache_known = true;
+    c.l3_bytes = static_cast<double>(per_core_l3) * total_threads;
+    const double row_stride_bytes = bgmmc.B_strides[1] > 0
+            ? static_cast<double>(bgmmc.B_strides[1])
+            : static_cast<double>(bgmmc.N) * bgmmc.b_dt_sz;
+    c.span_bytes = static_cast<double>(bgmmc.K - 1) * row_stride_bytes
+            + static_cast<double>(bgmmc.N) * bgmmc.b_dt_sz;
+    c.cache_resident = c.span_bytes <= c.l3_bytes;
+    if (!c.cache_resident) return c;
+    const unsigned num_cores = platform::get_num_cores();
+    const bool oversubscribed = num_cores > 0 && bgmmc.nthr > 0
+            && static_cast<unsigned>(bgmmc.nthr) > num_cores;
+    c.min_flops_per_copy_byte = oversubscribed ? 16.0 : 8.0;
+    c.profitable = c.flops_per_copy_byte >= c.min_flops_per_copy_byte;
+    return c;
+}
+
+// Enable the existing copy-B path for plain f32 AVX2 GEMM when a large
+// non-power-of-two N makes direct plain-B access (LDB = N) significantly
+// slower than a compact LDB = wei_n_blk copy. Keep M small; the direct path
+// also traverses B per M chunk, and measured M_chunks > 1 cases still benefit
+// from the compact copy. Pow2 N and SIMD-tail N are already handled by
+// brgemm_matmul_conf_utils_t::use_buffer_b().
+// The thresholds are empirical; they are not claimed to be optimal for all
+// AVX2 CPUs.
+bool should_enable_avx2_f32_plain_b_copy(const brgemm_matmul_conf_t &bgmmc,
+        const brgemm_matmul_conf_utils_t &bm_conf_utils) {
+    if (!is_avx2_f32_plain_b_copy_domain(bgmmc, bm_conf_utils)) return false;
+    return evaluate_avx2_f32_plain_b_copy_cost(bgmmc).profitable;
 }
 
 // Run one AMX blocking search (macro grid heuristic first, micro heuristic as
@@ -2622,10 +2700,18 @@ status_t init_brgemm_matmul_conf(cpu_isa_t isa, brgemm_matmul_conf_t &bgmmc,
     const bool zero_offset = src_d.offset0() == 0 && weights_d.offset0() == 0
             && dst_d.offset0() == 0;
     bool avx2_f32_plain_b_copy_enabled = false;
+    bool avx2_f32_plain_b_copy_cost_declined = false;
+    avx2_f32_plain_b_copy_cost_t avx2_plain_b_copy_cost;
     if (!bgmmc.use_buffer_b && zero_offset
-            && should_enable_avx2_f32_plain_b_copy(bgmmc, bm_conf_utils)) {
-        bgmmc.use_buffer_b = true;
-        avx2_f32_plain_b_copy_enabled = true;
+            && is_avx2_f32_plain_b_copy_domain(bgmmc, bm_conf_utils)) {
+        if (should_enable_avx2_f32_plain_b_copy(bgmmc, bm_conf_utils)) {
+            bgmmc.use_buffer_b = true;
+            avx2_f32_plain_b_copy_enabled = true;
+        } else {
+            avx2_plain_b_copy_cost
+                    = evaluate_avx2_f32_plain_b_copy_cost(bgmmc);
+            avx2_f32_plain_b_copy_cost_declined = true;
+        }
     }
 
     // Parallel reduction (nthr_k > 1) keeps one C buffer per K-thread without
@@ -2810,6 +2896,24 @@ status_t init_brgemm_matmul_conf(cpu_isa_t isa, brgemm_matmul_conf_t &bgmmc,
                 (long long)bgmmc.N_chunks, (long long)bgmmc.K_chunks,
                 (long long)bgmmc.LDB, bgmmc.wei_n_blk,
                 static_cast<int>(bgmmc.use_buffer_b));
+    }
+    if (avx2_f32_plain_b_copy_cost_declined
+            && get_verbose(verbose_t::create_dispatch)) {
+        verbose_printf("cpu,matmul,avx2_f32_plain_b_copy:fallback,"
+                "reason=cache_resident_low_compute,"
+                "M=%lld,N=%lld,K=%lld,M_chunks=%lld,N_chunks=%lld,"
+                "K_chunks=%lld,flops_per_copy_byte=%.3f,"
+                "min_flops_per_copy_byte=%.1f,l3_bytes=%.0f,span_bytes=%.0f,"
+                "nthr=%d,cores=%u\n",
+                (long long)bgmmc.M, (long long)bgmmc.N, (long long)bgmmc.K,
+                (long long)avx2_plain_b_copy_cost.m_chunks,
+                (long long)avx2_plain_b_copy_cost.n_chunks,
+                (long long)avx2_plain_b_copy_cost.k_chunks,
+                avx2_plain_b_copy_cost.flops_per_copy_byte,
+                avx2_plain_b_copy_cost.min_flops_per_copy_byte,
+                avx2_plain_b_copy_cost.l3_bytes,
+                avx2_plain_b_copy_cost.span_bytes, bgmmc.nthr,
+                static_cast<unsigned>(platform::get_num_cores()));
     }
 
     return status::success;
