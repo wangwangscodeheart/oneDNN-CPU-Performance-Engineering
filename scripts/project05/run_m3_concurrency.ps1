@@ -22,18 +22,19 @@ function Set-RunEnv([int]$threads, [int64]$mask, [bool]$verbose) {
 }
 
 $cases = @(
-    @{ Label = "indep_omp1_w4c3"; Scenario = "independent"; T = 1; Mask = 0x5555; W = 4; C = 3 },
-    @{ Label = "indep_omp8_w2c2"; Scenario = "independent"; T = 8; Mask = 0x5555; W = 2; C = 2 },
-    @{ Label = "shared_user_omp1_w4c3"; Scenario = "shared_user"; T = 1; Mask = 0x5555; W = 4; C = 3 },
-    @{ Label = "shared_user_omp2_w4c2"; Scenario = "shared_user"; T = 2; Mask = 0x5555; W = 4; C = 2 },
-    @{ Label = "shared_user_omp8_w2c2_all24"; Scenario = "shared_user"; T = 8; Mask = 0xFFFFFF; W = 2; C = 2 },
-    @{ Label = "shared_user_omp24_w2c2"; Scenario = "shared_user"; T = 24; Mask = 0xFFFFFF; W = 2; C = 2 }
+    @{ Label = "indep_omp1_w4c3"; Scenario = "independent"; T = 1; Mask = 0x5555; W = 4; C = 3; M = 32; K = 2048; N = 2304; ExpectHit = $true },
+    @{ Label = "indep_omp8_w2c2"; Scenario = "independent"; T = 8; Mask = 0x5555; W = 2; C = 2; M = 32; K = 2048; N = 2304; ExpectHit = $true },
+    @{ Label = "shared_user_omp1_w4c3"; Scenario = "shared_user"; T = 1; Mask = 0x5555; W = 4; C = 3; M = 32; K = 2048; N = 2304; ExpectHit = $true },
+    @{ Label = "shared_user_omp2_w4c2"; Scenario = "shared_user"; T = 2; Mask = 0x5555; W = 4; C = 2; M = 32; K = 2048; N = 2304; ExpectHit = $true },
+    @{ Label = "shared_user_omp8_w2c2_all24"; Scenario = "shared_user"; T = 8; Mask = 0xFFFFFF; W = 2; C = 2; M = 32; K = 2048; N = 2304; ExpectHit = $true },
+    @{ Label = "shared_user_omp24_w2c2"; Scenario = "shared_user"; T = 24; Mask = 0xFFFFFF; W = 2; C = 2; M = 32; K = 2048; N = 2304; ExpectHit = $true },
+    @{ Label = "indep_omp8_fallback_small_m"; Scenario = "independent"; T = 8; Mask = 0x5555; W = 2; C = 2; M = 2; K = 2048; N = 2304; ExpectHit = $false }
 )
 
 try {
     foreach ($c in $cases) {
         Set-RunEnv $c.T $c.Mask $true
-        $out = & $Probe @("concurrent", "2", "2048", "2304", $c.Scenario, "$($c.W)", "$($c.C)") 2>&1
+        $out = & $Probe @("concurrent", "$($c.M)", "$($c.K)", "$($c.N)", $c.Scenario, "$($c.W)", "$($c.C)") 2>&1
         $rc = $LASTEXITCODE
         $lines = @($out | ForEach-Object { [string]$_ })
         $script:log += ("### " + $c.Label + " rc=" + $rc)
@@ -45,9 +46,11 @@ try {
         $summaryStatus = ""
         if ($summaryLine -and $summaryLine -match "status=(\S+)") { $summaryStatus = $Matches[1] }
         $hitLines = @($lines | Select-String -Pattern "avx2_f32_plain_b_copy:enabled").Count
+        $fallbackLines = @($lines | Select-String -Pattern "avx2_f32_plain_b_copy:fallback").Count
+        $hitOk = if ($c.ExpectHit) { $hitLines -gt 0 } else { $fallbackLines -gt 0 }
         $canaryFail = @($lines | Where-Object { $_ -match "scratch_canary_ok=0" }).Count
         $ok = ($rc -eq 0) -and ($summaryStatus -eq "PASS") -and ($workerFail -eq 0) -and
-            ($workerPass -eq $c.W) -and ($hitLines -gt 0) -and ($canaryFail -eq 0)
+            ($workerPass -eq $c.W) -and $hitOk -and ($canaryFail -eq 0)
         if (-not $ok) { $script:failures += $c.Label }
         $detail = if ($summaryLine) { $summaryLine -replace ",", ";" } else { "" }
         $script:csv += ("{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11}" -f `

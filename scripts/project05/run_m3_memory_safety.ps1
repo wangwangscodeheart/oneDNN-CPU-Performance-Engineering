@@ -38,7 +38,8 @@ function Get-Field([string]$line, [string]$name) {
 }
 
 function Run-GuardCase([string]$label, [int64]$M, [int64]$K, [int64]$N,
-        [string]$target, [string]$edge, [int64]$pad, [int]$threads, [int64]$mask) {
+        [string]$target, [string]$edge, [int64]$pad, [int]$threads, [int64]$mask,
+        [bool]$ExpectHit = $true) {
     Set-RunEnv $threads $mask $true
     $r = Invoke-Exe $Probe @("guard", "$M", "$K", "$N", $target, $edge, "$pad")
     $hit = [bool]($r.Lines | Select-String -Pattern "avx2_f32_plain_b_copy:enabled")
@@ -47,7 +48,7 @@ function Run-GuardCase([string]$label, [int64]$M, [int64]$K, [int64]$N,
     $canary = Get-Field $line "canary_ok"
     $inputs = Get-Field $line "inputs_unchanged"
     $padmod = Get-Field $line "pad_modified"
-    $ok = ($r.Rc -eq 0) -and ($status -eq "PASS") -and $hit -and
+    $ok = ($r.Rc -eq 0) -and ($status -eq "PASS") -and ($hit -eq $ExpectHit) -and
         ($canary -eq "1") -and ($inputs -eq "1")
     if (-not $ok) { $script:failures += $label }
     Add-Log $label $r
@@ -85,10 +86,10 @@ try {
     # A. Guard-page matrix: A/B/C x end/start x tails/M_chunks/threads
     # ------------------------------------------------------------------
     $guardShapes = @(
-        @{ Label = "base"; M = 2; K = 2048; N = 2304; T = 8; Mask = 0x5555 },
+        @{ Label = "base"; M = 32; K = 2048; N = 2304; T = 8; Mask = 0x5555 },
         @{ Label = "n_tail"; M = 32; K = 2048; N = 2312; T = 8; Mask = 0x5555 },
-        @{ Label = "nk_tail"; M = 2; K = 2049; N = 2312; T = 8; Mask = 0x5555 },
-        @{ Label = "k_tail"; M = 2; K = 2056; N = 2304; T = 8; Mask = 0x5555 },
+        @{ Label = "nk_tail"; M = 32; K = 2049; N = 2312; T = 8; Mask = 0x5555 },
+        @{ Label = "k_tail"; M = 32; K = 2056; N = 2304; T = 8; Mask = 0x5555 },
         @{ Label = "mchunk8_p8"; M = 255; K = 2049; N = 2312; T = 8; Mask = 0x5555 },
         @{ Label = "mchunk8_1t"; M = 255; K = 2049; N = 2312; T = 1; Mask = 0x1 },
         @{ Label = "mchunk7_all24"; M = 255; K = 2049; N = 2312; T = 24; Mask = 0xFFFFFF },
@@ -103,15 +104,20 @@ try {
             }
         }
     }
+    # Candidate B cost-gate fallback cases: boundary checks still active, copy
+    # path is intentionally not selected (hit=false).
+    [void](Run-GuardCase "fallback_small_m_B_end" 2 2048 2304 "B" "end" 0 8 0x5555 $false)
+    [void](Run-GuardCase "fallback_small_m_B_start" 2 2048 2304 "B" "start" 0 8 0x5555 $false)
+    [void](Run-GuardCase "fallback_nk_tail_B_end" 2 2049 2312 "B" "end" 0 8 0x5555 $false)
 
     # Padded-stride guard cases (guard uses md.size() contract, includes padding)
     $padCases = @(
-        @{ Label = "padB_nk_tail"; M = 2; K = 2049; N = 2312; Target = "B"; Pad = 24; T = 8; Mask = 0x5555 },
-        @{ Label = "padA_n_tail"; M = 2; K = 2048; N = 2312; Target = "A"; Pad = 16; T = 8; Mask = 0x5555 },
-        @{ Label = "padC_n_tail"; M = 2; K = 2048; N = 2312; Target = "C"; Pad = 24; T = 8; Mask = 0x5555 },
+        @{ Label = "padB_nk_tail"; M = 32; K = 2049; N = 2312; Target = "B"; Pad = 24; T = 8; Mask = 0x5555 },
+        @{ Label = "padA_n_tail"; M = 32; K = 2048; N = 2312; Target = "A"; Pad = 16; T = 8; Mask = 0x5555 },
+        @{ Label = "padC_n_tail"; M = 32; K = 2048; N = 2312; Target = "C"; Pad = 24; T = 8; Mask = 0x5555 },
         @{ Label = "padB_mchunk"; M = 255; K = 2049; N = 2312; Target = "B"; Pad = 8; T = 8; Mask = 0x5555 },
-        @{ Label = "padA_base"; M = 2; K = 2048; N = 2304; Target = "A"; Pad = 32; T = 8; Mask = 0x5555 },
-        @{ Label = "padC_base"; M = 2; K = 2048; N = 2304; Target = "C"; Pad = 32; T = 8; Mask = 0x5555 }
+        @{ Label = "padA_base"; M = 32; K = 2048; N = 2304; Target = "A"; Pad = 32; T = 8; Mask = 0x5555 },
+        @{ Label = "padC_base"; M = 32; K = 2048; N = 2304; Target = "C"; Pad = 32; T = 8; Mask = 0x5555 }
     )
     foreach ($p in $padCases) {
         foreach ($edge in "end", "start") {
@@ -125,7 +131,7 @@ try {
     # ------------------------------------------------------------------
     foreach ($off in 1, 3) {
         [void](Run-OtherCase "unaligned" ("base_off{0}" -f $off) `
-            @("unaligned", "2", "2048", "2304", "$off") 8 0x5555 "M3UNALIGNED")
+            @("unaligned", "32", "2048", "2304", "$off") 8 0x5555 "M3UNALIGNED")
     }
     [void](Run-OtherCase "unaligned" "nk_tail_off1" `
         @("unaligned", "32", "2049", "2312", "1") 8 0x5555 "M3UNALIGNED")
@@ -134,7 +140,7 @@ try {
     # C. User-managed scratchpad guarded total allocation on both edges
     # ------------------------------------------------------------------
     $scratchCases = @(
-        @{ Label = "base"; M = 2; K = 2048; N = 2304; T = 8; Mask = 0x5555 },
+        @{ Label = "base"; M = 32; K = 2048; N = 2304; T = 8; Mask = 0x5555 },
         @{ Label = "nk_tail"; M = 32; K = 2049; N = 2312; T = 8; Mask = 0x5555 },
         @{ Label = "mchunk8_p8"; M = 255; K = 2049; N = 2312; T = 8; Mask = 0x5555 },
         @{ Label = "mchunk8_big"; M = 256; K = 4096; N = 4104; T = 8; Mask = 0x5555 },

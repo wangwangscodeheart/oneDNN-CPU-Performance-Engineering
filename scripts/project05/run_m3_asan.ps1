@@ -113,12 +113,14 @@ if (-not (Test-Path $asanProbeExe)) {
     Copy-Item $asanRtDll (Join-Path $probeOutDir "clang_rt.asan_dynamic-x86_64.dll") -Force
     $oldOmp = $env:OMP_NUM_THREADS
     $probeCases = @(
-        @{ Label = "ref_mode0"; Args = @("reference", "8", "2048", "2312", "0"); Omp = "8" },
-        @{ Label = "ref_mode11"; Args = @("reference", "8", "2048", "2312", "11"); Omp = "8" },
-        @{ Label = "guard_B_end"; Args = @("guard", "2", "2049", "2312", "B", "end", "0"); Omp = "8" },
+        @{ Label = "ref_mode0"; Args = @("reference", "32", "2048", "2312", "0"); Omp = "8" },
+        @{ Label = "ref_mode11"; Args = @("reference", "32", "2048", "2312", "11"); Omp = "8" },
+        @{ Label = "ref_fallback_mode0"; Args = @("reference", "2", "2048", "2304", "0"); Omp = "8" },
+        @{ Label = "guard_B_end"; Args = @("guard", "32", "2049", "2312", "B", "end", "0"); Omp = "8" },
+        @{ Label = "guard_B_end_fallback"; Args = @("guard", "2", "2048", "2304", "B", "end", "0"); Omp = "8" },
         @{ Label = "userscratch_end"; Args = @("userscratch", "255", "2049", "2312", "end"); Omp = "8" },
-        @{ Label = "conc_independent"; Args = @("concurrent", "2", "2048", "2304", "independent", "2", "1"); Omp = "1" },
-        @{ Label = "conc_shared_user"; Args = @("concurrent", "2", "2048", "2304", "shared_user", "2", "1"); Omp = "1" }
+        @{ Label = "conc_independent"; Args = @("concurrent", "32", "2048", "2304", "independent", "2", "1"); Omp = "1" },
+        @{ Label = "conc_shared_user"; Args = @("concurrent", "32", "2048", "2304", "shared_user", "2", "1"); Omp = "1" }
     )
     foreach ($pc in $probeCases) {
         $env:OMP_NUM_THREADS = $pc.Omp
@@ -135,13 +137,17 @@ if (-not (Test-Path $asanProbeExe)) {
 }
 $probeLog | Set-Content -Path (Join-Path $OutDir "asan_probe_runs.log") -Encoding UTF8
 
-# 4. ASan benchdnn sample
+# 4. ASan benchdnn sample (enabled copy path + fallback path)
 $asanBench = Join-Path $AsanBuildDir "tests\benchdnn\Release\benchdnn.exe"
-$bench = Invoke-Capture $asanBench @("--matmul", "--mode=C", "--dt=f32", "--stag=ab", "--wtag=ab", "--dtag=ab", "2x2048:2048x2304")
-$benchOk = ($bench.Rc -eq 0) -and ($bench.Text -match "tests:1 passed:1") -and (-not ($bench.Text -match "AddressSanitizer"))
+$benchOk = $true
+foreach ($shape in "32x2048:2048x2304", "2x2048:2048x2304") {
+    $bench = Invoke-Capture $asanBench @("--matmul", "--mode=C", "--dt=f32", "--stag=ab", "--wtag=ab", "--dtag=ab", $shape)
+    $ok = ($bench.Rc -eq 0) -and ($bench.Text -match "tests:1 passed:1") -and (-not ($bench.Text -match "AddressSanitizer"))
+    if (-not $ok) { $benchOk = $false; $failures += ("asan_benchdnn_sample_" + $shape) }
+    $bench.Text | Set-Content -Path (Join-Path $OutDir ("asan_benchdnn_sample_" + ($shape -replace "[:x]", "_") + ".log")) -Encoding UTF8
+    $report += ("ASan benchdnn sample " + $shape + " rc=" + $bench.Rc + " ok=" + $ok)
+}
 if (-not $benchOk) { $failures += "asan_benchdnn_sample" }
-$bench.Text | Set-Content -Path (Join-Path $OutDir "asan_benchdnn_sample.log") -Encoding UTF8
-$report += ("ASan benchdnn sample rc=" + $bench.Rc + " ok=" + $benchOk)
 
 $report += "== Scope notes =="
 $report += "C++ objects in oneDNN ASan build and probe are instrumented; negative control proves runtime detects heap-buffer-overflow and exits nonzero."

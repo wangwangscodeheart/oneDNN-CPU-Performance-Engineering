@@ -110,14 +110,20 @@ try {
     $debugBench = Join-Path $debugWork "Debug\benchdnn.exe"
     $debugOut = @()
     $debugOk = $true
-    foreach ($shape in "32x2048:2048x2304", "2x2049:2049x2312") {
+    $debugShapes = @(
+        @{ Shape = "32x2048:2048x2304"; Hit = $true },
+        @{ Shape = "32x2049:2049x2312"; Hit = $true },
+        @{ Shape = "2x2048:2048x2304"; Hit = $false }
+    )
+    foreach ($s in $debugShapes) {
+        $shape = $s.Shape
         $env:ONEDNN_VERBOSE = "dispatch"
         $dr = Run-Capture $debugBench @("--matmul", "--mode=C", "--dt=f32", "--impl=brg_matmul:avx2", "--stag=ab", "--wtag=ab", "--dtag=ab", $shape) ("benchdnn_debug_" + ($shape -replace "[:x]", "_") + "_m3.log") $debugWork
         Remove-Item Env:ONEDNN_VERBOSE -ErrorAction SilentlyContinue
         $ds = Get-LastMatch $dr.Lines "^tests:\d+"
         $dh = [bool]($dr.Lines | Select-String -Pattern "avx2_f32_plain_b_copy:enabled")
-        if (-not (($dr.Rc -eq 0) -and ($ds -match "passed:1") -and ($ds -match "failed:0") -and $dh)) { $debugOk = $false }
-        $debugOut += ($shape + " " + $ds + " hit=" + $dh)
+        if (-not (($dr.Rc -eq 0) -and ($ds -match "passed:1") -and ($ds -match "failed:0") -and ($dh -eq $s.Hit))) { $debugOk = $false }
+        $debugOut += ($shape + " " + $ds + " hit=" + $dh + "/" + $s.Hit)
     }
     if (-not $debugOk) { $script:failures += "debug_benchdnn" }
     $script:summary += ("Debug benchdnn: " + ($debugOut -join " | "))

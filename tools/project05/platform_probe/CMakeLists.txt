@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+project(platform_probe LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT DEFINED ONEDNN_ROOT)
+  set(ONEDNN_ROOT "D:/oneDNN-CPU-Performance-Engineering")
+endif()
+if(NOT DEFINED ONEDNN_BUILD_DIR)
+  set(ONEDNN_BUILD_DIR "${ONEDNN_ROOT}/build/win-release")
+endif()
+add_executable(platform_probe platform_probe.cpp)
+target_include_directories(platform_probe PRIVATE "${ONEDNN_ROOT}/include"
+  "${ONEDNN_ROOT}/src" "${ONEDNN_ROOT}" "${ONEDNN_BUILD_DIR}/include")
+target_link_libraries(platform_probe PRIVATE
+  "${ONEDNN_BUILD_DIR}/src/Release/dnnl.lib")
+if(WIN32)
+  target_link_libraries(platform_probe PRIVATE kernel32)
+endif()

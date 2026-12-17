@@ -5,6 +5,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT DEFINED ONEDNN_ROOT)
   set(ONEDNN_ROOT "D:/oneDNN-CPU-Performance-Engineering")
 endif()
+if(NOT DEFINED ONEDNN_BUILD_DIR)
+  set(ONEDNN_BUILD_DIR "${ONEDNN_ROOT}/build/win-release")
+endif()
 add_executable(m1_probe m1_probe.cpp)
-target_include_directories(m1_probe PRIVATE "${ONEDNN_ROOT}/include" "${ONEDNN_ROOT}/build/win-release/include")
-target_link_libraries(m1_probe PRIVATE "${ONEDNN_ROOT}/build/win-release/src/Release/dnnl.lib")
+target_include_directories(m1_probe PRIVATE "${ONEDNN_ROOT}/include"
+  "${ONEDNN_BUILD_DIR}/include")
+target_link_libraries(m1_probe PRIVATE
+  "${ONEDNN_BUILD_DIR}/src/Release/dnnl.lib")

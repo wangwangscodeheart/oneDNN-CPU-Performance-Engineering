@@ -23,9 +23,22 @@ $threadCsv = @("label,created_with_threads,scratchpad_bytes,threads,active_threa
 function Is-Pow2([int64]$v) {
     return ($v -gt 0) -and (($v -band ($v - 1)) -eq 0)
 }
-function Expected-PolicyHit([int64]$M, [int64]$K, [int64]$N) {
-    return (($M -gt 1) -and ($M -le 256) -and ($N -ge 2304) -and
+function Expected-PolicyHit([int64]$M, [int64]$K, [int64]$N, [int]$Threads = 8) {
+    $domain = (($M -gt 1) -and ($M -le 256) -and ($N -ge 2304) -and
         ($K -ge 2048) -and (($N % 8) -eq 0) -and (-not (Is-Pow2 $N)))
+    if (-not $domain) { return $false }
+    # Candidate B cost gate: host L3 = per-core L3 share * logical CPUs
+    # (1310720 * 24 from platform probe); physical core count = 12.
+    $l3Bytes = 31457280.0
+    $spanBytes = [double]$K * $N * 4.0
+    if ($spanBytes -gt $l3Bytes) { return $true }
+    $nChunks = [math]::Ceiling($N / 64.0)
+    $mBlk = [math]::Min([int64]$M, [int64]32)
+    $mChunks = [math]::Ceiling($M / [double]$mBlk)
+    $copyBytes = $mChunks * $nChunks * $K * 64.0 * 4.0
+    $q = (2.0 * $M * $N * $K) / $copyBytes
+    $threshold = if ($Threads -gt 12) { 16.0 } else { 8.0 }
+    return ($q -ge $threshold)
 }
 function Set-RunEnv([int]$threads, [int64]$mask, [bool]$verbose) {
     if ($threads -gt 0) { $env:OMP_NUM_THREADS = [string]$threads }
@@ -158,17 +171,19 @@ try {
     # C. Memory descriptor and attribute boundary via benchdnn
     # ------------------------------------------------------------------
     $benchCases = @(
-        @{ Name = "plain_hit"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--impl=brg_matmul:avx2"); Hit = $true; Outcome = "PASS" },
-        @{ Name = "pad_A"; Shape = "2x2048:2048x2304"; Args = @("--strides=2080x1:2304x1:2304x1"); Hit = $true; Outcome = "PASS" },
-        @{ Name = "pad_B"; Shape = "2x2048:2048x2304"; Args = @("--strides=2048x1:2336x1:2304x1"); Hit = $true; Outcome = "PASS" },
-        @{ Name = "pad_C"; Shape = "2x2048:2048x2304"; Args = @("--strides=2048x1:2304x1:2368x1"); Hit = $true; Outcome = "PASS" },
-        @{ Name = "pad_all"; Shape = "2x2048:2048x2304"; Args = @("--strides=2080x1:2336x1:2368x1"); Hit = $true; Outcome = "PASS" },
+        @{ Name = "plain_hit"; Shape = "32x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--impl=brg_matmul:avx2"); Hit = $true; Outcome = "PASS" },
+        @{ Name = "fallback_small_m"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "PASS" },
+        @{ Name = "pad_A"; Shape = "32x2048:2048x2304"; Args = @("--strides=2080x1:2304x1:2304x1"); Hit = $true; Outcome = "PASS" },
+        @{ Name = "pad_B"; Shape = "32x2048:2048x2304"; Args = @("--strides=2048x1:2336x1:2304x1"); Hit = $true; Outcome = "PASS" },
+        @{ Name = "pad_C"; Shape = "32x2048:2048x2304"; Args = @("--strides=2048x1:2304x1:2368x1"); Hit = $true; Outcome = "PASS" },
+        @{ Name = "pad_all"; Shape = "32x2048:2048x2304"; Args = @("--strides=2080x1:2336x1:2368x1"); Hit = $true; Outcome = "PASS" },
+        @{ Name = "fallback_pad_B"; Shape = "2x2048:2048x2304"; Args = @("--strides=2048x1:2336x1:2304x1"); Hit = $false; Outcome = "PASS" },
         @{ Name = "pad_A_blockedB"; Shape = "2x2048:2048x2304"; Args = @("--strides=2080x1::"); Hit = $false; Outcome = "PASS" },
         @{ Name = "wtag_ba"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ba", "--dtag=ab", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "PASS" },
         @{ Name = "wtag_any"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=any", "--dtag=ab", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "PASS" },
         @{ Name = "wtag_blocked"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=BA16a64b", "--dtag=ab", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "PASS" },
         @{ Name = "stag_ba"; Shape = "2x2048:2048x2304"; Args = @("--stag=ba", "--wtag=ab", "--dtag=ab", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "PASS" },
-        @{ Name = "stag_any_dtag_any"; Shape = "2x2048:2048x2304"; Args = @("--stag=any", "--wtag=ab", "--dtag=any", "--impl=brg_matmul:avx2"); Hit = $true; Outcome = "PASS" },
+        @{ Name = "stag_any_dtag_any"; Shape = "32x2048:2048x2304"; Args = @("--stag=any", "--wtag=ab", "--dtag=any", "--impl=brg_matmul:avx2"); Hit = $true; Outcome = "PASS" },
         @{ Name = "dtag_ba"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ba", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "SKIP" },
         @{ Name = "batch3d"; Shape = "4x16x2048:4x2048x2304"; Args = @("--stag=abx", "--wtag=abx", "--dtag=abx", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "PASS" },
         @{ Name = "batch1_3d"; Shape = "1x2x2048:1x2048x2304"; Args = @("--stag=abx", "--wtag=abx", "--dtag=abx", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "PASS" },
@@ -191,8 +206,8 @@ try {
         @{ Name = "attr_zp_src"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--attr-zero-points=src:common:3", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "REJECT" },
         @{ Name = "attr_zp_wei"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--attr-zero-points=wei:common:3", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "REJECT" },
         @{ Name = "attr_decompression"; Shape = "2x2048:2048x2304"; Args = @("--dt=f32:s8:f32", "--attr-fpmath=strict:true", "--stag=ab", "--wtag=ab", "--dtag=ab", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "PASS" },
-        @{ Name = "attr_fpmath_bf16"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--attr-fpmath=bf16", "--impl=brg_matmul:avx2"); Hit = $true; Outcome = "PASS" },
-        @{ Name = "attr_acc_relaxed"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--attr-acc-mode=relaxed", "--impl=brg_matmul:avx2"); Hit = $true; Outcome = "PASS" },
+        @{ Name = "attr_fpmath_bf16"; Shape = "32x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--attr-fpmath=bf16", "--impl=brg_matmul:avx2"); Hit = $true; Outcome = "PASS" },
+        @{ Name = "attr_acc_relaxed"; Shape = "32x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--attr-acc-mode=relaxed", "--impl=brg_matmul:avx2"); Hit = $true; Outcome = "PASS" },
         @{ Name = "attr_dropout"; Shape = "2x2048:2048x2304"; Args = @("--stag=ab", "--wtag=ab", "--dtag=ab", "--attr-dropout=0.5", "--impl=brg_matmul:avx2"); Hit = $false; Outcome = "SKIP" }
     )
     foreach ($c in $benchCases) {
@@ -265,7 +280,7 @@ try {
                     if ($sline -match ($k + "=([^,\s]+)")) { $f[$k] = $Matches[1] }
                 }
             }
-            $expectHit = Expected-PolicyHit $s.M $s.K $s.N
+            $expectHit = Expected-PolicyHit $s.M $s.K $s.N $tc.T
             if ($hit -ne $expectHit) { $script:failures += ("config_{0}_{1}x{2}x{3}" -f $tc.Name, $s.M, $s.K, $s.N) }
             $script:configCsv += ("{0},{1},{2},{3}x{4}:{4}x{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16}" -f `
                 $tc.Name, $tc.T, $tc.Mask, $s.M, $s.K, $s.N, $hit, $f.M_blk, $f.N_blk, $f.K_blk,
