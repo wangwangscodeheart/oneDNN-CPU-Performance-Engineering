@@ -1,0 +1,21 @@
+﻿=== m3_g1_1t (G1_1t, threads=1, mask=0x1, pairs=7) ===
+shape | base_med_ms | base_range | cand_med_ms | cand_range | paired_speedup_med | speedup_range | base_GF | cand_GF | base_ctime_ms | cand_ctime_ms
+16x2056:2056x2312 | 2.0166 | 1.7958-2.1143 | 1.5924 | 1.5523-1.8121 | 1.172x | 1.1238-1.3094 | 75.4 | 95.5 | 0.0121 | 0.0116
+=== m3_g1_T4 (G1_T4, threads=4, mask=0x55, pairs=7) ===
+shape | base_med_ms | base_range | cand_med_ms | cand_range | paired_speedup_med | speedup_range | base_GF | cand_GF | base_ctime_ms | cand_ctime_ms
+16x2056:2056x2312 | 0.5287 | 0.5135-0.5412 | 0.4561 | 0.4446-0.4754 | 1.155x | 1.1121-1.2029 | 287.7 | 333.5 | 0.0112 | 0.0138
+=== m3_g1_P8 (G1_P8, threads=8, mask=0x5555, pairs=7) ===
+shape | base_med_ms | base_range | cand_med_ms | cand_range | paired_speedup_med | speedup_range | base_GF | cand_GF | base_ctime_ms | cand_ctime_ms
+16x2056:2056x2312 | 0.2633 | 0.2441-0.2797 | 0.2342 | 0.2311-0.2625 | 1.070x | 1.0165-1.1482 | 577.7 | 649.5 | 0.0113 | 0.0144
+=== m3_g1_P16 (G1_P16, threads=16, mask=0xFFFF, pairs=7) ===
+shape | base_med_ms | base_range | cand_med_ms | cand_range | paired_speedup_med | speedup_range | base_GF | cand_GF | base_ctime_ms | cand_ctime_ms
+16x2056:2056x2312 | 0.4074 | 0.3522-0.4686 | 0.2654 | 0.2380-0.3164 | 1.481x | 1.3366-1.9305 | 373.4 | 573.1 | 0.0125 | 0.0149
+=== m3_g1_ALL24 (G1_ALL24, threads=24, mask=0xFFFFFF, pairs=7) ===
+shape | base_med_ms | base_range | cand_med_ms | cand_range | paired_speedup_med | speedup_range | base_GF | cand_GF | base_ctime_ms | cand_ctime_ms
+16x2056:2056x2312 | 0.3481 | 0.3036-0.3651 | 0.3708 | 0.3206-0.4102 | 0.947x | 0.8291-1.0516 | 437.0 | 410.2 | 0.0128 | 0.0159
+=== m3_g1_E8 (G1_E8, threads=8, mask=0xFF0000, pairs=7) ===
+shape | base_med_ms | base_range | cand_med_ms | cand_range | paired_speedup_med | speedup_range | base_GF | cand_GF | base_ctime_ms | cand_ctime_ms
+16x2056:2056x2312 | 0.6891 | 0.6850-0.7091 | 0.7784 | 0.7750-0.7856 | 0.884x | 0.8756-0.9110 | 220.7 | 195.4 | 0.0200 | 0.0274
+=== m3_g1_MIX16 (G1_MIX16, threads=16, mask=0xFF5555, pairs=7) ===
+shape | base_med_ms | base_range | cand_med_ms | cand_range | paired_speedup_med | speedup_range | base_GF | cand_GF | base_ctime_ms | cand_ctime_ms
+16x2056:2056x2312 | 0.3460 | 0.3157-0.3985 | 0.3755 | 0.3022-0.4234 | 0.930x | 0.8407-1.1449 | 439.6 | 405.1 | 0.0123 | 0.0151

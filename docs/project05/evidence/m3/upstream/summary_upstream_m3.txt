@@ -1,0 +1,14 @@
+﻿test_matmul_release: rc=0 [  PASSED  ] 47 tests. [  SKIPPED ] 17 tests.
+test_matmul_debug: rc=0 [  PASSED  ] 47 tests. [  SKIPPED ] 17 tests.
+test_gemm_f32_release: rc=0 [  PASSED  ] 117 tests. [  SKIPPED ] 2 tests.
+test_gemm_f32_debug: rc=0 [  PASSED  ] 117 tests. [  SKIPPED ] 2 tests.
+api-c release: rc=0
+api-c debug: rc=0
+ctest release: rc=0 100% tests passed out of 2
+benchdnn smoke cand: tests:250 passed:131 skipped:113 mistrusted:6 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+benchdnn smoke base: tests:250 passed:131 skipped:113 mistrusted:6 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+smoke mistrusted cases: 6 involving_policy=0
+benchdnn shapes_2d: tests:10 passed:10 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+benchdnn bitwise: tests:4 passed:4 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+Debug benchdnn: 32x2048:2048x2304 tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0 hit=True | 2x2049:2049x2312 tests:1 passed:1 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0 hit=True
+failures: none

@@ -1,0 +1,17 @@
+﻿0:PASSED (2 ms) __REPRO: --matmul --impl=brg_matmul:avx2 1x1:1x1
+1:PASSED (0 ms) __REPRO: --matmul --impl=brg_matmul:avx2 10x30:30x1
+2:PASSED (0 ms) __REPRO: --matmul --impl=brg_matmul:avx2 1x30:30x20
+3:PASSED (1 ms) __REPRO: --matmul --impl=brg_matmul:avx2 10x1:1x20
+4:PASSED (1 ms) __REPRO: --matmul --impl=brg_matmul:avx2 1x300:300x1
+5:PASSED (1 ms) __REPRO: --matmul --impl=brg_matmul:avx2 1x1:1x200
+6:PASSED (1 ms) __REPRO: --matmul --impl=brg_matmul:avx2 100x1:1x1
+7:PASSED (1 ms) __REPRO: --matmul --impl=brg_matmul:avx2 10x30:30x20
+8:PASSED (1 ms) __REPRO: --matmul --impl=brg_matmul:avx2 2x30:30x47
+9:PASSED (1 ms) __REPRO: --matmul --impl=brg_matmul:avx2 10x30:30x16
+============================================================
+= Implementation statistics (--summary=no-impl to disable) =
+============================================================
+| brg_matmul:avx2 : 10 (100%)                              |
+============================================================
+tests:10 passed:10 skipped:0 mistrusted:0 unimplemented:0 invalid_arguments:0 failed:0 listed:0
+total: 0.01s; create_pd: 0.00s (33%); create_prim: 0.00s (16%); fill: 0.00s (13%); execute: 0.00s (1%); compute_ref: 0.00s (1%); compare: 0.00s (11%);

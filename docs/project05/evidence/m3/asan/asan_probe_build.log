@@ -1,0 +1,10 @@
+﻿适用于 .NET Framework MSBuild 版本 17.14.51+25f168cee
+
+  1>Checking Build System
+  Building Custom Rule D:/oneDNN-CPU-Performance-Engineering/tools/project05/m2_probe/CMakeLists.txt
+  m2_probe.cpp
+D:\oneDNN-CPU-Performance-Engineering\tools\project05\m2_probe\m2_probe.cpp(473,9): warning C4530: 使用了 C++ 异常处理程序，但未启用展开语义。请指定 /EHsc [D:\oneDNN-CPU-Performance-Engineering\build\tools\m2-probe-asan\m2_probe.vcxproj]
+D:\oneDNN-CPU-Performance-Engineering\tools\project05\m2_probe\m2_probe.cpp(1,1): warning C5072: ASAN 在没有调试信息发出的情况下启用。启用调试信息，以便更好地报告 ASAN 错误 [D:\oneDNN-CPU-Performance-Engineering\build\tools\m2-probe-asan\m2_probe.vcxproj]
+LINK : warning LNK4302: 请将 "/DEBUG" 添加到链接命令行，以便更好地报告 ASAN 错误 [D:\oneDNN-CPU-Performance-Engineering\build\tools\m2-probe-asan\m2_probe.vcxproj]
+  m2_probe.vcxproj -> D:\oneDNN-CPU-Performance-Engineering\build\tools\m2-probe-asan\Release\m2_probe.exe
+  Building Custom Rule D:/oneDNN-CPU-Performance-Engineering/tools/project05/m2_probe/CMakeLists.txt
